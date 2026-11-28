@@ -8,7 +8,7 @@ const FALLBACK_URL = "https://nexmine-ai-proxy.nexmine-company.workers.dev";
 // 2. Use the ENV URL if it exists, otherwise use the fallback. Then remove any trailing slashes.
 const BASE = (ENV_URL || FALLBACK_URL).replace(/\/+$/, "");
 
-const NOT_REACHED = "Cannot reach the AI service. Check your internet connection, that VITE_AI_PROXY_URL in frontend/.env is the correct Worker address (then restart npm run dev), that the Worker is deployed, and that the site's security policy in index.html allows https://*.workers.dev.";
+const NOT_REACHED = "service is currently down";
 
 export async function askAi({ message, history, language, role }) {
   if (!BASE) throw new Error("The AI address is not set. Add VITE_AI_PROXY_URL=https://<your-worker>.workers.dev to frontend/.env, then restart.");
