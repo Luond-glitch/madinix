@@ -2,4 +2,4 @@ name = "nexmine-ai-proxy"
 main = "src/index.js"
 compatibility_date = "2024-03-20"
 [vars]
-ALLOWED_ORIGINS = "https://nexmine-53de7.web.app,http://localhost:5173"
+ALLOWED_ORIGINS = "https://nexmine-53de7.web.app,https://madinix-pg1y.vercel.app/,http://localhost:5173"
