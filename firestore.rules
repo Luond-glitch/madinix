@@ -1,0 +1,716 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ==================================================
+    // 1. AUTHENTICATION AND ROLE HELPERS
+    // ==================================================
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function uid() {
+      return request.auth.uid;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    function userOf(id) {
+      return get(/databases/$(database)/documents/users/$(id)).data;
+    }
+
+    function isMember() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(uid()))
+        && userOf(uid()).active == true
+        && userOf(uid()).role in ['miner', 'expert', 'researcher'];
+    }
+
+    function hasRole(r) {
+      return isMember() && userOf(uid()).role == r;
+    }
+
+    function expertIsVerified(expertId) {
+      return exists(/databases/$(database)/documents/experts/$(expertId))
+        && get(/databases/$(database)/documents/experts/$(expertId)).data.verification == 'verified';
+    }
+
+    function isVerifiedExpert() {
+      return hasRole('expert') && expertIsVerified(uid());
+    }
+
+    function onlyChanges(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+
+    function noPhone(s) {
+      return s is string
+        && !s.matches('(?s).*([0-9][0-9 -]{7,}[0-9]).*');
+    }
+
+    function sized(s, lo, hi) {
+      return s is string
+        && s.size() >= lo
+        && s.size() <= hi;
+    }
+
+    function validFileType(t) {
+      return t in [
+        'application/pdf',
+        'image/png',
+        'image/jpeg',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+      ];
+    }
+
+    function validStoryCategory(c) {
+      return c in [
+        'Personal experience',
+        'Research finding',
+        'Environmental observation',
+        'Community challenge',
+        'Success story',
+        'Rehabilitation experience',
+        'Lesson learned'
+      ];
+    }
+
+    function validThreadTopic(t) {
+      return t in [
+        'General',
+        'Research question',
+        'Field methods',
+        'Policy and law',
+        'Rehabilitation',
+        'Water and soil',
+        'Collaboration'
+      ];
+    }
+
+    // ==================================================
+    // 2. DOCUMENT LOOKUP HELPERS
+    // ==================================================
+
+    function requestDoc(rid) {
+      return get(
+        /databases/$(database)/documents/requests/$(rid)
+      ).data;
+    }
+
+    function isRequestParty(rid) {
+      return signedIn()
+        && (
+          requestDoc(rid).minerId == uid()
+          || requestDoc(rid).expertId == uid()
+        );
+    }
+
+    function storyDoc(sid) {
+      return get(
+        /databases/$(database)/documents/stories/$(sid)
+      ).data;
+    }
+
+    function threadDoc(tid) {
+      return get(
+        /databases/$(database)/documents/threads/$(tid)
+      ).data;
+    }
+
+
+    // ==================================================
+    // 3. USERS
+    // ==================================================
+
+    match /users/{id} {
+
+      allow read: if signedIn()
+        && (uid() == id || isAdmin());
+
+      allow create: if signedIn()
+        && uid() == id
+        && request.resource.data.role in [
+          'miner', 'expert', 'researcher'
+        ]
+        && request.resource.data.active == true
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasOnly([
+          'role', 'username', 'fullName', 'email', 'phone',
+          'language', 'active', 'createdAt', 'institution',
+          'discipline', 'interests', 'county'
+        ]);
+
+      allow update: if signedIn()
+        && uid() == id
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.active == resource.data.active
+        && onlyChanges([
+          'fullName', 'phone', 'language', 'institution',
+          'discipline', 'interests', 'county'
+        ]);
+
+      allow update: if isAdmin()
+        && onlyChanges(['active']);
+
+      allow delete: if signedIn()
+        && uid() == id
+        && request.time < resource.data.createdAt + duration.value(5, 'm');
+    }
+
+
+    // ==================================================
+    // 4. EXPERT PROFILES
+    // ==================================================
+
+    match /experts/{id} {
+
+      allow read: if signedIn()
+        && (
+          resource.data.verification == 'verified'
+          || uid() == id
+          || isAdmin()
+        );
+
+      allow create: if signedIn()
+        && uid() == id
+        && exists(/databases/$(database)/documents/users/$(id))
+        && userOf(id).role == 'expert'
+        && request.resource.data.verification == 'pending'
+        && request.resource.data.ratingSum == 0
+        && request.resource.data.ratingCount == 0
+        && request.resource.data.keys().hasOnly([
+          'name', 'firm', 'location', 'county', 'licence',
+          'qualifications', 'expertise', 'years', 'bio',
+          'availability', 'services', 'whatsapp',
+          'verification', 'verificationNote',
+          'ratingSum', 'ratingCount', 'createdAt'
+        ]);
+
+      // Expert can update profile information only.
+      // Verification, licence, name and ratings remain protected.
+
+      allow update: if signedIn()
+        && uid() == id
+        && request.resource.data.verification == resource.data.verification
+        && request.resource.data.licence == resource.data.licence
+        && request.resource.data.name == resource.data.name
+        && request.resource.data.ratingSum == resource.data.ratingSum
+        && request.resource.data.ratingCount == resource.data.ratingCount
+        && onlyChanges([
+          'firm', 'location', 'county',
+          'qualifications', 'expertise', 'years',
+          'bio', 'availability', 'services', 'whatsapp'
+        ]);
+
+      // Administrator verifies or rejects experts.
+
+      allow update: if isAdmin()
+        && onlyChanges([
+          'verification', 'verificationNote'
+        ]);
+    }
+
+
+    // ==================================================
+    // 5. LICENCE REGISTRATION
+    // ==================================================
+
+    match /licences/{key} {
+
+      allow create: if signedIn()
+        && request.resource.data.uid == uid()
+        && exists(/databases/$(database)/documents/users/$(uid()))
+        && userOf(uid()).role == 'expert'
+        && request.resource.data.keys().hasOnly([
+          'uid', 'createdAt'
+        ])
+        && request.resource.data.createdAt == request.time;
+
+      allow read: if isAdmin();
+
+      allow delete: if signedIn()
+        && resource.data.uid == uid()
+        && request.time < resource.data.createdAt + duration.value(5, 'm');
+    }
+
+
+    // ==================================================
+    // 6. CONSULTATION REQUESTS
+    // ==================================================
+
+    match /requests/{rid} {
+
+      allow read: if signedIn()
+        && (
+          isAdmin()
+          || resource.data.minerId == uid()
+          || resource.data.expertId == uid()
+          || (
+            isVerifiedExpert()
+            && resource.data.status == 'open'
+            && (
+              resource.data.targetExpertId == null
+              || resource.data.targetExpertId == uid()
+            )
+          )
+        );
+
+      // Miner creates a consultation request.
+
+      allow create: if hasRole('miner')
+        && request.resource.data.minerId == uid()
+        && request.resource.data.status == 'open'
+        && request.resource.data.expertId == null
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasOnly([
+          'ref', 'minerId', 'targetExpertId', 'expertId',
+          'service', 'location', 'description', 'status', 'createdAt'
+        ])
+        && sized(request.resource.data['service'], 3, 80)
+        && sized(request.resource.data['location'], 2, 160)
+        && sized(request.resource.data['description'], 10, 2000)
+        && (
+          request.resource.data.targetExpertId == null
+          || expertIsVerified(request.resource.data.targetExpertId)
+        );
+
+      // Verified expert accepts a request.
+
+      allow update: if isVerifiedExpert()
+        && resource.data.status == 'open'
+        && (
+          resource.data.targetExpertId == null
+          || resource.data.targetExpertId == uid()
+        )
+        && request.resource.data.status == 'accepted'
+        && request.resource.data.expertId == uid()
+        && onlyChanges([
+          'status', 'expertId', 'expertName',
+          'expertFirm', 'waNumber', 'acceptedAt'
+        ]);
+
+      // Targeted expert declines a request.
+
+      allow update: if hasRole('expert')
+        && resource.data.targetExpertId == uid()
+        && resource.data.status == 'open'
+        && request.resource.data.status == 'declined'
+        && onlyChanges(['status']);
+
+      // Miner or assigned expert closes consultation.
+
+      allow update: if signedIn()
+        && (
+          resource.data.minerId == uid()
+          || resource.data.expertId == uid()
+        )
+        && resource.data.status == 'accepted'
+        && request.resource.data.status == 'closed'
+        && onlyChanges(['status', 'closedAt']);
+
+
+      // ---------- CONSULTATION PARTIES ----------
+
+      match /parties/{p} {
+
+        allow create: if hasRole('miner')
+          && p == 'miner'
+          && getAfter(
+            /databases/$(database)/documents/requests/$(rid)
+          ).data.minerId == uid()
+          && request.resource.data.keys().hasOnly(['alias'])
+          && sized(request.resource.data.alias, 3, 40);
+
+        allow read: if isRequestParty(rid);
+      }
+
+
+      // ---------- CONSULTATION MESSAGES ----------
+
+      match /messages/{mid} {
+
+        allow read: if isRequestParty(rid);
+
+        allow create: if isRequestParty(rid)
+          && requestDoc(rid).status == 'accepted'
+          && request.resource.data.senderId == uid()
+          && sized(request.resource.data.body, 1, 2000)
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.keys().hasOnly([
+            'senderId', 'body', 'createdAt'
+          ]);
+      }
+
+
+      // ---------- CONSULTATION FILES ----------
+
+      match /files/{fid} {
+
+        allow read: if isRequestParty(rid);
+
+        allow create: if isRequestParty(rid)
+          && requestDoc(rid).status == 'accepted'
+          && request.resource.data.uploaderId == uid()
+          && request.resource.data.size <= 5242880
+          && validFileType(request.resource.data.contentType)
+          && sized(request.resource.data.name, 1, 120)
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.keys().hasOnly([
+            'name', 'size', 'path', 'contentType',
+            'uploaderId', 'createdAt'
+          ]);
+      }
+
+
+      // ---------- APPOINTMENTS ----------
+
+      match /appointments/{aid} {
+
+        allow read: if isRequestParty(rid);
+
+        allow create: if isRequestParty(rid)
+          && requestDoc(rid).status == 'accepted'
+          && request.resource.data.proposedBy == uid()
+          && request.resource.data.status == 'proposed'
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.keys().hasOnly([
+            'startsAt', 'note', 'proposedBy', 'status', 'createdAt'
+          ]);
+
+        allow update: if isRequestParty(rid)
+          && onlyChanges(['status'])
+          && (
+            (
+              request.resource.data.status in ['confirmed', 'declined']
+              && resource.data.status == 'proposed'
+              && resource.data.proposedBy != uid()
+            )
+            ||
+            (
+              request.resource.data.status == 'cancelled'
+              && resource.data.status in ['proposed', 'confirmed']
+            )
+          );
+      }
+
+
+      // ---------- RATINGS ----------
+
+      match /ratings/{id} {
+
+        allow read: if isRequestParty(rid) || isAdmin();
+
+        allow create: if id == 'rating'
+          && hasRole('miner')
+          && requestDoc(rid).minerId == uid()
+          && requestDoc(rid).status == 'closed'
+          && request.resource.data.minerId == uid()
+          && request.resource.data.expertId == requestDoc(rid).expertId
+          && request.resource.data.stars is int
+          && request.resource.data.stars >= 1
+          && request.resource.data.stars <= 5
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.keys().hasOnly([
+            'stars', 'comment', 'minerId', 'expertId', 'createdAt'
+          ]);
+      }
+    }
+
+
+    // ==================================================
+    // 7. COMMUNITY STORIES
+    // ==================================================
+
+    match /stories/{sid} {
+
+      // Read approved stories, own stories or admin-accessible stories.
+
+      allow read: if signedIn()
+        && (
+          resource.data.status == 'approved'
+          || resource.data.authorId == uid()
+          || isAdmin()
+        );
+
+      // Members submit stories for moderation.
+
+      allow create: if isMember()
+        && request.resource.data.authorId == uid()
+        && request.resource.data.status == 'pending'
+        && request.resource.data.commentCount == 0
+        && request.resource.data.createdAt == request.time
+        && sized(request.resource.data.title, 5, 120)
+        && sized(request.resource.data.body, 30, 5000)
+        && noPhone(request.resource.data.title)
+        && noPhone(request.resource.data.body)
+        && validStoryCategory(request.resource.data.category)
+        && request.resource.data.keys().hasOnly([
+          'authorId', 'authorName', 'anonymous', 'title',
+          'body', 'category', 'location', 'status',
+          'moderatorNote', 'commentCount', 'createdAt'
+        ]);
+
+      // Only administrators moderate stories.
+
+      allow update: if isAdmin()
+        && onlyChanges(['status', 'moderatorNote']);
+
+
+      // ---------- STORY COMMENTS ----------
+
+      match /comments/{cid} {
+
+        allow read: if signedIn()
+          && (
+            storyDoc(sid).status == 'approved'
+            || storyDoc(sid).authorId == uid()
+            || isAdmin()
+          );
+
+        allow create: if isMember()
+          && storyDoc(sid).status == 'approved'
+          && request.resource.data.authorId == uid()
+          && sized(request.resource.data.body, 2, 1000)
+          && noPhone(request.resource.data.body)
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.keys().hasOnly([
+            'authorId', 'authorName', 'body', 'createdAt'
+          ]);
+      }
+
+
+      // ---------- STORY REPORTS ----------
+
+      match /reports/{reporter} {
+
+        allow create: if isMember()
+          && reporter == uid()
+          && sized(request.resource.data.reason, 3, 300)
+          && request.resource.data.keys().hasOnly([
+            'reason', 'createdAt'
+          ])
+          && request.resource.data.createdAt == request.time;
+
+        allow read: if isAdmin();
+      }
+    }
+
+
+    // ==================================================
+    // 8. RESEARCH DISCUSSIONS
+    // ==================================================
+
+    match /threads/{tid} {
+
+      allow read: if signedIn()
+        && (
+          resource.data.hidden == false
+          || isAdmin()
+        );
+
+      allow create: if isMember()
+        && request.resource.data.authorId == uid()
+        && request.resource.data.hidden == false
+        && request.resource.data.replyCount == 0
+        && sized(request.resource.data.title, 5, 140)
+        && sized(request.resource.data.body, 20, 4000)
+        && noPhone(request.resource.data.title)
+        && noPhone(request.resource.data.body)
+        && validThreadTopic(request.resource.data.topic)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasOnly([
+          'authorId', 'authorName', 'authorRole', 'title',
+          'body', 'topic', 'hidden', 'replyCount', 'createdAt'
+        ]);
+
+      allow update: if isAdmin()
+        && onlyChanges(['hidden']);
+
+
+      // ---------- DISCUSSION REPLIES ----------
+
+      match /replies/{rid} {
+
+        allow read: if signedIn()
+          && (
+            threadDoc(tid).hidden == false
+            || isAdmin()
+          );
+
+        allow create: if isMember()
+          && threadDoc(tid).hidden == false
+          && request.resource.data.authorId == uid()
+          && sized(request.resource.data.body, 2, 2000)
+          && noPhone(request.resource.data.body)
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.keys().hasOnly([
+            'authorId', 'authorName', 'body', 'createdAt'
+          ]);
+      }
+    }
+
+
+    // ==================================================
+    // 9. RESOURCES
+    // ==================================================
+
+    match /resources/{id} {
+
+      allow read: if signedIn();
+
+      allow create, update, delete: if isAdmin();
+    }
+
+
+    // ==================================================
+    // 10. PUBLIC MAP POINTS
+    // ==================================================
+
+    match /map_points/{id} {
+
+      allow read: if signedIn();
+
+      allow write: if false;
+    }
+
+
+    // ==================================================
+    // 11. PRIVATE MAP POINTS
+    // ==================================================
+
+    match /map_points_private/{id} {
+
+      allow read: if signedIn()
+        && (
+          resource.data.ownerId == uid()
+          || isAdmin()
+        );
+
+      allow create: if isMember()
+        && request.resource.data.ownerId == uid()
+        && request.resource.data.status == 'pending'
+        && request.resource.data.kind in [
+          'abandoned_pit', 'incident', 'rehabilitation'
+        ]
+        && sized(request.resource.data.title, 3, 120)
+        && request.resource.data.lat >= -5.5
+        && request.resource.data.lat <= 5.5
+        && request.resource.data.lon >= 33.5
+        && request.resource.data.lon <= 42.0
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasOnly([
+          'ownerId', 'kind', 'title', 'description',
+          'lat', 'lon', 'status', 'createdAt'
+        ]);
+
+      allow update: if isAdmin()
+        && onlyChanges(['status']);
+    }
+
+
+    // ==================================================
+    // 12. PERSONAL CHECKLISTS
+    // ==================================================
+
+    match /checklists/{id} {
+
+      allow read: if signedIn()
+        && id == uid();
+
+      allow create, update: if isMember()
+        && id == uid()
+        && request.resource.data.keys().hasOnly([
+          'answers', 'updatedAt'
+        ]);
+    }
+
+
+    // ==================================================
+    // 13. REHABILITATION RECORDS
+    // ==================================================
+
+    match /rehab/{id} {
+
+      allow read: if signedIn()
+        && resource.data.userId == uid();
+
+      allow create: if isMember()
+        && request.resource.data.userId == uid()
+        && sized(request.resource.data.activity, 3, 120)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.status in [
+          'planned', 'in_progress', 'done'
+        ]
+        && request.resource.data.keys().hasOnly([
+          'userId', 'activity', 'description', 'area',
+          'status', 'activityDate', 'createdAt'
+        ]);
+
+      allow update: if signedIn()
+        && resource.data.userId == uid()
+        && onlyChanges(['status'])
+        && request.resource.data.status in [
+          'planned', 'in_progress', 'done'
+        ];
+
+      allow delete: if signedIn()
+        && resource.data.userId == uid();
+    }
+
+
+    // ==================================================
+    // 14. NOTIFICATIONS
+    // ==================================================
+    // ==================================================
+    // 15. AUDIT LOGS
+    // ==================================================
+
+    match /audit_logs/{id} {
+
+      allow read: if isAdmin();
+
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly([
+          'adminId', 'action', 'detail', 'createdAt'
+        ]);
+    }
+
+
+    // ==================================================
+    // 16. AI USAGE
+    // ==================================================
+
+    match /ai_usage/{id} {
+  allow read: if isAdmin();
+  allow create: if isMember(); // Simplified for now
+}
+
+    // ==================================================
+    // 17. ADMIN MESSAGE ANALYTICS
+    // ==================================================
+
+    match /{path=**}/messages/{mid} {
+
+      allow read: if isAdmin();
+    }
+
+  }
+}
+
+        match /notifications/{id} {
+      allow read: if signedIn() && resource.data.userId == uid();
+      
+      //  THIS ALLOWS THE FRONTEND TO CREATE NOTIFICATIONS
+      allow create: if signedIn() 
+        && request.resource.data.keys().hasOnly(['userId', 'text', 'read', 'createdAt'])
+        && request.resource.data.read == false
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if signedIn() && resource.data.userId == uid() && onlyChanges(['read']);
+      allow delete: if signedIn() && resource.data.userId == uid();
+    }

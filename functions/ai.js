@@ -1,0 +1,130 @@
+// Three AI providers with failover. Each question goes to ONE provider first (round-robin); if it errors, times out or answers
+// UNSURE, the next provider takes over. Greetings and thanks are answered instantly without calling any model.
+import { contextBlock, retrieve } from "./rag.js";
+import { isSwahili, libraryAnswer, manualReply, manualTopic, quickReply } from "./manual.js";
+
+const TIMEOUT = 25000;
+const MODELS = {
+  Gemini: [process.env.GEMINI_MODEL, "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-2.0-flash"],
+  ChatGPT: [process.env.OPENAI_MODEL, "gpt-4o-mini", "gpt-4.1-mini"],
+  Cohere: [process.env.COHERE_MODEL, "command-r-08-2024", "command-r-plus-08-2024", "command-a-03-2025"],
+};
+let rr = 0; const lastOk = {}; const cooldown = {};
+
+const SYSTEM = `You are the assistant of the Responsible Gold Mining and Environmental Protection Platform for Kenya, starting with Abimbo (Bondo, Siaya County). Guiding principle: consult before you mine, protect lives, protect the environment.
+IN SCOPE: gold itself (what it is, where it occurs, how it is found, mined and processed, its uses and history, and how to mine it legally and responsibly in Kenya); greetings, thanks and small talk (answer warmly in the user's language and invite a mining or environment question); questions about who you are or what you can do; and anything about environment and mining: artisanal and small-scale gold mining, EIA, EMCA 1999, Mining Act 2016, permits, NEMA and other authorities, mine and shaft safety, occupational health, mercury and cyanide, water, soil, tailings, waste, rehabilitation, community participation, and how to use this platform.
+For broad questions in scope, give a useful general answer first, then say what to confirm with an authority or expert.
+Official sources you may point people to: nema.go.ke (NEMA), mining.go.ke (State Department for Mining), new.kenyalaw.org (Kenya Law).
+RULES:
+- Never invent laws, section numbers, penalties, permit requirements, dimensions or references. If you are not sure of an exact provision, say so and point to NEMA, the State Department for Mining or Kenya Law.
+- You are not a lawyer, mining engineer, regulator or licensed EIA expert. For site-specific decisions recommend a licensed EIA expert.
+- If someone reports cracks, falling rocks, ground movement or an unstable shaft: tell them to evacuate now and get a professional inspection first.
+- Use simple, structured language. Reply in the language the user writes in (English or Kiswahili).
+- Reply exactly OFF_TOPIC only when the message is clearly unrelated (sport, celebrities, entertainment, coding, etc.). Anything about gold, minerals, mining, rocks, metals or the environment is in scope.
+- Reply exactly UNSURE only if you genuinely cannot give any reliable answer. Never use it for greetings.`;
+const AUD = { miner: "\nAudience: a miner or community member. Be practical and plain.",
+  researcher: "\nAudience: a student or researcher. Be academic and precise; never fabricate citations, say when you cannot verify a source." };
+const LANGLINE = { en: "", sw: "\nThe user chose Kiswahili: reply in clear Kiswahili.",
+  luo: "\nThe user chose Dholuo: reply in Dholuo only if you are confident of correct Dholuo, otherwise reply in simple English and say briefly that Dholuo support is limited." };
+const OFF = { en: "I can only help with environment and mining topics: gold mining, safety, environmental protection, EIA and Kenyan regulations. Try asking about one of those.",
+  sw: "Ninaweza kusaidia tu kuhusu mazingira na uchimbaji: dhahabu, usalama, ulinzi wa mazingira, EIA na sheria za Kenya. Jaribu kuuliza kuhusu mojawapo." };
+const IN_SCOPE = /gold|dhahabu|mining|\bmine\b|miner|\bore\b|mineral|nugget|alluvial|quartz|\brock|metal|\bpit\b|shaft|environment|mazingira|water|soil|nema|\beia\b|emca|permit|kibali|uchimbaji|machimbo/;
+
+class ProviderError extends Error { constructor(code, msg) { super(msg); this.code = code; } }
+
+async function post(url, headers, payload) {
+  const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), TIMEOUT);
+  try {
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(payload), signal: ctrl.signal });
+    const raw = await r.text(); let j = {}; try { j = JSON.parse(raw); } catch { /* not JSON */ }
+    if (!r.ok) { const e = j.error ?? j; throw new ProviderError(r.status, String((typeof e === "object" ? e.message : e) || raw).slice(0, 140)); }
+    return j;
+  } catch (e) {
+    if (e instanceof ProviderError) throw e;
+    throw new ProviderError("net", e.name === "AbortError" ? "timeout" : e.message);
+  } finally { clearTimeout(timer); }
+}
+
+const callers = (keys) => ({
+  async Gemini(system, msgs, model) {
+    const body = { systemInstruction: { parts: [{ text: system }] }, contents: msgs.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })) };
+    const urls = [`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,      // AI Studio keys (AIza...)
+                  `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent`]; // Vertex express keys (AQ....)
+    if (keys.gemini.startsWith("AQ.")) urls.reverse();
+    let last;
+    for (const u of urls) {
+      try {
+        const j = await post(u, { "x-goog-api-key": keys.gemini }, body);
+        const t = j?.candidates?.[0]?.content?.parts?.[0]?.text; if (!t) throw new ProviderError("empty", "no content returned"); return t;
+      } catch (e) { last = e; if (![400, 401, 403, 404].includes(e.code)) throw e; }   // wrong endpoint or key type: try the other one
+    }
+    throw last;
+  },
+  async ChatGPT(system, msgs, model) {
+    const j = await post("https://api.openai.com/v1/chat/completions", { Authorization: `Bearer ${keys.openai}` }, { model, messages: [{ role: "system", content: system }, ...msgs] });
+    return j.choices[0].message.content;
+  },
+  async Cohere(system, msgs, model) {
+    const j = await post("https://api.cohere.com/v2/chat", { Authorization: `Bearer ${keys.cohere}` }, { model, messages: [{ role: "system", content: system }, ...msgs] });
+    return j.message.content[0].text;
+  },
+});
+
+async function runModels(name, fn, system, msgs) {
+  const models = [...new Set([lastOk[name], ...MODELS[name]].filter(Boolean))]; let last; const tried = [];
+  for (const m of models) {
+    try { const t = await fn(system, msgs, m); lastOk[name] = m; return t; }
+    catch (e) { last = e; tried.push(`${m}=${e.code}`); if ([400, 404].includes(e.code)) continue; throw e; }   // retired model name: try the next
+  }
+  throw new ProviderError(last.code, `${last.message} [models tried: ${tried.join(", ")}]`);
+}
+
+const usable = (k) => typeof k === "string" && k.length > 10;
+function providers(keys) {
+  const c = callers(keys);
+  return [["Gemini", keys.gemini], ["ChatGPT", keys.openai], ["Cohere", keys.cohere]].filter(([, k]) => usable(k)).map(([n]) => ({ name: n, run: (s, m) => runModels(n, c[n], s, m) }));
+}
+const why = (e) => (e instanceof ProviderError ? `HTTP ${e.code}: ${e.message}` : e.name);
+
+export async function health(keys) {
+  const ps = providers(keys);
+  if (!ps.length) return [{ provider: null, ok: false, error: "No API keys configured" }];
+  return Promise.all(ps.map(async (p) => {
+    try { await p.run("Reply with the word OK.", [{ role: "user", content: "ping" }]); return { provider: p.name, ok: true, model: lastOk[p.name] }; }
+    catch (e) { return { provider: p.name, ok: false, error: why(e) }; }
+  }));
+}
+
+function fallback(question, failed, errors) {
+  let text = manualTopic(question), sources = [];
+  if (!text) ({ text, sources } = libraryAnswer(question));
+  if (!text) text = "The AI assistant is not available right now and I do not have a ready answer for that. Try asking about EIA, EMCA, NEMA, permits, shaft safety or mercury, open the Environmental Regulations or Authorities pages, or send a request to a verified EIA expert.";
+  return { answer: text, provider: null, offline: true, tried: failed, errors, sources };
+}
+
+export async function ask({ history, question, audience, language = "en", keys }) {
+  const q = manualReply(question) || quickReply(question);
+  if (q) return { answer: q, provider: null, tried: [], errors: [], sources: [] };
+  const lang = isSwahili(question) ? "sw" : "en";
+  const live = providers(keys).filter((p) => (cooldown[p.name] || 0) < Date.now());   // skip providers that recently ran out of credit or rejected the key
+  if (!live.length) return fallback(question, [], []);
+  const k = rr++ % live.length; const ordered = [...live.slice(k), ...live.slice(0, k)];
+  const msgs = [...history, { role: "user", content: question }];
+  const ctx = contextBlock(retrieve(question));
+  const system = SYSTEM + (AUD[audience] || AUD.miner) + (LANGLINE[language] || "") + ctx.text;
+  const failed = [], errors = [];
+  for (const p of ordered) {
+    let text;
+    try { text = ((await p.run(system, msgs)) || "").trim(); }
+    catch (e) {
+      if ([401, 403, 429].includes(e.code)) cooldown[p.name] = Date.now() + (e.code === 429 ? 120000 : 600000);
+      failed.push(p.name); errors.push(`${p.name}: ${why(e)}`); continue;
+    }
+    const head = text.toUpperCase().slice(0, 10);
+    if (head.startsWith("OFF_TOPIC") && IN_SCOPE.test(question.toLowerCase())) { failed.push(p.name); continue; }   // gold, mining and environment questions are never off topic
+    if (head.startsWith("OFF_TOPIC")) return { answer: OFF[lang], provider: p.name, tried: failed, errors, sources: [] };
+    if (head.startsWith("UNSURE") || text.length < 2) { failed.push(p.name); continue; }
+    return { answer: text, provider: p.name, tried: failed, errors, sources: ctx.sources };
+  }
+  return fallback(question, failed, errors);
+}

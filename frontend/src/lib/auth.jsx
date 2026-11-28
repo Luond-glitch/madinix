@@ -1,0 +1,85 @@
+import { createContext, useContext, useEffect, useState } from "react";
+import { browserLocalPersistence, browserSessionPersistence, createUserWithEmailAndPassword, deleteUser, onAuthStateChanged, sendPasswordResetEmail,
+  setPersistence, signInWithEmailAndPassword, signOut } from "firebase/auth";
+import { deleteDoc, doc, getDoc, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
+import { auth, db } from "./firebase.js";
+import { minerEmail, normalizePhone, toFirebasePw } from "./pw.js";
+
+const Ctx = createContext(null);
+export const useAuth = () => useContext(Ctx);
+const MISMATCH = "Those details don't match an account. Check them and try again.";
+
+export function authMessage(e, portal) {
+  const c = e?.code || "";
+  if (c === "auth/email-already-in-use") return portal === "miner" ? "That username is already taken." : "An account with that email already exists.";
+  if (["auth/invalid-credential", "auth/user-not-found", "auth/wrong-password", "auth/invalid-email", "auth/missing-password"].includes(c)) return MISMATCH;
+  if (c === "auth/too-many-requests") return "Too many attempts. Please wait a few minutes and try again.";
+  if (c === "auth/user-disabled") return "This account has been deactivated. Contact support.";
+  if (c === "auth/network-request-failed") return "Cannot reach the server. Check your internet connection.";
+  if (c === "auth/operation-not-allowed") return "This sign-in method is not turned on in Firebase yet (Authentication > Sign-in method).";
+  if (c === "permission-denied") return "That was not allowed. Check your details and try again.";
+  return e?.message || "Something went wrong. Try again.";
+}
+
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(undefined);   // undefined = still checking, null = signed out
+  useEffect(() => {
+    let offUser = () => {}, offExpert = () => {}, timer;
+    const offAuth = onAuthStateChanged(auth, (fb) => {
+      offUser(); offExpert(); clearTimeout(timer);
+      // a temporary phone-verification user (used only for password reset by phone) is not a signed-in member
+      if (!fb || fb.providerData.some((p) => p.providerId === "phone")) { setUser(null); return; }
+      let u = null, ex = null, watching = false;
+      const push = () => {
+        if (!u) return;
+        if (u.active === false) { signOut(auth); return; }
+        setUser({ uid: fb.uid, ...u, verification: u.role === "expert" ? (ex?.verification ?? "pending") : null, expert: ex });
+      };
+      offUser = onSnapshot(doc(db, "users", fb.uid), (s) => {
+        u = s.exists() ? s.data() : null;
+        if (!u) return;
+        clearTimeout(timer);
+        if (u.role === "expert" && !watching) { watching = true; offExpert = onSnapshot(doc(db, "experts", fb.uid), (x) => { ex = x.exists() ? x.data() : null; push(); }); }
+        push();
+      }, () => setUser(null));
+      timer = setTimeout(() => { if (!u) { signOut(auth); setUser(null); } }, 8000);   // signed in but no profile document: do not hang
+    });
+    return () => { offAuth(); offUser(); offExpert(); clearTimeout(timer); };
+  }, []);
+
+  const login = async (portal, identifier, password, remember) => {
+    await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence);
+    const email = portal === "miner" ? minerEmail(identifier) : identifier.trim();
+    const cred = await signInWithEmailAndPassword(auth, email, toFirebasePw(password));
+    const snap = await getDoc(doc(db, "users", cred.user.uid));
+    if (!snap.exists() || snap.data().role !== portal) { await signOut(auth); throw new Error(MISMATCH); }   // right password, wrong portal
+    if (snap.data().active === false) { await signOut(auth); throw new Error("This account has been deactivated. Contact support."); }
+  };
+
+  const register = async (portal, f) => {
+    const email = portal === "miner" ? minerEmail(f.username) : f.email.trim();
+    const cred = await createUserWithEmailAndPassword(auth, email, toFirebasePw(f.password));
+    const uid = cred.user.uid; const base = { active: true, language: "en", createdAt: serverTimestamp() };
+    const undo = async () => { await deleteDoc(doc(db, "users", uid)).catch(() => {}); await deleteUser(cred.user).catch(() => {}); };
+    const phone = f.phone ? normalizePhone(f.phone) : null;
+    try {
+      if (portal === "miner") await setDoc(doc(db, "users", uid), { ...base, role: "miner", username: f.username.trim().toLowerCase(), phone });
+      if (portal === "researcher") {
+        const p = { institution: f.institution, discipline: f.discipline, interests: f.interests, county: f.county };
+        await setDoc(doc(db, "users", uid), { ...base, role: "researcher", fullName: f.full_name.trim(), email, ...(phone ? { phone } : {}), ...Object.fromEntries(Object.entries(p).filter(([, v]) => v)) });
+      }
+      if (portal === "expert") {
+        await setDoc(doc(db, "users", uid), { ...base, role: "expert", fullName: f.full_name.trim(), email, phone });
+        try { await setDoc(doc(db, "licences", f.eia_licence_no.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-")), { uid, createdAt: serverTimestamp() }); }
+        catch { await undo(); throw new Error("That EIA licence number is already registered."); }
+        await setDoc(doc(db, "experts", uid), { name: f.full_name.trim(), firm: f.firm_name || "", location: f.location.trim(), county: f.county.trim(), licence: f.eia_licence_no.trim(),
+          qualifications: f.qualifications || "", expertise: f.expertise || "", years: f.years_experience ? Number(f.years_experience) : null, bio: "", availability: "available",
+          services: [], whatsapp: false, verification: "pending", ratingSum: 0, ratingCount: 0, createdAt: serverTimestamp() });   // stays "pending" until an administrator verifies the licence
+      }
+    } catch (e) { if (portal !== "expert" || !String(e.message).includes("licence")) await undo(); throw e; }
+  };
+
+  const sendEmailReset = (email) => sendPasswordResetEmail(auth, email.trim());   // Firebase sends the email; the reply is the same whether or not the account exists
+  const logout = () => signOut(auth);
+  return <Ctx.Provider value={{ user, login, register, logout, sendEmailReset }}>{children}</Ctx.Provider>;
+}

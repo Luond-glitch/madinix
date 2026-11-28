@@ -1,0 +1,14 @@
+rules_version = '2';
+// Consultation files: only the two people in an accepted request can read or add them. PDF, PNG, JPG, DOCX up to 5 MB.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /requests/{rid}/{file} {
+      function req() { return firestore.get(/databases/(default)/documents/requests/$(rid)).data; }
+      function party() { return request.auth != null && (req().minerId == request.auth.uid || req().expertId == request.auth.uid); }
+      allow read: if party();
+      allow create: if party() && req().status == 'accepted' && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType in ['application/pdf', 'image/png', 'image/jpeg', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+      allow update, delete: if false;
+    }
+  }
+}

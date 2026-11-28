@@ -1,0 +1,22 @@
+/* Plain CSS on purpose (no Tailwind @apply), so it works as a separate file. */
+.wa-btn { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem 1.1rem; border-radius: .6rem; font-weight: 600; font-size: .9rem;
+    color: #fff; text-decoration: none; background: linear-gradient(180deg, #2fe075, #128c4a); box-shadow: 0 2px 8px rgba(18, 140, 74, .4);
+    transition: transform .25s ease, box-shadow .25s ease, filter .25s ease; }
+  .wa-btn:hover { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(255, 216, 77, .45); }
+  .wa-btn:focus-visible { outline: 3px solid #ffd84d; outline-offset: 2px; }
+  .wa-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+  .wa-btn svg { width: 1.1rem; height: 1.1rem; fill: currentColor; flex: none; }
+  
+  .wa-topics { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .wa-note { border-left: 4px solid #25d366; background: rgba(255, 255, 255, .08); border-radius: .6rem; padding: .6rem .8rem; font-size: .875rem; }
+  .wa-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; border-radius: .6rem; background: rgba(255, 255, 255, .1); padding: .75rem; }
+  
+  .wa-switch { position: relative; flex: none; width: 3.4rem; height: 1.9rem; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .25); cursor: pointer; transition: background .3s ease; }
+  .wa-switch::after { content: ""; position: absolute; top: .2rem; left: .2rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #fff; transition: transform .3s ease; }
+  .wa-switch[aria-checked="true"] { background: #25d366; }
+  .wa-switch[aria-checked="true"]::after { transform: translateX(1.5rem); }
+  .wa-switch:focus-visible { outline: 3px solid #ffd84d; outline-offset: 2px; }
+  .wa-switch:disabled { opacity: .6; cursor: wait; }
+  
+  @media (prefers-reduced-motion: reduce) { .wa-btn, .wa-switch, .wa-switch::after { transition: none; } .wa-btn:hover { transform: none; } }
+  

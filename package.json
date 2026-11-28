@@ -1,0 +1,13 @@
+{
+  "name": "nexmine",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "seed": "node scripts/seed.mjs",
+    "test:rules": "firebase emulators:exec --only firestore \"node --test tests/\"",
+    "deploy": "firebase deploy"
+  },
+  "devDependencies": { "firebase": "^11.0.0", "firebase-admin": "^13.0.0", "@firebase/rules-unit-testing": "^4.0.0", "firebase-tools": "^13.0.0" }
+}

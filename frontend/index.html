@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <!-- MERGED AND FIXED CSP TAG -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    img-src 'self' data: blob: https://tile.openstreetmap.org;
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+    font-src 'self' https://fonts.gstatic.com;
+    script-src 'self' https://apis.google.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com;
+    frame-src https://www.google.com https://nexmine-53de7.firebaseapp.com;
+    connect-src 'self' 
+      https://*.googleapis.com 
+      https://*.firebaseio.com 
+      wss://*.firebaseio.com 
+      https://*.cloudfunctions.net 
+      https://*.run.app 
+      https://*.google-analytics.com 
+      https://*.analytics.google.com 
+      https://www.googletagmanager.com
+      https://nexmine-ai-proxy.nexmine-company.workers.dev 
+      https://nexmine-53de7.web.app 
+      http://localhost:5173;
+  " />
+
+  <title>Responsible Gold Mining Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="icon" href="/images/logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

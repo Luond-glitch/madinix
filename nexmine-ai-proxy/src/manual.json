@@ -1,0 +1,121 @@
+{
+    "replies": {
+     "hello": "Hello! How can I help with mining or the environment today?",
+     "hi": "Hello! How can I help with mining or the environment today?",
+     "hey": "Hey there! How can I help with mining or the environment today?",
+     "hello there": "Hello! How can I help with mining or the environment today?",
+     "how are you": "I'm fine, thank you! How can I help with mining or the environment today?",
+     "how are you doing": "I'm doing well, thank you! How can I help with mining or the environment today?",
+     "good morning": "Good morning! How can I help with mining or the environment today?",
+     "good afternoon": "Good afternoon! How can I help with mining or the environment today?",
+     "good evening": "Good evening! How can I help with mining or the environment today?",
+     "good night": "Good night! Stay safe.",
+     "thanks": "You're welcome! How can I help with mining or the environment today?",
+     "thank you": "You're welcome! Ask me anytime.",
+     "ok": "Alright! Ask me anything about mining safety or the environment.",
+     "okay": "Alright! Ask me anything about mining safety or the environment.",
+     "bye": "Goodbye! Stay safe and protect the environment.",
+     "goodbye": "Goodbye! Stay safe and protect the environment.",
+     "who are you": "I'm the Responsible Gold Mining assistant. I can help with safe gold mining, shaft safety, environmental protection, EIA, permits, Kenyan mining and environmental law, and finding official websites and EIA experts on this platform.",
+     "what can you do": "I'm the Responsible Gold Mining assistant. I can help with safe gold mining, shaft safety, environmental protection, EIA, permits, Kenyan mining and environmental law, and finding official websites and EIA experts on this platform.",
+     "help": "I'm the Responsible Gold Mining assistant. I can help with safe gold mining, shaft safety, environmental protection, EIA, permits, Kenyan mining and environmental law, and finding official websites and EIA experts on this platform.",
+     "habari": "Mzuri, asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+     "habari yako": "Mzuri, asante! Wewe je? Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+     "habari gani": "Nzuri! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+     "habari za asubuhi": "Nzuri, asante! Habari za asubuhi. Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+     "habari za mchana": "Nzuri, asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+     "habari za jioni": "Nzuri, asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+     "habari za siku": "Nzuri, asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+     "hujambo": "Sijambo, asante! Na wewe je? Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+     "hamjambo": "Hatujambo, asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+     "jambo": "Jambo! Karibu. Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+     "mambo": "Poa! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+     "mambo vipi": "Poa kabisa! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+     "niaje": "Poa! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+     "sasa": "Poa! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+     "vipi": "Safi! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+     "shikamoo": "Marahaba! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+     "karibu": "Asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+     "pole": "Asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+     "pole na kazi": "Asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+     "asante": "Karibu sana! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+     "asante sana": "Karibu sana! Uliza wakati wowote.",
+     "sawa": "Sawa! Niulize kuhusu uchimbaji salama au mazingira.",
+     "kwaheri": "Kwaheri! Kaa salama na ulinde mazingira.",
+     "tutaonana": "Tutaonana! Kaa salama.",
+     "usiku mwema": "Usiku mwema pia! Kaa salama.",
+     "wewe ni nani": "Mimi ni msaidizi wa Uchimbaji Dhahabu kwa Uwajibikaji. Naweza kusaidia kuhusu uchimbaji salama, usalama wa mashimo, ulinzi wa mazingira, EIA, vibali, sheria za Kenya, na kupata tovuti rasmi na wataalamu wa EIA kwenye jukwaa hili.",
+     "unaweza kufanya nini": "Mimi ni msaidizi wa Uchimbaji Dhahabu kwa Uwajibikaji. Naweza kusaidia kuhusu uchimbaji salama, usalama wa mashimo, ulinzi wa mazingira, EIA, vibali, sheria za Kenya, na kupata tovuti rasmi na wataalamu wa EIA kwenye jukwaa hili.",
+     "msaada": "Mimi ni msaidizi wa Uchimbaji Dhahabu kwa Uwajibikaji. Naweza kusaidia kuhusu uchimbaji salama, usalama wa mashimo, ulinzi wa mazingira, EIA, vibali, sheria za Kenya, na kupata tovuti rasmi na wataalamu wa EIA kwenye jukwaa hili."
+    },
+    "rules": [
+     [
+      "collaps|crack|falling rock|unstable|trapped|(shaft|pit).{0,20}(moving|caving|flood)|ground (is )?mov|kuporomoka|nyufa",
+      "If the ground is cracking, rocks are falling or the shaft is moving: leave now, stop everyone from entering, and call 999 or 112. Do not go back in to rescue people. Wait for trained rescuers."
+     ],
+     [
+      "ambulance|hotline|emergency number|red cross|toll.?free|namba ya dharura|simu ya dharura",
+      "In an emergency call 999 or 112. Kenya Red Cross: 1199 (toll-free). To report pollution or a chemical spill to NEMA: 0786 101 100 or 0741 101 100. Open 'Contact and Support' in the menu for all numbers."
+     ],
+     [
+      "what('?s| is) (the )?gold|^gold$|define gold|gold means|dhahabu ni nini",
+      "Gold is a soft, dense, yellow metal (chemical symbol Au, atomic number 79) that does not rust or tarnish. It is used in jewellery, electronics, dentistry and as a store of value. In nature it occurs as tiny grains or nuggets in rock veins (reef or lode deposits) and in river sediments and gravels (alluvial or placer deposits)."
+     ],
+     [
+      "(how|where).{0,25}(mine|dig|extract|find|get|recover|start).{0,25}gold|start(ing)? gold mining|gold mining (steps|process)|kuchimba dhahabu|uchimbaji wa dhahabu",
+      "In general, small-scale gold mining in Kenya involves: (1) confirming land rights or consent, (2) getting the right permit or licence from the State Department for Mining through the Online Mining Cadastre, (3) asking NEMA or a licensed EIA expert whether you need an EIA licence, (4) choosing a safe method with a qualified person, for example panning or sluicing for alluvial gold, or underground work for reef gold, which is much riskier, (5) recovering gold without mercury where possible, and (6) planning how to close and restore the land. Open 'Mining Education' for the details, and 'Environmental Regulations' for the official sources."
+     ],
+     [
+      "(gold|dhahabu).{0,20}pric|pric.{0,20}gold|bei ya dhahabu",
+      "I cannot give live gold prices. Prices change every day. Ask a licensed gold dealer, and confirm with the State Department for Mining which buyers are licensed."
+     ],
+     [
+      "(where|how).{0,30}gold.{0,20}(found|occur|located|form)|gold deposit|gold ore|alluvial|placer|reef|quartz",
+      "Gold occurs in two main ways: alluvial or placer gold in river sediments and gravels, usually worked in shallow pits or by washing; and hard-rock or reef gold in veins and rock, which often needs deeper workings and carries higher ground risks. A geologist or mining professional can tell you what a site holds. See 'Mining Education'."
+     ],
+     [
+      "structure|ground support|timber|support (a )?shaft|pit wall|benching|how (do|should) i (build|dig|design)|miundo",
+      "There is no single best structure: safe design depends on the ground, water and depth, and a qualified mining or geotechnical engineer must decide it for your site. General principles: support must match the ground; cut open pit walls to slope or step down rather than stand vertical; keep spoil, vehicles and people back from edges; build a secure collar at the top of a shaft; drain water away; inspect before every shift and after rain. Open 'Mining Education' for more. I cannot give sizes or spacings."
+     ],
+     [
+      "report.*(pollution|incident|spill)|(pollution|incident|spill).*report|ripoti.*uchafuzi",
+      "Report environmental incidents to NEMA: 0786 101 100, 0741 101 100 or incidence@nema.go.ke (from NEMA's service charter 2025 to 2027). For an emergency where people are in danger, call 999 or 112."
+     ],
+     [
+      "\\beia\\b|impact assessment|tathmini ya athari",
+      "An Environmental Impact Assessment (EIA) is a study of how a project could affect people and the environment, with a plan to reduce harm. In Kenya, EIA licences are applied for through NEMA and the study is prepared by a licensed EIA expert. Use 'EIA Experts' in the menu to find a verified expert, and 'Environmental Regulations' for the official links."
+     ],
+     [
+      "\\bemca\\b|environmental management (and )?co.?ordination",
+      "EMCA is the Environmental Management and Co-ordination Act, the main environmental law in Kenya. NEMA works under it and EIA licences are applied for under it. Open 'Environmental Regulations' in the menu for the official Kenya Law link."
+     ],
+     [
+      "\\bnema\\b|national environment management",
+      "NEMA is the National Environment Management Authority. It issues environmental licences, including EIA licences, and handles environmental compliance. See 'Authorities' in the menu for its website and licensing page."
+     ],
+     [
+      "who (regulates|controls|licen[cs]es)|which authorit|mamlaka",
+      "The State Department for Mining regulates the mining sector. NEMA handles environmental licensing and compliance. The Directorate of Occupational Safety and Health Services deals with workplace safety, and the Water Resources Authority with water use. Open 'Authorities' in the menu for websites."
+     ],
+     [
+      "permit|licen[cs]e|kibali|artisanal",
+      "The Mining Act 2016 and the Mining (Licence and Permit) Regulations 2017 cover mining permits, including artisanal mining permits. Applications go through the Online Mining Cadastre run by the State Department for Mining. Confirm current requirements and fees with them, and ask NEMA or an EIA expert whether you also need an EIA licence. See 'Environmental Regulations' for the official links."
+     ],
+     [
+      "mercury|zebaki",
+      "Mercury harms the nervous system, kidneys and unborn children, and pollutes water and fish. Do not burn mercury or amalgam in the open or at home, and do not throw it into water or soil. Ask an expert about mercury-free methods. See 'Environmental Protection' for more."
+     ],
+     [
+      "cyanide|sianidi",
+      "Cyanide is extremely poisonous. Do not use or store it without training, approval and safe handling. Ask NEMA and a qualified expert before any chemical is used to process ore."
+     ],
+     [
+      "expert|consult|mtaalamu",
+      "Open 'EIA Experts' in the menu to see verified experts, then choose 'Request consultation'. You can also send a request to all verified experts from 'My Requests'."
+     ],
+     [
+      "\\bgold\\b|dhahabu",
+      "Gold is a soft, dense, yellow metal used in jewellery, electronics and as a store of value. On this platform I can help with how gold occurs, how it is mined safely and legally in Kenya, permits and EIA, protecting water and soil, and avoiding mercury. Try asking, for example: 'How can I mine gold safely?' or 'Do I need a permit to mine gold?'"
+     ]
+    ]
+   }

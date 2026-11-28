@@ -1,0 +1,11 @@
+# Keep the "name" line you already have in your wrangler.toml (it decides the Worker's web address).
+# Make sure the file contains these lines:
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+GEMINI_MODEL = "gemini-2.5-flash"
+OPENAI_MODEL = "gpt-4o-mini"
+COHERE_MODEL = "command-r-08-2024"
+# Optional: only these websites may call the Worker (leave out to keep it open)
+# ALLOWED_ORIGINS = "https://nexmine-53de7.web.app,https://nexmine-53de7.firebaseapp.com,http://localhost:5173"
