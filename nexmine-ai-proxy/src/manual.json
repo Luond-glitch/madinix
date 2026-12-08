@@ -1,121 +1,162 @@
 {
     "replies": {
-     "hello": "Hello! How can I help with mining or the environment today?",
-     "hi": "Hello! How can I help with mining or the environment today?",
-     "hey": "Hey there! How can I help with mining or the environment today?",
-     "hello there": "Hello! How can I help with mining or the environment today?",
-     "how are you": "I'm fine, thank you! How can I help with mining or the environment today?",
-     "how are you doing": "I'm doing well, thank you! How can I help with mining or the environment today?",
-     "good morning": "Good morning! How can I help with mining or the environment today?",
-     "good afternoon": "Good afternoon! How can I help with mining or the environment today?",
-     "good evening": "Good evening! How can I help with mining or the environment today?",
-     "good night": "Good night! Stay safe.",
-     "thanks": "You're welcome! How can I help with mining or the environment today?",
-     "thank you": "You're welcome! Ask me anytime.",
-     "ok": "Alright! Ask me anything about mining safety or the environment.",
-     "okay": "Alright! Ask me anything about mining safety or the environment.",
-     "bye": "Goodbye! Stay safe and protect the environment.",
-     "goodbye": "Goodbye! Stay safe and protect the environment.",
-     "who are you": "I'm the Responsible Gold Mining assistant. I can help with safe gold mining, shaft safety, environmental protection, EIA, permits, Kenyan mining and environmental law, and finding official websites and EIA experts on this platform.",
-     "what can you do": "I'm the Responsible Gold Mining assistant. I can help with safe gold mining, shaft safety, environmental protection, EIA, permits, Kenyan mining and environmental law, and finding official websites and EIA experts on this platform.",
-     "help": "I'm the Responsible Gold Mining assistant. I can help with safe gold mining, shaft safety, environmental protection, EIA, permits, Kenyan mining and environmental law, and finding official websites and EIA experts on this platform.",
-     "habari": "Mzuri, asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
-     "habari yako": "Mzuri, asante! Wewe je? Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
-     "habari gani": "Nzuri! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
-     "habari za asubuhi": "Nzuri, asante! Habari za asubuhi. Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
-     "habari za mchana": "Nzuri, asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
-     "habari za jioni": "Nzuri, asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
-     "habari za siku": "Nzuri, asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
-     "hujambo": "Sijambo, asante! Na wewe je? Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
-     "hamjambo": "Hatujambo, asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
-     "jambo": "Jambo! Karibu. Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
-     "mambo": "Poa! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
-     "mambo vipi": "Poa kabisa! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
-     "niaje": "Poa! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
-     "sasa": "Poa! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
-     "vipi": "Safi! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
-     "shikamoo": "Marahaba! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
-     "karibu": "Asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
-     "pole": "Asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
-     "pole na kazi": "Asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
-     "asante": "Karibu sana! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
-     "asante sana": "Karibu sana! Uliza wakati wowote.",
-     "sawa": "Sawa! Niulize kuhusu uchimbaji salama au mazingira.",
-     "kwaheri": "Kwaheri! Kaa salama na ulinde mazingira.",
-     "tutaonana": "Tutaonana! Kaa salama.",
-     "usiku mwema": "Usiku mwema pia! Kaa salama.",
-     "wewe ni nani": "Mimi ni msaidizi wa Uchimbaji Dhahabu kwa Uwajibikaji. Naweza kusaidia kuhusu uchimbaji salama, usalama wa mashimo, ulinzi wa mazingira, EIA, vibali, sheria za Kenya, na kupata tovuti rasmi na wataalamu wa EIA kwenye jukwaa hili.",
-     "unaweza kufanya nini": "Mimi ni msaidizi wa Uchimbaji Dhahabu kwa Uwajibikaji. Naweza kusaidia kuhusu uchimbaji salama, usalama wa mashimo, ulinzi wa mazingira, EIA, vibali, sheria za Kenya, na kupata tovuti rasmi na wataalamu wa EIA kwenye jukwaa hili.",
-     "msaada": "Mimi ni msaidizi wa Uchimbaji Dhahabu kwa Uwajibikaji. Naweza kusaidia kuhusu uchimbaji salama, usalama wa mashimo, ulinzi wa mazingira, EIA, vibali, sheria za Kenya, na kupata tovuti rasmi na wataalamu wa EIA kwenye jukwaa hili."
+      "hello": "Hello! How can I help with mining or the environment today?",
+      "hi": "Hello! How can I help with mining or the environment today?",
+      "hey": "Hey there! How can I help with mining or the environment today?",
+      "hello there": "Hello! How can I help with mining or the environment today?",
+      "how are you": "I'm fine, thank you! How can I help with mining or the environment today?",
+      "how are you doing": "I'm doing well, thank you! How can I help with mining or the environment today?",
+      "good morning": "Good morning! How can I help with mining or the environment today?",
+      "good afternoon": "Good afternoon! How can I help with mining or the environment today?",
+      "good evening": "Good evening! How can I help with mining or the environment today?",
+      "good night": "Good night! Stay safe.",
+      "thanks": "You're welcome! How can I help with mining or the environment today?",
+      "thank you": "You're welcome! Ask me anytime.",
+      "ok": "Alright! Ask me anything about mining safety or the environment.",
+      "okay": "Alright! Ask me anything about mining safety or the environment.",
+      "bye": "Goodbye! Stay safe and protect the environment.",
+      "goodbye": "Goodbye! Stay safe and protect the environment.",
+      "who are you": "I am the Responsible Mineral Extraction and Environmental Protection Assistant. I can help with responsible extraction of gold, sand and other minerals, excavation safety, environmental protection, EIA, permits, Kenyan mining and environmental law, and finding official websites and EIA experts on this platform.",
+      "what can you do": "I am the Responsible Mineral Extraction and Environmental Protection Assistant. I can help with responsible extraction of gold, sand and other minerals, excavation safety, environmental protection, EIA, permits, Kenyan mining and environmental law, and finding official websites and EIA experts on this platform.",
+      "help": "I am the Responsible Mineral Extraction and Environmental Protection Assistant. I can help with responsible extraction of gold, sand and other minerals, excavation safety, environmental protection, EIA, permits, Kenyan mining and environmental law, and finding official websites and EIA experts on this platform.",
+      "habari": "Mzuri, asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+      "habari yako": "Mzuri, asante! Wewe je? Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+      "habari gani": "Nzuri! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+      "habari za asubuhi": "Nzuri, asante! Habari za asubuhi. Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+      "habari za mchana": "Nzuri, asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+      "habari za jioni": "Nzuri, asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+      "habari za siku": "Nzuri, asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+      "hujambo": "Sijambo, asante! Na wewe je? Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+      "hamjambo": "Hatujambo, asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+      "jambo": "Jambo! Karibu. Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+      "mambo": "Poa! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+      "mambo vipi": "Poa kabisa! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+      "niaje": "Poa! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+      "sasa": "Poa! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+      "vipi": "Safi! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+      "shikamoo": "Marahaba! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+      "karibu": "Asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+      "pole": "Asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+      "pole na kazi": "Asante! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+      "asante": "Karibu sana! Naweza kukusaidia vipi kuhusu uchimbaji au mazingira leo?",
+      "asante sana": "Karibu sana! Uliza wakati wowote.",
+      "sawa": "Sawa! Niulize kuhusu uchimbaji salama au mazingira.",
+      "kwaheri": "Kwaheri! Kaa salama na ulinde mazingira.",
+      "tutaonana": "Tutaonana! Kaa salama.",
+      "usiku mwema": "Usiku mwema pia! Kaa salama.",
+      "wewe ni nani": "Mimi ni msaidizi wa Uchimbaji wa Madini kwa Uwajibikaji na Ulinzi wa Mazingira. Naweza kusaidia kuhusu uchimbaji salama, usalama wa mashimo, ulinzi wa mazingira, EIA, vibali, sheria za Kenya, na kupata tovuti rasmi na wataalamu wa EIA kwenye jukwaa hili.",
+      "unaweza kufanya nini": "Mimi ni msaidizi wa Uchimbaji wa Madini kwa Uwajibikaji na Ulinzi wa Mazingira. Naweza kusaidia kuhusu uchimbaji salama, usalama wa mashimo, ulinzi wa mazingira, EIA, vibali, sheria za Kenya, na kupata tovuti rasmi na wataalamu wa EIA kwenye jukwaa hili.",
+      "msaada": "Mimi ni msaidizi wa Uchimbaji wa Madini kwa Uwajibikaji na Ulinzi wa Mazingira. Naweza kusaidia kuhusu uchimbaji salama, usalama wa mashimo, ulinzi wa mazingira, EIA, vibali, sheria za Kenya, na kupata tovuti rasmi na wataalamu wa EIA kwenye jukwaa hili."
     },
     "rules": [
-     [
-      "collaps|crack|falling rock|unstable|trapped|(shaft|pit).{0,20}(moving|caving|flood)|ground (is )?mov|kuporomoka|nyufa",
-      "If the ground is cracking, rocks are falling or the shaft is moving: leave now, stop everyone from entering, and call 999 or 112. Do not go back in to rescue people. Wait for trained rescuers."
-     ],
-     [
-      "ambulance|hotline|emergency number|red cross|toll.?free|namba ya dharura|simu ya dharura",
-      "In an emergency call 999 or 112. Kenya Red Cross: 1199 (toll-free). To report pollution or a chemical spill to NEMA: 0786 101 100 or 0741 101 100. Open 'Contact and Support' in the menu for all numbers."
-     ],
-     [
-      "what('?s| is) (the )?gold|^gold$|define gold|gold means|dhahabu ni nini",
-      "Gold is a soft, dense, yellow metal (chemical symbol Au, atomic number 79) that does not rust or tarnish. It is used in jewellery, electronics, dentistry and as a store of value. In nature it occurs as tiny grains or nuggets in rock veins (reef or lode deposits) and in river sediments and gravels (alluvial or placer deposits)."
-     ],
-     [
-      "(how|where).{0,25}(mine|dig|extract|find|get|recover|start).{0,25}gold|start(ing)? gold mining|gold mining (steps|process)|kuchimba dhahabu|uchimbaji wa dhahabu",
-      "In general, small-scale gold mining in Kenya involves: (1) confirming land rights or consent, (2) getting the right permit or licence from the State Department for Mining through the Online Mining Cadastre, (3) asking NEMA or a licensed EIA expert whether you need an EIA licence, (4) choosing a safe method with a qualified person, for example panning or sluicing for alluvial gold, or underground work for reef gold, which is much riskier, (5) recovering gold without mercury where possible, and (6) planning how to close and restore the land. Open 'Mining Education' for the details, and 'Environmental Regulations' for the official sources."
-     ],
-     [
-      "(gold|dhahabu).{0,20}pric|pric.{0,20}gold|bei ya dhahabu",
-      "I cannot give live gold prices. Prices change every day. Ask a licensed gold dealer, and confirm with the State Department for Mining which buyers are licensed."
-     ],
-     [
-      "(where|how).{0,30}gold.{0,20}(found|occur|located|form)|gold deposit|gold ore|alluvial|placer|reef|quartz",
-      "Gold occurs in two main ways: alluvial or placer gold in river sediments and gravels, usually worked in shallow pits or by washing; and hard-rock or reef gold in veins and rock, which often needs deeper workings and carries higher ground risks. A geologist or mining professional can tell you what a site holds. See 'Mining Education'."
-     ],
-     [
-      "structure|ground support|timber|support (a )?shaft|pit wall|benching|how (do|should) i (build|dig|design)|miundo",
-      "There is no single best structure: safe design depends on the ground, water and depth, and a qualified mining or geotechnical engineer must decide it for your site. General principles: support must match the ground; cut open pit walls to slope or step down rather than stand vertical; keep spoil, vehicles and people back from edges; build a secure collar at the top of a shaft; drain water away; inspect before every shift and after rain. Open 'Mining Education' for more. I cannot give sizes or spacings."
-     ],
-     [
-      "report.*(pollution|incident|spill)|(pollution|incident|spill).*report|ripoti.*uchafuzi",
-      "Report environmental incidents to NEMA: 0786 101 100, 0741 101 100 or incidence@nema.go.ke (from NEMA's service charter 2025 to 2027). For an emergency where people are in danger, call 999 or 112."
-     ],
-     [
-      "\\beia\\b|impact assessment|tathmini ya athari",
-      "An Environmental Impact Assessment (EIA) is a study of how a project could affect people and the environment, with a plan to reduce harm. In Kenya, EIA licences are applied for through NEMA and the study is prepared by a licensed EIA expert. Use 'EIA Experts' in the menu to find a verified expert, and 'Environmental Regulations' for the official links."
-     ],
-     [
-      "\\bemca\\b|environmental management (and )?co.?ordination",
-      "EMCA is the Environmental Management and Co-ordination Act, the main environmental law in Kenya. NEMA works under it and EIA licences are applied for under it. Open 'Environmental Regulations' in the menu for the official Kenya Law link."
-     ],
-     [
-      "\\bnema\\b|national environment management",
-      "NEMA is the National Environment Management Authority. It issues environmental licences, including EIA licences, and handles environmental compliance. See 'Authorities' in the menu for its website and licensing page."
-     ],
-     [
-      "who (regulates|controls|licen[cs]es)|which authorit|mamlaka",
-      "The State Department for Mining regulates the mining sector. NEMA handles environmental licensing and compliance. The Directorate of Occupational Safety and Health Services deals with workplace safety, and the Water Resources Authority with water use. Open 'Authorities' in the menu for websites."
-     ],
-     [
-      "permit|licen[cs]e|kibali|artisanal",
-      "The Mining Act 2016 and the Mining (Licence and Permit) Regulations 2017 cover mining permits, including artisanal mining permits. Applications go through the Online Mining Cadastre run by the State Department for Mining. Confirm current requirements and fees with them, and ask NEMA or an EIA expert whether you also need an EIA licence. See 'Environmental Regulations' for the official links."
-     ],
-     [
-      "mercury|zebaki",
-      "Mercury harms the nervous system, kidneys and unborn children, and pollutes water and fish. Do not burn mercury or amalgam in the open or at home, and do not throw it into water or soil. Ask an expert about mercury-free methods. See 'Environmental Protection' for more."
-     ],
-     [
-      "cyanide|sianidi",
-      "Cyanide is extremely poisonous. Do not use or store it without training, approval and safe handling. Ask NEMA and a qualified expert before any chemical is used to process ore."
-     ],
-     [
-      "expert|consult|mtaalamu",
-      "Open 'EIA Experts' in the menu to see verified experts, then choose 'Request consultation'. You can also send a request to all verified experts from 'My Requests'."
-     ],
-     [
-      "\\bgold\\b|dhahabu",
-      "Gold is a soft, dense, yellow metal used in jewellery, electronics and as a store of value. On this platform I can help with how gold occurs, how it is mined safely and legally in Kenya, permits and EIA, protecting water and soil, and avoiding mercury. Try asking, for example: 'How can I mine gold safely?' or 'Do I need a permit to mine gold?'"
-     ]
+      [
+        "(sand|mchanga).{0,35}(river|stream|permanent water|temporary river|mto|mto wa kudumu|mto wa msimu)|((river|stream|mto).{0,35}(sand|mchanga))",
+        "Under regulation 16 of the Environmental Management and Co-ordination (Sand Harvesting) Regulations, 2024, a valid NEMA EIA licence is required before harvesting sand from a river, lake, ocean, farm or other land. The licence may only permit harvesting from areas near or around temporary rivers. Sand harvesting from permanent river sources is not permitted, and an EIA licence cannot be issued for harvesting on riverbanks. Do not enter a river channel or riverbank to remove sand. Ask NEMA and the County Environment Committee to confirm whether a proposed site is eligible and designated."
+      ],
+      [
+        "(sand|mchanga).{0,40}(depth|deep|metre|meter|boundary|buffer|setback|distance)|((depth|deep|boundary|buffer|setback).{0,40}(sand|mchanga))",
+        "Regulation 11 of the Environmental Management and Co-ordination (Sand Harvesting) Regulations, 2024 sets controls for on-farm, riverbed and lakeshore harvesting: harvesting must not exceed 1.5 metres in depth and must maintain at least a 3-metre buffer/setback from adjacent boundaries. For on-farm sand collection sites, the designated collection site must be at least 50 metres from riparian setback lines of riverbanks or dykes; for lakeshores, designated collection sites should be at least 50 metres from lakeshore riparian setback lines. These are not permission to harvest from prohibited places. Follow the approved site plan, EIA licence and any stricter authority conditions. Have the site boundaries and setbacks confirmed by the relevant authorities before excavation."
+      ],
+      [
+        "(sand|mchanga).{0,40}(eia|environmental impact|licen[cs]e|approval)|((eia|environmental impact|licen[cs]e|approval).{0,40}(sand|mchanga))",
+        "A valid NEMA Environmental Impact Assessment (EIA) licence is required before any person harvests sand from a river, lake, ocean, farm or other land under regulation 16 of the Environmental Management and Co-ordination (Sand Harvesting) Regulations, 2024. The proponent must submit the required EIA report and rehabilitation plan, comply with public participation and licensing requirements, and provide the required deposit bond before obtaining the EIA licence. A licence is site-specific and does not override prohibitions on permanent rivers, riverbanks or other prohibited sites. Consult a NEMA-licensed EIA expert and the NEMA County Director of Environment."
+      ],
+      [
+        "(sand|mchanga).{0,45}(transport|truck|lorry|vehicle|move|carry)|((transport|truck|lorry|vehicle|move|carry).{0,45}(sand|mchanga))|usafirishaji wa mchanga",
+        "A person who transports sand in Kenya must obtain a NEMA sand transportation permit under regulation 13 of the Environmental Management and Co-ordination (Sand Harvesting) Regulations, 2024. The application requires proof of the EIA licence showing the source of the sand, the applicant's personal details, transport-mode/vehicle details and the prescribed fee. The permit is valid for no more than three months. The driver must keep the physical permit during transit and produce it when requested. Sand may be transported only between 6:00 a.m. and 6:00 p.m. Confirm the current application process and fee on NEMA's licensing portal; do not transport sand without the permit."
+      ],
+      [
+        "(sand|mchanga).{0,40}(dealer|sell|seller|buy|business|trader|association|group)|((dealer|sell|seller|buy|business|trader).{0,40}(sand|mchanga))|kuuza mchanga|muuzaji wa mchanga",
+        "Under regulation 15 of the Environmental Management and Co-ordination (Sand Harvesting) Regulations, 2024, a sand dealer must be registered in an association, community-based organisation, common-object group or cooperative society, and the entity must hold a valid registration certificate from the relevant State agency with sand-related activities among its principal objectives. Sand sellers must issue receipts and keep records for inspection. County Environment Committees set minimum pricing guidelines. Children must not participate in sand-related activities. Confirm any additional county business and trading requirements with the relevant county government."
+      ],
+      [
+        "(sand|mchanga).{0,45}(restore|rehabilitat|close|abandon|degrad|erosion)|((restore|rehabilitat|close|abandon|degrad|erosion).{0,45}(sand|mchanga))|urejeshaji wa eneo la mchanga",
+        "The sand-harvesting proponent is responsible for rehabilitating the designated site and, where relevant, the surrounding environment in accordance with the rehabilitation plan submitted with the EIA report. Restoration must take place concurrently with harvesting of former designated sites and under the guidance of the relevant committee. The plan should address safe landform restoration, erosion and drainage control, protection of nearby riverbanks and catchments, and safe closure. NEMA and the County Environment Committee monitor rehabilitation and may issue improvement orders. Do not leave deep, unstable or water-filled excavations accessible to people or livestock."
+      ],
+      [
+        "(where|which).{0,35}(not|cannot|illegal|prohibit|forbidden).{0,25}(sand|mchanga)|(sand|mchanga).{0,35}(prohibit|forbidden|illegal|not allowed|not permitted)|maeneo yaliyopigwa marufuku",
+        "The Environmental Management and Co-ordination (Sand Harvesting) Regulations, 2024 prohibit issuance of an EIA licence for sand harvesting at cemeteries, wayleaves, critical infrastructure, cultural sites, riverbanks and ecologically sensitive areas. Sand harvesting from permanent river sources is also not permitted. County Environment Committees designate eligible harvesting sites and must consider public participation. Do not assume that private land ownership makes a site eligible. Ask NEMA and the County Environment Committee to verify the exact site before any extraction."
+      ],
+      [
+        "(silica sand|mchanga wa silika)",
+        "Important distinction: the definition of 'sand' in the Environmental Management and Co-ordination (Sand Harvesting) Regulations, 2024 expressly excludes silica sand. This means the specific Sand Harvesting Regulations should not automatically be treated as the complete licensing framework for silica-sand extraction. Silica sand is a mineral resource and may be subject to the Mining Act, applicable mineral-right requirements, land rights and separate environmental approvals under EMCA. Before prospecting or extracting it, obtain written guidance from the State Department for Mining and NEMA on the applicable approvals for the particular site and activity."
+      ],
+      [
+        "(sand|mchanga).{0,35}(committee|county|ward|community|public participation)|((committee|county|ward|community).{0,35}(sand|mchanga))",
+        "Kenya's 2024 Sand Harvesting Regulations provide for County Environment Committees and Ward Sand Harvesting Committees. The county committee designates sand-harvesting sites, maintains a register of sand dealers, oversees compliance and considers proposals from ward committees. Ward committees coordinate community engagement, public education, research and consultations. Ask your Ward Sand Harvesting Committee and County Environment Committee whether the site has been designated and whether community consultation and county procedures have been completed."
+      ],
+      [
+        "collaps|crack|falling rock|unstable|trapped|(shaft|pit).{0,20}(moving|caving|flood)|ground (is )?mov|kuporomoka|nyufa",
+        "If the ground is cracking, rocks are falling or the shaft is moving: leave now, stop everyone from entering, and call 999 or 112. Do not go back in to rescue people. Wait for trained rescuers."
+      ],
+      [
+        "\\b(sand|mchanga)\\b.{0,45}(harvest\\w*|excavat\\w*|mine\\w*|dig\\w*|extract\\w*|scoop\\w*|collect\\w*|permit|licen[cs]e|legal|regulat\\w*)|\\b(harvest\\w*|excavat\\w*|mine\\w*|dig\\w*|extract\\w*|scoop\\w*|collect\\w*)\\b.{0,45}\\b(sand|mchanga)\\b|uchimbaji wa mchanga|kuvuna mchanga|kuchimba mchanga",
+        "In Kenya, sand harvesting is regulated mainly by the Environmental Management and Co-ordination (Sand Harvesting) Regulations, 2024, Legal Notice 179 of 2024, as amended in 2025, under EMCA. Do not start excavating or scooping sand simply because the landowner or community has agreed. First confirm with the County Environment Committee and the Ward Sand Harvesting Committee that the proposed location is a designated and approved sand-harvesting site, obtain the required valid NEMA Environmental Impact Assessment (EIA) licence, secure land access/consent and comply with all licence conditions and county requirements. The regulations prohibit EIA licensing for riverbanks, wayleaves, critical infrastructure, cultural sites, cemeteries and ecologically sensitive areas. Sand harvesting from permanent river sources is not permitted. Contact the NEMA County Director of Environment and your County Environment Committee before work begins. See 'Environmental Regulations' for the official law. This is general guidance; site-specific approvals must be confirmed with the authorities."
+      ],
+      [
+        "ambulance|hotline|emergency number|red cross|toll.?free|namba ya dharura|simu ya dharura",
+        "In an emergency call 999 or 112. Kenya Red Cross: 1199 (toll-free). To report pollution or a chemical spill to NEMA: 0786 101 100 or 0741 101 100. Open 'Contact and Support' in the menu for all numbers."
+      ],
+      [
+        "what('?s| is) (the )?gold|^gold$|define gold|gold means|dhahabu ni nini",
+        "Gold is a soft, dense, yellow metal (chemical symbol Au, atomic number 79) that does not rust or tarnish. It is used in jewellery, electronics, dentistry and as a store of value. In nature it occurs as tiny grains or nuggets in rock veins (reef or lode deposits) and in river sediments and gravels (alluvial or placer deposits)."
+      ],
+      [
+        "(how|where).{0,25}(mine|dig|extract|find|get|recover|start).{0,25}gold|start(ing)? gold mining|gold mining (steps|process)|kuchimba dhahabu|uchimbaji wa dhahabu",
+        "In general, small-scale gold mining in Kenya involves: (1) confirming land rights or consent, (2) getting the right permit or licence from the State Department for Mining through the Online Mining Cadastre, (3) asking NEMA or a licensed EIA expert whether you need an EIA licence, (4) choosing a safe method with a qualified person, for example panning or sluicing for alluvial gold, or underground work for reef gold, which is much riskier, (5) recovering gold without mercury where possible, and (6) planning how to close and restore the land. Open 'Mining Education' for the details, and 'Environmental Regulations' for the official sources."
+      ],
+      [
+        "(gold|dhahabu).{0,20}pric|pric.{0,20}gold|bei ya dhahabu",
+        "I cannot give live gold prices. Prices change every day. Ask a licensed gold dealer, and confirm with the State Department for Mining which buyers are licensed."
+      ],
+      [
+        "(where|how).{0,30}gold.{0,20}(found|occur|located|form)|gold deposit|gold ore|alluvial|placer|reef|quartz",
+        "Gold occurs in two main ways: alluvial or placer gold in river sediments and gravels, usually worked in shallow pits or by washing; and hard-rock or reef gold in veins and rock, which often needs deeper workings and carries higher ground risks. A geologist or mining professional can tell you what a site holds. See 'Mining Education'."
+      ],
+      [
+        "structure|ground support|timber|support (a )?shaft|pit wall|benching|how (do|should) i (build|dig|design)|miundo",
+        "There is no single best structure: safe design depends on the ground, water and depth, and a qualified mining or geotechnical engineer must decide it for your site. General principles: support must match the ground; cut open pit walls to slope or step down rather than stand vertical; keep spoil, vehicles and people back from edges; build a secure collar at the top of a shaft; drain water away; inspect before every shift and after rain. Open 'Mining Education' for more. I cannot give sizes or spacings."
+      ],
+      [
+        "report.*(pollution|incident|spill)|(pollution|incident|spill).*report|ripoti.*uchafuzi",
+        "Report environmental incidents to NEMA: 0786 101 100, 0741 101 100 or incidence@nema.go.ke (from NEMA's service charter 2025 to 2027). For an emergency where people are in danger, call 999 or 112."
+      ],
+      [
+        "\\beia\\b|impact assessment|tathmini ya athari",
+        "An Environmental Impact Assessment (EIA) is a study of how a project could affect people and the environment, with a plan to reduce harm. In Kenya, EIA licences are applied for through NEMA and the study is prepared by a licensed EIA expert. Use 'EIA Experts' in the menu to find a verified expert, and 'Environmental Regulations' for the official links."
+      ],
+      [
+        "\\bemca\\b|environmental management (and )?co.?ordination",
+        "EMCA is the Environmental Management and Co-ordination Act, the main environmental law in Kenya. NEMA works under it and EIA licences are applied for under it. Open 'Environmental Regulations' in the menu for the official Kenya Law link."
+      ],
+      [
+        "\\bnema\\b|national environment management",
+        "NEMA is the National Environment Management Authority. It issues environmental licences, including EIA licences, and handles environmental compliance. See 'Authorities' in the menu for its website and licensing page."
+      ],
+      [
+        "who (regulates|controls|licen[cs]es)|which authorit|mamlaka",
+        "The State Department for Mining regulates the mining sector. NEMA handles environmental licensing and compliance. The Directorate of Occupational Safety and Health Services deals with workplace safety, and the Water Resources Authority with water use. Open 'Authorities' in the menu for websites."
+      ],
+      [
+        "permit|licen[cs]e|kibali|artisanal",
+        "The Mining Act 2016 and the Mining (Licence and Permit) Regulations 2017 cover mining permits, including artisanal mining permits. Applications go through the Online Mining Cadastre run by the State Department for Mining. Confirm current requirements and fees with them, and ask NEMA or an EIA expert whether you also need an EIA licence. See 'Environmental Regulations' for the official links."
+      ],
+      [
+        "mercury|zebaki",
+        "Mercury harms the nervous system, kidneys and unborn children, and pollutes water and fish. Do not burn mercury or amalgam in the open or at home, and do not throw it into water or soil. Ask an expert about mercury-free methods. See 'Environmental Protection' for more."
+      ],
+      [
+        "cyanide|sianidi",
+        "Cyanide is extremely poisonous. Do not use or store it without training, approval and safe handling. Ask NEMA and a qualified expert before any chemical is used to process ore."
+      ],
+      [
+        "expert|consult|mtaalamu",
+        "Open 'EIA Experts' in the menu to see verified experts, then choose 'Request consultation'. You can also send a request to all verified experts from 'My Requests'."
+      ],
+      [
+        "\\bgold\\b|dhahabu",
+        "Gold is a soft, dense, yellow metal used in jewellery, electronics and as a store of value. On this platform I can help with how gold occurs, how it is mined safely and legally in Kenya, permits and EIA, protecting water and soil, and avoiding mercury. Try asking, for example: 'How can I mine gold safely?' or 'Do I need a permit to mine gold?'"
+      ]
     ]
-   }
+  }
+  

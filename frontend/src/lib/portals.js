@@ -1,6 +1,6 @@
 export const PORTALS = {
   miner: {
-    path: "miner", label: "Gold miner", blurb: "Learn the rules, find an EIA expert and mine safely.",
+    path: "miner", label: "Mineral miner", blurb: "Learn the rules, find an EIA expert and mine safely.",
     idLabel: "Username", idType: "text", bg: "/images/miner-bg.png",
     register: [
       ["username", "Username", "text", true], ["phone", "Phone number", "tel", true],

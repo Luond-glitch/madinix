@@ -36,7 +36,7 @@ export function useDocLive(factory, deps = []) {
   return s;
 }
 
-export const SERVICES = ["I want to start gold mining", "Environmental Impact Assessment", "Environmental compliance guidance", "Mine rehabilitation",
+export const SERVICES = ["I want to start mineral mining", "Environmental Impact Assessment", "Environmental compliance guidance", "Mine rehabilitation",
   "Environmental auditing", "Waste management advice", "Water quality assessment", "Other"];
 export const EXPERT_SERVICES = ["Environmental Impact Assessment", "Environmental audits", "Environmental management plans", "Environmental compliance assessments",
   "Environmental monitoring", "Mine rehabilitation planning", "Waste management consultancy", "Water quality assessment", "Environmental training", "Community environmental education"];

@@ -23,7 +23,7 @@ export function LanguageSwitcher() {
       <select id="lang" value={lang} onChange={(e) => setLang(e.target.value)} className="rounded bg-white px-2 py-1 text-canopy">
         {Object.entries(LANGS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
       </select>
-      {lang === "luo" && !luoReady && <p className="mt-1 max-w-[12rem] text-xs text-white/80">Dholuo translations are being prepared by a native speaker. English is shown for now.</p>}
+      {lang === "luo" && !luoReady && <p className="mt-1 max-w-[12rem] text-xs text-white/80">Dholuo translations are being prepared by a native speaker. English and Swahili is shown for now.</p>}
     </div>
   );
 }
