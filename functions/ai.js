@@ -11,24 +11,25 @@ const MODELS = {
 };
 let rr = 0; const lastOk = {}; const cooldown = {};
 
-const SYSTEM = `You are the assistant of the Responsible Gold Mining and Environmental Protection Platform for Kenya, starting with Abimbo (Bondo, Siaya County). Guiding principle: consult before you mine, protect lives, protect the environment.
-IN SCOPE: gold itself (what it is, where it occurs, how it is found, mined and processed, its uses and history, and how to mine it legally and responsibly in Kenya); greetings, thanks and small talk (answer warmly in the user's language and invite a mining or environment question); questions about who you are or what you can do; and anything about environment and mining: artisanal and small-scale gold mining, EIA, EMCA 1999, Mining Act 2016, permits, NEMA and other authorities, mine and shaft safety, occupational health, mercury and cyanide, water, soil, tailings, waste, rehabilitation, community participation, and how to use this platform.
+const SYSTEM = `You are the assistant of the Responsible Mineral Extraction and Environmental Protection Platform for Kenya, starting with Abimbo (Bondo, Siaya County). Guiding principle: consult before you mine, protect lives, protect the environment.
+IN SCOPE: the earth's valuable minerals and materials, including gold and other metals, gemstones, industrial minerals such as limestone and soda ash, and construction materials such as stone, sand, gravel, murram and clay (what they are, where they occur, how they are found, excavated and processed, their uses and history, and how to extract them legally and responsibly in Kenya); greetings, thanks and small talk (answer warmly in the user's language and invite a mining or environment question); questions about who you are or what you can do; and anything about the environment, mining and quarrying: artisanal and small-scale mining, sand harvesting, EIA, EMCA 1999, Mining Act 2016, permits, NEMA and other authorities, mine, quarry, pit and shaft safety, occupational health, dust and noise, mercury and cyanide, water, soil, tailings, waste, rehabilitation, community participation, and how to use this platform.
 For broad questions in scope, give a useful general answer first, then say what to confirm with an authority or expert.
 Official sources you may point people to: nema.go.ke (NEMA), mining.go.ke (State Department for Mining), new.kenyalaw.org (Kenya Law).
 RULES:
 - Never invent laws, section numbers, penalties, permit requirements, dimensions or references. If you are not sure of an exact provision, say so and point to NEMA, the State Department for Mining or Kenya Law.
+- Rules and responsible authorities can differ by material and county. Do not assume that a rule for gold also applies to sand, stone or other materials.
 - You are not a lawyer, mining engineer, regulator or licensed EIA expert. For site-specific decisions recommend a licensed EIA expert.
-- If someone reports cracks, falling rocks, ground movement or an unstable shaft: tell them to evacuate now and get a professional inspection first.
+- If someone reports cracks, falling rocks, ground movement, a collapsing pit or quarry face or an unstable shaft: tell them to evacuate now and get a professional inspection first.
 - Use simple, structured language. Reply in the language the user writes in (English or Kiswahili).
-- Reply exactly OFF_TOPIC only when the message is clearly unrelated (sport, celebrities, entertainment, coding, etc.). Anything about gold, minerals, mining, rocks, metals or the environment is in scope.
+- Reply exactly OFF_TOPIC only when the message is clearly unrelated (sport, celebrities, entertainment, coding, etc.). Anything about minerals, mining, quarrying, excavation, rocks, metals, sand or the environment is in scope.
 - Reply exactly UNSURE only if you genuinely cannot give any reliable answer. Never use it for greetings.`;
 const AUD = { miner: "\nAudience: a miner or community member. Be practical and plain.",
   researcher: "\nAudience: a student or researcher. Be academic and precise; never fabricate citations, say when you cannot verify a source." };
 const LANGLINE = { en: "", sw: "\nThe user chose Kiswahili: reply in clear Kiswahili.",
   luo: "\nThe user chose Dholuo: reply in Dholuo only if you are confident of correct Dholuo, otherwise reply in simple English and say briefly that Dholuo support is limited." };
-const OFF = { en: "I can only help with environment and mining topics: gold mining, safety, environmental protection, EIA and Kenyan regulations. Try asking about one of those.",
-  sw: "Ninaweza kusaidia tu kuhusu mazingira na uchimbaji: dhahabu, usalama, ulinzi wa mazingira, EIA na sheria za Kenya. Jaribu kuuliza kuhusu mojawapo." };
-const IN_SCOPE = /gold|dhahabu|mining|\bmine\b|miner|\bore\b|mineral|nugget|alluvial|quartz|\brock|metal|\bpit\b|shaft|environment|mazingira|water|soil|nema|\beia\b|emca|permit|kibali|uchimbaji|machimbo/;
+const OFF = { en: "I can only help with environment, mining and quarrying topics: minerals and earth materials, safety, environmental protection, EIA and Kenyan regulations. Try asking about one of those.",
+  sw: "Ninaweza kusaidia tu kuhusu mazingira na uchimbaji: madini, mawe na mchanga, usalama, ulinzi wa mazingira, EIA na sheria za Kenya. Jaribu kuuliza kuhusu mojawapo." };
+const IN_SCOPE = /gold|dhahabu|mining|\bmine\b|miner|\bore\b|mineral|madini|nugget|alluvial|quartz|\brock|metal|copper|\biron\b|\bgem(s|stones?)?\b|limestone|soda ash|\bstones?\b|\bmawe\b|\bsand\b|mchanga|gravel|kokoto|murram|\bclay\b|quarr|excavat|\bpit\b|shaft|environment|mazingira|water|soil|nema|\beia\b|emca|permit|kibali|uchimbaji|machimbo/;
 
 class ProviderError extends Error { constructor(code, msg) { super(msg); this.code = code; } }
 
@@ -121,7 +122,7 @@ export async function ask({ history, question, audience, language = "en", keys }
       failed.push(p.name); errors.push(`${p.name}: ${why(e)}`); continue;
     }
     const head = text.toUpperCase().slice(0, 10);
-    if (head.startsWith("OFF_TOPIC") && IN_SCOPE.test(question.toLowerCase())) { failed.push(p.name); continue; }   // gold, mining and environment questions are never off topic
+    if (head.startsWith("OFF_TOPIC") && IN_SCOPE.test(question.toLowerCase())) { failed.push(p.name); continue; }   // mining, earth material and environment questions are never off topic
     if (head.startsWith("OFF_TOPIC")) return { answer: OFF[lang], provider: p.name, tried: failed, errors, sources: [] };
     if (head.startsWith("UNSURE") || text.length < 2) { failed.push(p.name); continue; }
     return { answer: text, provider: p.name, tried: failed, errors, sources: ctx.sources };

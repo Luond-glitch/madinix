@@ -39,8 +39,8 @@ const STATUS = {
 };
 
 const STARTER = {
-  miner: "Hello. Ask me anything about responsible gold mining, safety, EIA or Kenyan environmental rules. You can type or tap the microphone.",
-  researcher: "Hello. Ask me about artisanal gold mining, environmental impacts, EIA or sustainable mining. I will not invent references.",
+  miner: "Hello. Ask me anything about responsible  mining, safety, EIA or Kenyan environmental rules. You can type or tap the microphone.",
+  researcher: "Hello. Ask me about mineral mining, environmental impacts, EIA or sustainable mining",
 };
 
 export default function Dashboard({ portal }) {
