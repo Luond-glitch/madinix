@@ -19,6 +19,9 @@ import ExpertDirectory from "../components/ExpertDirectory.jsx";
 import { useAuth } from "../lib/auth.jsx";
 import { PORTALS } from "../lib/portals.js";
 import WhatsApp from "../components/WhatsApp.jsx"; 
+import SuggestLaw from "../components/SuggestLaw.jsx";                // NEW
+import LogoutFeedback from "../components/LogoutFeedback.jsx";        // NEW
+import { hasRated } from "../lib/community.js";                       // NEW
 
 const VIEW = { 
   "Reports and Records": "reports", "Self-Assessment": "checklist", "Rehabilitation Log": "rehab", 
@@ -30,7 +33,8 @@ const VIEW = {
   "AI Mining Assistant": "chat", "AI Research Assistant": "chat", "EIA Experts": "experts",
   "Environmental Regulations": "regs", "Mining Safety": "safety", "Environmental Protection": "environment", 
   "Environmental and Mining Authorities": "sites", Authorities: "sites", "Professional Resources": "sites",
-  WhatsApp: "whatsapp"
+  WhatsApp: "whatsapp",
+  "Suggest a Law": "suggest"                                          // NEW
 };
 
 const STATUS = {
@@ -50,10 +54,17 @@ export default function Dashboard({ portal }) {
   const [mobileNav, setMobileNav] = useState(false); 
   const [q, setQ] = useState(""); const [sq, setSq] = useState("");
   const [target, setTarget] = useState(null); const [seed, setSeed] = useState(null);
+  const [askFeedback, setAskFeedback] = useState(false);              // NEW
   
   const name = user.fullName || user.username;
   const st = user.verification && STATUS[user.verification];
   const locked = portal === "expert" && user.verification !== "verified";
+
+  // NEW: ask for a rating at logout, but only if this user has never rated before
+  const handleLogout = async () => {
+    setMenu(false);
+    if (await hasRated(user.uid)) logout(); else setAskFeedback(true);
+  };
 
   return (
     <Backdrop src={cfg.bg} tint={0.22}>
@@ -63,7 +74,7 @@ export default function Dashboard({ portal }) {
         <aside className={`fixed inset-y-0 left-0 z-50 w-64 transform border-r border-gold/30 bg-canopy/95 backdrop-blur shadow-2xl transition-transform duration-300 ease-in-out md:relative md:translate-x-0 flex flex-col ${mobileNav ? "translate-x-0" : "-translate-x-full"}`}>
           <div className="flex shrink-0 items-center justify-between p-5 border-b border-gold/20">
             <span className="font-display text-xl font-extrabold text-goldhi cursor-pointer" onClick={() => setView("home")}>
-              Responsible Gold
+              Responsible Mineral mining
             </span>
             <button className="md:hidden text-white/70 hover:text-white" onClick={() => setMobileNav(false)}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
@@ -127,7 +138,7 @@ export default function Dashboard({ portal }) {
                     <div role="menu" className="pop absolute right-0 mt-2 w-64 rounded-xl border border-gold/40 bg-canopy p-2 shadow-xl">
                       <p className="px-3 py-2 font-semibold text-goldhi">{name}</p>
                       {st && <p className={`mx-3 mb-2 rounded px-2 py-1 text-sm font-semibold ${st[1]}`}>{st[0]}</p>}
-                      <button role="menuitem" onClick={logout} className="glow w-full rounded px-3 py-2 text-left font-semibold">{t("Logout")}</button>
+                      <button role="menuitem" onClick={handleLogout} className="glow w-full rounded px-3 py-2 text-left font-semibold">{t("Logout")}</button>   {/* CHANGED: was onClick={logout} */}
                     </div>)}
                 </div>
 
@@ -163,6 +174,9 @@ export default function Dashboard({ portal }) {
               {/* WHATSAPP VIEW RENDERED HERE */}
               {view === "whatsapp" && <WhatsApp />} 
 
+              {/* NEW: SUGGEST A LAW VIEW */}
+              {view === "suggest" && !locked && <SuggestLaw />}
+
               {view === "home" && (
                 <section className="panel pop">
                   <h1 className="font-display text-3xl font-extrabold text-goldhi shadow-text sm:text-4xl">{t("Welcome")}, {name}</h1>
@@ -172,11 +186,20 @@ export default function Dashboard({ portal }) {
                     {portal === "expert" && (user.verification === "verified" ? "Your account is Active and your profile is visible to miners." : "Your EIA licence is awaiting review by the administrator. Your profile stays hidden from miners until you are approved.")}
                     {portal === "researcher" && "Use the AI Research Assistant to explore mining and environmental topics. The library and discussions come next."}
                   </p>
+                  {/* NEW: shortcut so the feature is reachable even before you add it to portals.js */}
+                  {!locked && (
+                    <button onClick={() => setView("suggest")} className="mt-5 rounded-lg bg-white/10 px-4 py-2 font-semibold transition hover:bg-white/20">
+                      Know a law we're missing? Suggest it
+                    </button>
+                  )}
                 </section>)}
             </div>
           </main>
         </div>
       </div>
+
+      {/* NEW: one-time rating pop-up, opened by handleLogout */}
+      <LogoutFeedback open={askFeedback} portal={portal} onDone={logout} />
     </Backdrop>
   );
 }

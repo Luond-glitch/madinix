@@ -29,9 +29,11 @@ export default function AdminDashboard() {
   return (
     <Backdrop src="/images/expert-bg.jpg" tint={0.35}>
       <header className="sticky top-0 z-30 border-b border-gold/30 bg-canopy/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-y-2 px-4 py-3">
           <span className="font-display text-lg font-extrabold text-goldhi">Super Administrator</span>
-          <div className="flex items-center gap-3"><Link to="/admin/overview" className="glow font-semibold">Users and analytics</Link><Link to="/admin/stories" className="glow font-semibold">Story moderation</Link>
+          <div className="flex flex-wrap items-center gap-3"><Link to="/admin/overview" className="glow font-semibold">Users and analytics</Link><Link to="/admin/stories" className="glow font-semibold">Story moderation</Link>
+            <Link to="/admin/suggestions" className="glow font-semibold">Suggestions</Link>{/* NEW */}
+            <Link to="/admin/feedback" className="glow font-semibold">Ratings and feedback</Link>{/* NEW */}
             <Link to="/admin/content" className="glow hidden font-semibold sm:inline">Research content</Link><span className="hidden sm:inline">{user.fullName}</span>
             <button onClick={logout} className="glow rounded px-3 py-1.5 font-semibold">Logout</button></div>
         </div>

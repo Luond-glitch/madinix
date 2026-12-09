@@ -6,6 +6,8 @@ import StoryModeration from "./pages/StoryModeration.jsx";
 import AdminUsers from "./pages/AdminUsers.jsx";
 import AdminContent from "./pages/AdminContent.jsx";
 import AdminDashboard from "./pages/AdminDashboard.jsx";
+import AdminSuggestions from "./pages/AdminSuggestions.jsx";   // NEW
+import AdminFeedback from "./pages/AdminFeedback.jsx";         // NEW
 import Dashboard from "./pages/Dashboard.jsx";
 import { useAuth } from "./lib/auth.jsx";
 
@@ -29,6 +31,8 @@ export default function App() {
         <Route path="/admin/overview" element={<Guard role="admin"><AdminUsers /></Guard>} />
         <Route path="/admin/content" element={<Guard role="admin"><AdminContent /></Guard>} />
         <Route path="/admin/stories" element={<Guard role="admin"><StoryModeration /></Guard>} />
+        <Route path="/admin/suggestions" element={<Guard role="admin"><AdminSuggestions /></Guard>} />   {/* NEW */}
+        <Route path="/admin/feedback" element={<Guard role="admin"><AdminFeedback /></Guard>} />         {/* NEW */}
         <Route path="/admin" element={<Guard role="admin"><AdminDashboard /></Guard>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

@@ -1,6 +1,6 @@
 // Kiswahili. Keys are the English text used in the interface; anything missing falls back to English.
 export default {
-  "Home": "Nyumbani", "AI Mining Assistant": "Msaidizi wa AI wa Uchimbaji", "Environmental Regulations": "Kanuni za Mazingira", "EIA Experts": "Wataalamu wa EIA",
+  "Home": "Nyumbani", "AI Mining Assistant": "Msaidizi wa AI wa Uchimbaji", "suggest a law ":"pendekeza sheria", "Environmental Regulations": "Kanuni za Mazingira", "EIA Experts": "Wataalamu wa EIA",
   "My Requests": "Maombi Yangu", "Authorities": "Mamlaka", "Map": "Ramani", "Mining Safety": "Usalama wa Uchimbaji", "Environmental Protection": "Ulinzi wa Mazingira",
   "Self-Assessment": "Tathmini Binafsi", "Rehabilitation Log": "Kumbukumbu za Urejeshaji", "Mining Education": "Elimu ya Uchimbaji", "Community Stories": "Hadithi za Jamii",
   "Share Your Story": "Shiriki Hadithi Yako", "Contact and Support": "Mawasiliano na Msaada", "Dashboard": "Dashibodi", "My Profile": "Wasifu Wangu",

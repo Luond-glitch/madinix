@@ -714,3 +714,80 @@ service cloud.firestore {
       allow update: if signedIn() && resource.data.userId == uid() && onlyChanges(['read']);
       allow delete: if signedIn() && resource.data.userId == uid();
     }
+        // ==================================================
+    // 18. USER SUGGESTIONS (laws, guidelines, other input)
+    // ==================================================
+
+    match /suggestions/{id} {
+
+      // Users see their own suggestions; administrators see all.
+      allow read: if signedIn()
+        && (resource.data.userId == uid() || isAdmin());
+
+      // Any active member can submit; it always starts as "pending".
+      allow create: if isMember()
+        && request.resource.data.userId == uid()
+        && request.resource.data.status == 'pending'
+        && request.resource.data.adminNote == ''
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.category in [
+          'law', 'safety', 'health', 'training', 'expert', 'other'
+        ]
+        && sized(request.resource.data.title, 5, 120)
+        && sized(request.resource.data.description, 20, 2000)
+        && sized(request.resource.data.reference, 0, 300)
+        && sized(request.resource.data.county, 0, 80)
+        && request.resource.data.anonymous is bool
+        && request.resource.data.keys().hasOnly([
+          'title', 'category', 'description', 'reference', 'county',
+          'anonymous', 'userId', 'userName', 'userRole',
+          'status', 'adminNote', 'createdAt'
+        ]);
+
+      // Only the administrator approves / rejects.
+      allow update: if isAdmin()
+        && request.resource.data.status in ['approved', 'rejected']
+        && onlyChanges(['status', 'adminNote', 'reviewedBy', 'reviewedAt']);
+    }
+
+
+    // ==================================================
+    // 19. SITE RATING (one per user: document id = user id)
+    // ==================================================
+
+    match /feedback/{id} {
+
+      // Uses the id, not resource.data, so checking "have I rated?" works
+      // even when the document does not exist yet.
+      allow read: if signedIn()
+        && (uid() == id || isAdmin());
+
+      // Create only: a user can never edit or resubmit their rating.
+      allow create: if isMember()
+        && uid() == id
+        && request.resource.data.userId == uid()
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && sized(request.resource.data.message, 0, 1000)
+        && request.resource.data.read == false
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasOnly([
+          'rating', 'message', 'portal', 'userId', 'userName',
+          'autoReply', 'read', 'createdAt'
+        ]);
+
+      // Administrator can only mark it read / unread.
+      allow update: if isAdmin()
+        && onlyChanges(['read']);
+    }
+
+
+    // ==================================================
+    // 20. APPROVED ADDITIONS FOR THE LIBRARY
+    // ==================================================
+
+    match /library_additions/{id} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdmin();
+    }
