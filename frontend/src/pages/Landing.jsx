@@ -1,261 +1,297 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Backdrop from "../components/Backdrop.jsx";
 import { LanguageSwitcher, useI18n } from "../lib/i18n.jsx";
-import { PORTALS } from "../lib/portals.js";
 
-const LEAVES = Array.from({ length: 9 }, (_, i) => ({
-  left: `${(i * 11 + 6) % 96}%`,
-  size: 14 + (i % 3) * 8,
-  fall: 14 + (i % 4) * 5,
-  sway: 5 + (i % 3) * 2,
-  delay: -i * 2.3,
-}));
+       
+const HERO_IMAGES = ["/images/hero-1.jpg", "/images/hero-3.jpg", "/images/hero-2.webp", "/images/hero-4.png"];
 
+/* Fill these in and they appear in the footer. Empty ones are hidden. */
+const CONTACT = {
+  email: "novietech160@gmail.com",
+  phone: "+254707029633",
+  social: { Facebook: "", X: "", LinkedIn: "", YouTube: "" },
+};
+
+const NAV = [["Home", "top"], ["How It Works", "how"], ["Resources", "resources"], ["About", "about"], ["Contact", "contact"]];
+
+const PORTAL_CARDS = [
+  { k: "miner", icon: "tool", title: "Mineral Miner", desc: "Safety, permits and responsible mining." },
+  { k: "researcher", icon: "grad", title: "Student / Researcher", desc: "Research library, learning and discussions." },
+  { k: "expert", icon: "expert", title: "Environmental Expert", desc: "Professional profile and consultations." },
+];
+
+const FEATURES = [
+  { icon: "chat", title: "AI Mining Assistant", desc: "Mining and environmental guidance in English and Kiswahili, available any time.",
+    note: "A guidance tool, not a replacement for licensed EIA experts, engineers or regulators." },
+  { icon: "doc", title: "Mining laws and regulations", desc: "Kenyan mining and environmental legal resources in one library." },
+  { icon: "expert", title: "Verified EIA Experts", desc: "Find qualified professionals and request a consultation. Every licence is checked by an administrator." },
+  { icon: "shield", title: "Safety and environmental protection", desc: "Shaft safety, protective equipment and emergency preparedness, plus guidance on water, soil, vegetation, mercury, cyanide and waste." },
+  { icon: "grad", title: "Research and education", desc: "Learning resources, a research library and discussions with the community." },
+  { icon: "pin", title: "Community map and rehabilitation", desc: "See abandoned pits and environmental incidents, and record your restoration activities." },
+];
+
+const STEPS = [
+  { title: "Learn", desc: "Explore laws, safety and environmental guides in English and Kiswahili." },
+  { title: "Consult", desc: "Ask the AI assistant, then request a verified EIA expert." },
+  { title: "Mine Responsibly", desc: "Work safely and legally, and keep your checklists and records up to date." },
+  { title: "Restore", desc: "Record rehabilitation work and help map pits and incidents in your area." },
+];
+
+const TRUST = [
+  { title: "Verified environmental professionals", desc: "Administrators check each EIA licence before an expert appears to miners." },
+  { title: "Official resources", desc: "Kenyan mining and environmental laws and authorities, gathered in one place." },
+  { title: "Community participation", desc: "Share stories, join discussions and report pits, incidents and restoration on the map." },
+  { title: "Privacy protection", desc: "Phone numbers are blocked in public stories and discussions, and consultations can use an alias." },
+];
+
+const LINKS = [
+  ["NEMA Kenya", "https://www.nema.go.ke"],
+  ["Kenya Law", "https://kenyalaw.org"],
+  ["State Department for Mining", "https://www.mining.go.ke"],
+];
+
+/* ---------------------------------------------------------------- ICONS */
+const ICONS = {
+  chat: ["M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"],
+  doc: ["M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z", "M14 2v6h6", "M16 13H8", "M16 17H8", "M10 9H8"],
+  expert: ["M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2", "M8.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", "M17 11l2 2 4-4"],
+  shield: ["M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z", "M9 12l2 2 4-4"],
+  grad: ["M22 10 12 5 2 10l10 5z", "M6 12v5c3 2 9 2 12 0v-5"],
+  pin: ["M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z", "M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"],
+  tool: ["M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"],
+};
+const Icon = ({ name, className = "h-6 w-6" }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+    {ICONS[name].map((d, i) => <path key={i} d={d} />)}
+  </svg>
+);
+
+/* ----------------------------------------------------------------- PAGE */
 export default function Landing() {
-  const [open, setOpen] = useState(false);
   const { t } = useI18n();
   const navigate = useNavigate();
+  const scroller = useRef(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const reduce = typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const [slide, setSlide] = useState(0);
+  const [playing, setPlaying] = useState(!reduce);
 
   // Hidden shortcut: Ctrl + S (Cmd + S on Mac) opens the administrator sign in
   useEffect(() => {
     const onKeyDown = (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
-        e.preventDefault();
-        navigate("/auth/admin");
-      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); navigate("/auth/admin"); }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [navigate]);
 
+  // Image slideshow
+  
+
+  const go = (id) => (e) => {
+    e?.preventDefault();
+    setMenu(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
+
+  const btnGreen = "inline-flex items-center justify-center rounded-full bg-[#2f8f4e] px-7 py-3.5 text-base font-bold text-white shadow-lg shadow-black/30 transition hover:-translate-y-0.5 hover:bg-[#37a45a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+  const btnGlass = "inline-flex items-center justify-center rounded-full border border-white/60 bg-white/10 px-7 py-3.5 text-base font-semibold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+  const h2 = "font-display text-3xl font-extrabold text-goldhi sm:text-4xl";
+
   return (
-    <Backdrop src="/images/expert-bg.jpg" tint={0.15}>
-      {/* Handwriting + display fonts */}
+    <div ref={scroller} onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 40)}
+         className="fixed inset-0 overflow-y-auto bg-[#071a10] font-sans text-[#f5ecd9]">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@300;400;500;600&display=swap');
-
-        .font-handwriting {
-          font-family: 'Caveat', 'Segoe Script', cursive;
-        }
-        .font-display-elegant {
-          font-family: 'Playfair Display', Georgia, serif;
-        }
-        .font-body-clean {
-          font-family: 'Inter', system-ui, sans-serif;
-        }
-
-        /* Light brown gradient text — headline (lighter for dark bg) */
-        .text-brown-gradient {
-          background: linear-gradient(135deg, #f5e6c8 0%, #d4a373 45%, #b8845a 80%, #a0522d 100%);
-          -webkit-background-clip: text;
-          background-clip: text;
-          -webkit-text-fill-color: transparent;
-          text-shadow: 0 2px 8px rgba(212, 163, 115, 0.25);
-        }
-
-        /* Warm light brown — tagline */
-        .text-brown-gold {
-          color: #e8c9a0;
-          text-shadow: 0 1px 6px rgba(160, 82, 45, 0.4);
-        }
-
-        /* Light warm brown for body text (readable on deep green) */
-        .text-brown-soft {
-          color: #e0c9b0;
-          text-shadow: 0 1px 3px rgba(40, 25, 10, 0.35);
-        }
-
-        /* Cards — deep green glass with light brown border tinge */
-        .env-card {
-          background: linear-gradient(160deg, rgba(20, 50, 32, 0.82) 0%, rgba(14, 38, 24, 0.9) 100%);
-          border: 1px solid rgba(212, 163, 115, 0.4);
-          box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(212, 163, 115, 0.12);
-        }
-        .env-card:hover {
-          border-color: rgba(232, 201, 160, 0.8);
-          box-shadow: 0 12px 40px rgba(212, 163, 115, 0.3), inset 0 1px 0 rgba(232, 201, 160, 0.2);
-        }
-
-        /* Smooth rise animation */
-        @keyframes riseIn {
-          from { opacity: 0; transform: translateY(24px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        .rise { animation: riseIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
-
-        @keyframes popIn {
-          0% { opacity: 0; transform: scale(0.94) translateY(12px); }
-          100% { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        .pop { animation: popIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-
-        /* Leaf fall */
-        @keyframes leafFall {
-          0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
-          10% { opacity: 0.8; }
-          100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
-        }
-        @keyframes leafSway {
-          0%, 100% { margin-left: 0; }
-          50% { margin-left: 24px; }
-        }
-        .leaf {
-          position: absolute;
-          top: 0;
-          animation: leafFall linear infinite, leafSway ease-in-out infinite alternate;
-          filter: drop-shadow(0 2px 6px rgba(212, 163, 115, 0.4));
-        }
-
-        /* Buttons — light brown / tan on deep green */
-        .btn-env {
-          background: linear-gradient(135deg, #d4a373 0%, #a0522d 100%);
-          color: #142a1c;
-          font-weight: 700;
-          border-radius: 9999px;
-          border: 1px solid rgba(232, 201, 160, 0.55);
-          box-shadow: 0 8px 24px rgba(160, 82, 45, 0.45);
-          transition: all 0.3s ease;
-        }
-        .btn-env:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 12px 32px rgba(212, 163, 115, 0.6);
-          background: linear-gradient(135deg, #e8bc94 0%, #b8845a 100%);
-        }
-
-        /* FULL-PAGE DEEP GREEN + LIGHT BROWN TINGE background */
-        .full-page-env {
-          position: fixed;
-          inset: 0;
-          z-index: 1;
-          background:
-            /* light-brown warm glows woven into the green */
-            radial-gradient(circle at 18% 20%, rgba(212, 163, 115, 0.18) 0%, transparent 42%),
-            radial-gradient(circle at 82% 78%, rgba(160, 82, 45, 0.16) 0%, transparent 48%),
-            radial-gradient(circle at 50% 100%, rgba(232, 201, 160, 0.10) 0%, transparent 55%),
-            /* deep green base */
-            linear-gradient(165deg, #0a2416 0%, #123a26 32%, #0e2c1c 68%, #071a10 100%);
-          overflow-y: auto;
-        }
-
-        /* Centered content wrapper */
-        .content-wrap {
-          position: relative;
-          z-index: 10;
-          min-height: 100vh;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          padding: 4rem 1rem;
-          text-align: center;
-        }
-        @media (min-width: 640px) {
-          .content-wrap { padding: 4rem 1.5rem; }
-        }
+        @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.09); } }
+        .kb { animation: kenburns 9s ease-out forwards; }
+        @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+        .rise { animation: rise .9s cubic-bezier(.22,1,.36,1) both; }
+        @media (prefers-reduced-motion: reduce) { .kb, .rise { animation: none; } }
       `}</style>
 
-      {/* FULL-PAGE DEEP GREEN background with light brown tinge */}
-      <div className="full-page-env">
-        {/* Floating leaves — light brown/amber against deep green */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-          {LEAVES.map((l, i) => (
-            <svg
-              key={i}
-              className="leaf text-amber-200/45"
-              width={l.size}
-              height={l.size}
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              style={{
-                left: l.left,
-                animationDuration: `${l.fall}s, ${l.sway}s`,
-                animationDelay: `${l.delay}s, ${l.delay}s`,
-              }}
-            >
-              <path d="M20 3C9 3 4 9 4 15c0 2 .6 3.8 1.7 5.3C7 18 9 14 14 12c-4 3-6 6-7 8.5C8.2 21.5 9.8 22 11.5 22 18 22 21 15 20 3z" />
-            </svg>
-          ))}
-        </div>
-
-        {/* Language switcher */}
-        <div className="fixed right-3 top-3 z-30">
-          <LanguageSwitcher />
-        </div>
-
-        {/* Main content — centered, full viewport */}
-        <main className="content-wrap mx-auto max-w-4xl">
-          {/* Logo */}
-          <img
-            src="/images/logo.png"
-            alt="MadiniX logo"
-            className="rise mb-6 h-14 w-auto sm:h-16"
-            style={{ animationDelay: ".1s" }}
-          />
-
-          {/* Main headline — elegant handwriting, light-brown gradient */}
-          <h1
-            className="rise font-handwriting text-brown-gradient text-4xl font-bold leading-[1.15] sm:text-5xl md:text-6xl lg:text-7xl"
-            style={{ animationDelay: ".3s" }}
-          >
-            {t("Responsible Mineral Extraction and Environmental Protection Platform")}
-          </h1>
-
-          {/* Subheadline — display serif, light warm brown */}
-          <p
-            className="rise font-display-elegant text-brown-soft mx-auto mt-6 max-w-2xl text-base leading-relaxed sm:text-lg md:text-xl"
-            style={{ animationDelay: ".6s" }}
-          >
-            {t(
-              "An intelligent platform connecting miners, environmental experts and researchers to promote safe, sustainable and responsible extraction of the earth's valuable minerals and materials."
-            )}
-          </p>
-
-          {/* Tagline — handwriting, light brown */}
-          <p
-            className="rise font-handwriting text-brown-gold mt-4 text-xl font-semibold sm:text-2xl md:text-3xl"
-            style={{ animationDelay: ".9s" }}
-          >
-            {t("Consult before you mine. Protect lives. Protect the environment.")}
-          </p>
-
-          {/* CTA */}
-          <div className="rise mt-10" style={{ animationDelay: "1.2s" }}>
-            <button
-              className="btn-env px-8 py-3.5 text-base sm:text-lg"
-              aria-expanded={open}
-              onClick={() => setOpen(!open)}
-            >
-              {t("Get started")}
+      {/* ============================ 01 NAVIGATION ============================ */}
+      <nav aria-label="Main" className={`sticky top-0 z-40 transition-colors duration-300 ${scrolled || menu ? "bg-[#071a10]/95 shadow-lg shadow-black/40 backdrop-blur" : "bg-gradient-to-b from-black/60 to-transparent"}`}>
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
+          <a href="#top" onClick={go("top")} className="shrink-0">
+            <img src="/images/logo.png" alt="MADINIX" className="h-10 w-auto" />
+          </a>
+          <ul className="ml-6 hidden items-center gap-1 lg:flex">
+            {NAV.map(([label, id]) => (
+              <li key={id}><a href={`#${id}`} onClick={go(id)} className="rounded-full px-3.5 py-2 font-semibold text-white/90 transition hover:bg-white/10 hover:text-goldhi">{t(label)}</a></li>
+            ))}
+          </ul>
+          <div className="ml-auto flex items-center gap-2 sm:gap-3">
+            <LanguageSwitcher />
+            <a href="#portals" onClick={go("portals")} className="hidden rounded-full bg-[#2f8f4e] px-5 py-2 font-bold text-white transition hover:bg-[#37a45a] sm:inline-block">{t("Sign In")}</a>
+            <button type="button" className="rounded-lg p-2 text-white hover:bg-white/10 lg:hidden" aria-expanded={menu} aria-label={t("Menu")} onClick={() => setMenu(!menu)}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">{menu ? <path d="M18 6 6 18M6 6l12 12" /> : <path d="M3 6h18M3 12h18M3 18h18" />}</svg>
             </button>
           </div>
+        </div>
+        {menu && (
+          <ul className="border-t border-white/10 px-4 pb-4 lg:hidden">
+            {NAV.map(([label, id]) => (
+              <li key={id}><a href={`#${id}`} onClick={go(id)} className="block rounded-lg px-3 py-3 text-lg font-semibold hover:bg-white/10">{t(label)}</a></li>
+            ))}
+            <li className="pt-2"><a href="#portals" onClick={go("portals")} className={`${btnGreen} w-full`}>{t("Sign In")}</a></li>
+          </ul>
+        )}
+      </nav>
 
-          {/* Portal cards */}
-          {open && (
-            <div className="mt-10 grid w-full gap-4 sm:grid-cols-3">
-              {["miner", "expert", "researcher"].map((k, i) => {
-                const p = PORTALS[k];
-                return (
-                  <Link
-                    key={k}
-                    to={`/auth/${k}`}
-                    style={{ animationDelay: `${i * 110}ms` }}
-                    className="pop env-card group rounded-2xl p-5 text-left transition duration-300 hover:-translate-y-1"
-                  >
-                    <h2 className="font-display-elegant text-lg font-bold text-[#e8c9a0] group-hover:text-white sm:text-xl">
-                      {t(p.label)}
-                    </h2>
-                    <p className="mt-1 text-sm text-[#d4b894]">{t(p.blurb)}</p>
-                    <span className="font-handwriting mt-3 inline-block text-base font-semibold text-[#e8bc94] group-hover:text-[#f5e6c8]">
-                      {t("Sign in or register")} →
-                    </span>
-                  </Link>
-                );
-              })}
+      {/* ============================== 02 HERO =============================== */}
+      <header id="top" className="relative -mt-16 flex min-h-[92vh] items-end overflow-hidden bg-[#0a2416]">
+        {HERO_IMAGES.map((src, i) => (
+          <div key={src} aria-hidden="true"
+               className={`absolute inset-0 bg-cover bg-center transition-opacity duration-[1400ms] ${i === slide ? "kb opacity-100" : "opacity-0"}`}
+               style={{ backgroundImage: `url(${src})` }} />
+        ))}
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#06180f]/90 via-[#0b2a1a]/60 to-[#0b2a1a]/25" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#071a10] to-transparent" />
+
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-48 pt-36 sm:px-6">
+          <p className="rise text-sm font-bold uppercase tracking-[0.25em] text-goldhi" style={{ animationDelay: ".1s" }}>{t("Responsible mining platform for Kenya")}</p>
+          <h1 className="rise mt-4 max-w-3xl font-display text-4xl font-extrabold leading-[1.1] text-white sm:text-5xl lg:text-6xl" style={{ animationDelay: ".25s" }}>
+            {t("Mine Responsibly. Protect People. Protect the Environment.")}
+          </h1>
+          <p className="rise mt-5 max-w-xl text-lg leading-relaxed text-[#f5ecd9] sm:text-xl" style={{ animationDelay: ".45s" }}>
+            {t("Practical mining and environmental guidance, trusted EIA expertise, and research resources for Kenya's mining communities.")}
+          </p>
+          <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: ".65s" }}>
+            <a href="#resources" onClick={go("resources")} className={btnGreen}>{t("Explore MADINIX")}</a>
+            <a href="#how" onClick={go("how")} className={btnGlass}>{t("Discover How It Works")}</a>
+          </div>
+        </div>
+
+        {/* slideshow controls */}
+        <div className="absolute bottom-28 right-4 z-10 flex items-center gap-2 sm:right-8">
+          <button type="button" onClick={() => setPlaying(!playing)} aria-label={t(playing ? "Pause slideshow" : "Play slideshow")}
+                  className="grid h-9 w-9 place-items-center rounded-full bg-black/40 text-white backdrop-blur hover:bg-black/60">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{playing ? <path d="M6 4h4v16H6zM14 4h4v16h-4z" /> : <path d="M6 4l14 8-14 8z" />}</svg>
+          </button>
+          {HERO_IMAGES.map((_, i) => (
+            <button key={i} type="button" onClick={() => setSlide(i)} aria-label={`${t("Show slide")} ${i + 1}`} aria-current={i === slide}
+                    className={`h-2.5 rounded-full transition-all ${i === slide ? "w-8 bg-goldhi" : "w-2.5 bg-white/50 hover:bg-white/80"}`} />
+          ))}
+        </div>
+      </header>
+
+      <main>
+        {/* ========================= 03 LOGIN PORTALS ========================= */}
+        <section id="portals" aria-labelledby="portals-h" className="relative z-20 -mt-32 scroll-mt-20 px-4 sm:px-6">
+          <h2 id="portals-h" className="sr-only">{t("Choose your portal")}</h2>
+          <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-3">
+            {PORTAL_CARDS.map((c) => (
+              <Link key={c.k} to={`/auth/${c.k}`}
+                    className="group rounded-2xl border border-[#d4a373]/40 bg-[#0c2a1b]/90 p-6 shadow-2xl shadow-black/50 backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:border-goldhi focus-visible:outline focus-visible:outline-2 focus-visible:outline-goldhi">
+                <span className="grid h-12 w-12 place-items-center rounded-full bg-[#2f8f4e]/25 text-goldhi"><Icon name={c.icon} /></span>
+                <h3 className="mt-4 font-display text-2xl font-bold text-white">{t(c.title)}</h3>
+                <p className="mt-1 text-[#e0cdb0]">{t(c.desc)}</p>
+                <span className="mt-5 inline-flex rounded-full bg-[#2f8f4e] px-5 py-2 font-bold text-white transition group-hover:bg-[#37a45a]">{t("Sign in or register")} →</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* ======================= 04 WHAT MADINIX OFFERS ======================= */}
+        <section id="resources" className="scroll-mt-16 px-4 py-20 sm:px-6 sm:py-24">
+          <div className="mx-auto max-w-6xl">
+            <h2 className={h2}>{t("What MADINIX offers")}</h2>
+            <p className="mt-3 max-w-2xl text-lg text-[#e0cdb0]">{t("Everything a mining community needs to work safely, legally and responsibly, in one place.")}</p>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {FEATURES.map((f) => (
+                <article key={f.title} className="rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:border-goldhi/60 hover:bg-white/10">
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-b from-goldhi to-gold text-canopy"><Icon name={f.icon} className="h-5 w-5" /></span>
+                  <h3 className="mt-4 font-display text-xl font-bold text-white">{t(f.title)}</h3>
+                  <p className="mt-2 leading-relaxed text-[#e0cdb0]">{t(f.desc)}</p>
+                  {f.note && <p className="mt-3 rounded-lg bg-goldhi/10 px-3 py-2 text-sm text-goldhi">{t(f.note)}</p>}
+                </article>
+              ))}
             </div>
-          )}
-        </main>
-      </div>
-    </Backdrop>
+          </div>
+        </section>
+
+        {/* ========================== 05 HOW IT WORKS ========================== */}
+        <section id="how" className="scroll-mt-16 bg-[#0c2a1b] px-4 py-20 sm:px-6 sm:py-24">
+          <div className="mx-auto max-w-6xl">
+            <h2 className={h2}>{t("How MADINIX works")}</h2>
+            <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              {STEPS.map((s, i) => (
+                <li key={s.title} className="relative">
+                  {i < STEPS.length - 1 && <span aria-hidden="true" className="absolute left-14 top-6 hidden h-px w-[calc(100%-2rem)] bg-gradient-to-r from-goldhi/70 to-transparent lg:block" />}
+                  <span className="relative grid h-12 w-12 place-items-center rounded-full bg-gradient-to-b from-goldhi to-gold font-display text-xl font-extrabold text-canopy">{i + 1}</span>
+                  <h3 className="mt-4 font-display text-2xl font-bold text-white">{t(s.title)}</h3>
+                  <p className="mt-2 leading-relaxed text-[#e0cdb0]">{t(s.desc)}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* ===================== 06 TRUST AND COMMUNITY ===================== */}
+        <section id="about" className="relative scroll-mt-16 overflow-hidden px-4 py-20 sm:px-6 sm:py-24">
+          <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center opacity-20" style={{ backgroundImage: `url(${HERO_IMAGES[1]})` }} />
+          <div aria-hidden="true" className="absolute inset-0 bg-[#071a10]/80" />
+          <div className="relative mx-auto max-w-6xl">
+            <h2 className={h2}>{t("Built on trust and community")}</h2>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2">
+              {TRUST.map((x) => (
+                <article key={x.title} className="rounded-2xl border border-white/10 bg-[#0c2a1b]/80 p-6 backdrop-blur">
+                  <h3 className="font-display text-xl font-bold text-goldhi">{t(x.title)}</h3>
+                  <p className="mt-2 leading-relaxed text-[#e0cdb0]">{t(x.desc)}</p>
+                </article>
+              ))}
+            </div>
+            <aside className="mt-8 rounded-2xl border border-goldhi/50 bg-goldhi/10 p-6" role="note">
+              <p className="leading-relaxed"><strong className="text-goldhi">{t("Important")}: </strong>{t("The AI assistant is a guidance tool. It does not replace licensed EIA experts, engineers or regulators. For permits and legal decisions, always consult the proper authority.")}</p>
+            </aside>
+            <div className="mt-12 text-center">
+              <p className="font-display text-2xl font-bold text-white sm:text-3xl">{t("Ready to mine responsibly?")}</p>
+              <a href="#portals" onClick={go("portals")} className={`${btnGreen} mt-5`}>{t("Choose your portal")}</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* ============================== 07 FOOTER ============================== */}
+      <footer id="contact" className="scroll-mt-16 border-t border-goldhi/30 bg-[#050f09] px-4 py-14 sm:px-6">
+        <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-4">
+          <div className="md:col-span-1">
+            <img src="/images/logo.png" alt="MADINIX" className="h-12 w-auto" />
+            <p className="mt-4 text-sm leading-relaxed text-[#cdbb9f]">{t("MADINIX promotes safe, sustainable and responsible extraction of minerals through guidance, expertise and community.")}</p>
+          </div>
+          <div>
+            <h3 className="font-display text-lg font-bold text-goldhi">{t("About MADINIX")}</h3>
+            <ul className="mt-3 space-y-2 text-[#e0cdb0]">
+              {[["How It Works", "how"], ["Resources", "resources"], ["Trust and community", "about"]].map(([l, id]) => (
+                <li key={id}><a href={`#${id}`} onClick={go(id)} className="hover:text-goldhi hover:underline">{t(l)}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-display text-lg font-bold text-goldhi">{t("Support")}</h3>
+            <ul className="mt-3 space-y-2 text-[#e0cdb0]">
+              {CONTACT.email && <li><a href={`mailto:${CONTACT.email}`} className="hover:text-goldhi hover:underline">{CONTACT.email}</a></li>}
+              {CONTACT.phone && <li><a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`} className="hover:text-goldhi hover:underline">{CONTACT.phone}</a></li>}
+              {!CONTACT.email && !CONTACT.phone && <li className="text-sm">{t("Sign in and open Contact and Support from your dashboard.")}</li>}
+            </ul>
+            {Object.entries(CONTACT.social).some(([, u]) => u) && (
+              <ul className="mt-4 flex flex-wrap gap-3">
+                {Object.entries(CONTACT.social).filter(([, u]) => u).map(([n, u]) => (
+                  <li key={n}><a href={u} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/30 px-3 py-1 text-sm hover:border-goldhi hover:text-goldhi">{n}</a></li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <div>
+            <h3 className="font-display text-lg font-bold text-goldhi">{t("Important resources")}</h3>
+            <ul className="mt-3 space-y-2 text-[#e0cdb0]">
+              {LINKS.map(([l, u]) => <li key={u}><a href={u} target="_blank" rel="noopener noreferrer" className="hover:text-goldhi hover:underline">{l}</a></li>)}
+            </ul>
+          </div>
+        </div>
+        <p className="mx-auto mt-10 max-w-6xl border-t border-white/10 pt-6 text-sm text-[#a99a82]">© {new Date().getFullYear()} MADINIX. {t("All rights reserved.")}</p>
+      </footer>
+    </div>
   );
 }

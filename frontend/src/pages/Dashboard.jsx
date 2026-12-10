@@ -74,7 +74,7 @@ export default function Dashboard({ portal }) {
         <aside className={`fixed inset-y-0 left-0 z-50 w-64 transform border-r border-gold/30 bg-canopy/95 backdrop-blur shadow-2xl transition-transform duration-300 ease-in-out md:relative md:translate-x-0 flex flex-col ${mobileNav ? "translate-x-0" : "-translate-x-full"}`}>
           <div className="flex shrink-0 items-center justify-between p-5 border-b border-gold/20">
             <span className="font-display text-xl font-extrabold text-goldhi cursor-pointer" onClick={() => setView("home")}>
-              Responsible Mineral mining
+              {t("Responsible Mineral mining")}
             </span>
             <button className="md:hidden text-white/70 hover:text-white" onClick={() => setMobileNav(false)}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
@@ -119,7 +119,7 @@ export default function Dashboard({ portal }) {
               </button>
               
               <form role="search" onSubmit={(e) => { e.preventDefault(); if (q.trim().length >= 2 && !(locked)) { setSq(q.trim()); setView("search"); } }} className="w-full sm:w-64">
-                <label htmlFor="gs" className="sr-only">Search the platform</label>
+                <label htmlFor="gs" className="sr-only">{t("Search the platform")}</label>
                 <input id="gs" type="search" value={q} onChange={(e) => setQ(e.target.value)} disabled={locked} placeholder={t("Search laws, experts, stories")} className="field py-1.5 text-sm" />
               </form>
 
@@ -137,7 +137,7 @@ export default function Dashboard({ portal }) {
                   {menu && (
                     <div role="menu" className="pop absolute right-0 mt-2 w-64 rounded-xl border border-gold/40 bg-canopy p-2 shadow-xl">
                       <p className="px-3 py-2 font-semibold text-goldhi">{name}</p>
-                      {st && <p className={`mx-3 mb-2 rounded px-2 py-1 text-sm font-semibold ${st[1]}`}>{st[0]}</p>}
+                      {st && <p className={`mx-3 mb-2 rounded px-2 py-1 text-sm font-semibold ${st[1]}`}>{t(st[0])}</p>}
                       <button role="menuitem" onClick={handleLogout} className="glow w-full rounded px-3 py-2 text-left font-semibold">{t("Logout")}</button>   {/* CHANGED: was onClick={logout} */}
                     </div>)}
                 </div>
@@ -151,7 +151,7 @@ export default function Dashboard({ portal }) {
               {view === "discuss" && <Discussions />}
               {view === "library" && <ResearchLibrary />}
               {view === "topics" && <Topics ask={(q) => { setSeed(q); setView("chat"); }} />}
-              {view === "chat" && <ChatPanel key={seed || "c"} seed={seed} title={portal === "miner" ? "AI Mining Assistant" : "AI Research Assistant"} starter={STARTER[portal]} />}
+              {view === "chat" && <ChatPanel key={seed || "c"} seed={seed} title={portal === "miner" ? "AI Mining Assistant" : "AI Research Assistant"} starter={STARTER[portal] && t(STARTER[portal])} />}
               {view === "experts" && <ExpertDirectory onRequest={(e) => { setTarget(e); setView("requests"); }} />}
               {view === "requests" && <MinerRequests target={target} clearTarget={() => setTarget(null)} />}
               {view === "open" && <ExpertOpen />}
@@ -180,16 +180,16 @@ export default function Dashboard({ portal }) {
               {view === "home" && (
                 <section className="panel pop">
                   <h1 className="font-display text-3xl font-extrabold text-goldhi shadow-text sm:text-4xl">{t("Welcome")}, {name}</h1>
-                  {st && <p className={`mt-3 inline-block rounded-full px-3 py-1 text-sm font-bold ${st[1]}`}>Account status: {st[0]}</p>}
+                  {st && <p className={`mt-3 inline-block rounded-full px-3 py-1 text-sm font-bold ${st[1]}`}>{t("Account status")}: {t(st[0])}</p>}
                   <p className="mt-3 max-w-2xl text-lg text-white">
-                    {portal === "miner" && "Before you dig, consult. Use the AI Mining Assistant for guidance and EIA Experts to find a verified professional."}
-                    {portal === "expert" && (user.verification === "verified" ? "Your account is Active and your profile is visible to miners." : "Your EIA licence is awaiting review by the administrator. Your profile stays hidden from miners until you are approved.")}
-                    {portal === "researcher" && "Use the AI Research Assistant to explore mining and environmental topics. The library and discussions come next."}
+                    {portal === "miner" && t("Before you dig, consult. Use the AI Mining Assistant for guidance and EIA Experts to find a verified professional.")}
+                    {portal === "expert" && t(user.verification === "verified" ? "Your account is Active and your profile is visible to miners." : "Your EIA licence is awaiting review by the administrator. Your profile stays hidden from miners until you are approved.")}
+                    {portal === "researcher" && t("Use the AI Research Assistant to explore mining and environmental topics. The library and discussions come next.")}
                   </p>
                   {/* NEW: shortcut so the feature is reachable even before you add it to portals.js */}
                   {!locked && (
                     <button onClick={() => setView("suggest")} className="mt-5 rounded-lg bg-white/10 px-4 py-2 font-semibold transition hover:bg-white/20">
-                      Know a law we're missing? Suggest it
+                      {t("Know a law we're missing? Suggest it")}
                     </button>
                   )}
                 </section>)}
