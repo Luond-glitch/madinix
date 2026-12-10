@@ -86,7 +86,7 @@ export default {
     "Community map and rehabilitation": "Map ya ekoro na kũgarũra",
     "See abandoned pits and environmental incidents, and record your restoration activities.": "Ona irima erĩtĩĩwe na ebinto bya ebiũmba, na ũyandĩke emetendya yaku ya kũgarũra.",
     "How MADINIX works": "Ũtendekya bwa MADINIX",
-    "Learn": "Menya", "Explore laws, safety and environmental guides in English and Kiswahili.": "Raria chik, obokuri na mĩtongo ya ebiũmba kwa English na Kiswahili.",
+    "Learn": "Menya", "Explore laws, safety and environmental guides": "Raria chik, obokuri na mĩtongo ya ebiũmba",
     "Consult": "Ria ebiro", "Ask the AI assistant, then request a verified EIA expert.": "Ria omoteki wa AI, ĩndĩ ũrie omomenyi wa EIA otĩtĩkĩtwe.",
     "Mine Responsibly": "Etimba kwa Obokuri", "Work safely and legally, and keep your checklists and records up to date.": "Tenda kwa obokuri na kwa chik, na ũika ebirũ na ebooki yaku ebĩtũmĩke.",
     "Restore": "Garũra", "Record rehabilitation work and help map pits and incidents in your area.": "Yandĩka omotendya wa kũgarũra na ũteithie map ya irima na ebinto bya ũvandũ waku.",

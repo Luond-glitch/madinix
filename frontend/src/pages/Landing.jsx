@@ -30,7 +30,7 @@ const FEATURES = [
 ];
 
 const STEPS = [
-  { title: "Learn", desc: "Explore laws, safety and environmental guides in English and Kiswahili." },
+  { title: "Learn", desc: "Explore laws, safety and environmental guides" },
   { title: "Consult", desc: "Ask the AI assistant, then request a verified EIA expert." },
   { title: "Mine Responsibly", desc: "Work safely and legally, and keep your checklists and records up to date." },
   { title: "Restore", desc: "Record rehabilitation work and help map pits and incidents in your area." },

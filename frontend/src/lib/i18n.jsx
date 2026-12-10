@@ -2,21 +2,21 @@ import { createContext, useContext, useEffect, useState } from "react";
 import sw from "../locales/sw.js";
 import Meru from "../locales/Kimeru.js";
 import Kikuyu from "../locales/kikuyu.js";
-import Kikamba from "../locales/Kikamba.js";
+import Kamba from "../locales/Kikamba.js";
 import Kisi from "../locales/Kisi.js";
 import Luhya from "../locales/luhya.js";
 import Dholuo from "../locales/luo.js";
 import Kalenjin from "../locales/kalenjin.js";
 
-const DICT = { en: {}, sw, Meru, Luhya, Kikuyu, Kikamba, Kisi, Dholuo, Kalenjin};
+const DICT = { en: {}, sw, Meru, Luhya, Kikuyu,Kamba, Kisi, Dholuo, Kalenjin};
 
 export const LANGS = {
   en: "English",
   sw: "Kiswahili",
-  Meru: "Kimeru",
+  Meru: "Meru",
   Luhya: "Luhya",
   Kikuyu: "Kikuyu",
-  Kikamba: "Kikamba",
+  Kamba: "Kamba",
   Kisi: "Kisii",
   Dholuo: "Luo",
   Kalenjin: "Kalenjin"

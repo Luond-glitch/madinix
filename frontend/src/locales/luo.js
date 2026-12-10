@@ -86,7 +86,7 @@ export default {
     "Community map and rehabilitation": "Map mar oganda gi dweyo",
     "See abandoned pits and environmental incidents, and record your restoration activities.": "Ne bur ma owe gi gik matimore e kido, kendo ndik tich mari mar dweyo.",
     "How MADINIX works": "Kaka MADINIX tiyo",
-    "Learn": "Puonj", "Explore laws, safety and environmental guides in English and Kiswahili.": "Nono chik, ler gi mwongozo mar kido e English gi Kiswahili.",
+    "Learn": "Puonj", "Explore laws, safety and environmental guides": "Nono chik, ler gi mwongozo mar kido",
     "Consult": "Ng'ado wach", "Ask the AI assistant, then request a verified EIA expert.": "Penj jakony mar AI, eka i kway jarieko EIA mononore.",
     "Mine Responsibly": "Chim gi Kwayo", "Work safely and legally, and keep your checklists and records up to date.": "Tiy gi ler kendo gi chik, kendo rit orodha mari gi kite mari nyaka sani.",
     "Restore": "Dwe", "Record rehabilitation work and help map pits and incidents in your area.": "Ndik tich mar dweyo kendo kony ne map mar bur gi gik matimore e kar mari.",

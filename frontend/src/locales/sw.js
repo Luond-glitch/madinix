@@ -86,7 +86,7 @@ export default {
   "Community map and rehabilitation": "Ramani ya jamii na urejeshaji",
   "See abandoned pits and environmental incidents, and record your restoration activities.": "Tazama mashimo yaliyotelekezwa na matukio ya kimazingira, na rekodi shughuli zako za urejeshaji.",
   "How MADINIX works": "Jinsi MADINIX inavyofanya kazi",
-  "Learn": "Jifunze", "Explore laws, safety and environmental guides in English and Kiswahili.": "Chunguza sheria, miongozo ya usalama na mazingira kwa Kiingereza na Kiswahili.",
+  "Learn": "Jifunze", "Explore laws, safety and environmental guides": "Chunguza sheria, miongozo ya usalama na mazingira",
   "Consult": "Shauriana", "Ask the AI assistant, then request a verified EIA expert.": "Uliza msaidizi wa AI, kisha omba mtaalamu wa EIA aliyethibitishwa.",
   "Mine Responsibly": "Chimba kwa Uwajibikaji", "Work safely and legally, and keep your checklists and records up to date.": "Fanya kazi kwa usalama na kisheria, na uweke orodha na rekodi zako zikiwa za kisasa.",
   "Restore": "Rejesha", "Record rehabilitation work and help map pits and incidents in your area.": "Rekodi kazi ya urejeshaji na usaidie kuweka ramani ya mashimo na matukio katika eneo lako.",

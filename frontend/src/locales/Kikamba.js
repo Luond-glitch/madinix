@@ -86,7 +86,7 @@ export default {
     "Community map and rehabilitation": "Map ya mũsyĩ na kũtũnga",
     "See abandoned pits and environmental incidents, and record your restoration activities.": "Ona mĩlĩma ĩtĩĩwe na ĩndũ sya mũmanyĩko, na ũyandĩke mĩtendya yaku ya kũtũnga.",
     "How MADINIX works": "Ũtendekya wa MADINIX",
-    "Learn": "Sya", "Explore laws, safety and environmental guides in English and Kiswahili.": "Sya mĩtheto, ũlũngu na mĩtongo ya mũmanyĩko kwa English na Kiswahili.",
+    "Learn": "Sya", "Explore laws, safety and environmental guides": "Sya mĩtheto, ũlũngu na mĩtongo ya mũmanyĩko",
     "Consult": "Sya ũsyaũ", "Ask the AI assistant, then request a verified EIA expert.": "Ũlya mũtethya wa AI, ĩndĩ ũlũngĩtu mũtyaũ wa EIA mũtethekĩtwe.",
     "Mine Responsibly": "Imba kwa Ũlũngu", "Work safely and legally, and keep your checklists and records up to date.": "Tenda kwa ũlũngu na kwa mũtheto, na ũika mĩvango na ivatĩlo yaku ĩtũmĩke.",
     "Restore": "Tũnga", "Record rehabilitation work and help map pits and incidents in your area.": "Yandĩka mũtendya wa kũtũnga na ũtetheesye map ya mĩlĩma na ĩndũ sya ũvandũ waku.",

@@ -86,7 +86,7 @@ export default {
     "Community map and rehabilitation": "Map ya emet na kechim",
     "See abandoned pits and environmental incidents, and record your restoration activities.": "Ona irima kechim na kobiro cia emet, na ũyandĩke kechim nyoon ya kechim.",
     "How MADINIX works": "Kechim ab MADINIX",
-    "Learn": "Kechim", "Explore laws, safety and environmental guides in English and Kiswahili.": "Kechim chik, kechim na kechim ya emet kwa English na Kiswahili.",
+    "Learn": "Kechim", "Explore laws, safety and environmental guides": "Kechim chik, kechim na kechim ya emet",
     "Consult": "Kechim kobiro", "Ask the AI assistant, then request a verified EIA expert.": "Kechim konyi wa AI, ĩndĩ ũrie cheret ab EIA kechim.",
     "Mine Responsibly": "Kechim kwa Kechim", "Work safely and legally, and keep your checklists and records up to date.": "Kechim kwa kechim na kwa chik, na ũika kobiro na ebooki nyoon kechim.",
     "Restore": "Kechim", "Record rehabilitation work and help map pits and incidents in your area.": "Yandĩka kechim wa kechim na ũteithie map ya irima na kobiro cia ũvandũ nyoon.",
