@@ -31,8 +31,8 @@ export default function App() {
         <Route path="/admin/overview" element={<Guard role="admin"><AdminUsers /></Guard>} />
         <Route path="/admin/content" element={<Guard role="admin"><AdminContent /></Guard>} />
         <Route path="/admin/stories" element={<Guard role="admin"><StoryModeration /></Guard>} />
-        <Route path="/admin/suggestions" element={<Guard role="admin"><AdminSuggestions /></Guard>} />   {/* NEW */}
-        <Route path="/admin/feedback" element={<Guard role="admin"><AdminFeedback /></Guard>} />         {/* NEW */}
+        <Route path="/admin/suggestions" element={<Guard role="admin"><AdminSuggestions /></Guard>} />  
+        <Route path="/admin/feedback" element={<Guard role="admin"><AdminFeedback /></Guard>} />         
         <Route path="/admin" element={<Guard role="admin"><AdminDashboard /></Guard>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
