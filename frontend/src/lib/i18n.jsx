@@ -1,17 +1,54 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import sw from "../locales/sw.js";
-import luo from "../locales/luo.js";
+import Meru from "../locales/Kimeru.js";
+import Kikuyu from "../locales/kikuyu.js";
+import Kikamba from "../locales/Kikamba.js";
+import Kisi from "../locales/Kisi.js";
+import Luhya from "../locales/luhya.js";
+import Dholuo from "../locales/luo.js";
+import Kalenjin from "../locales/kalenjin.js";
 
-const DICT = { en: {}, sw, luo };
-export const LANGS = { en: "English", sw: "Kiswahili", luo: "Dholuo" };
-export const luoReady = Object.keys(luo).length > 0;
+const DICT = { en: {}, sw, Meru, Luhya, Kikuyu, Kikamba, Kisi, Dholuo, Kalenjin};
+
+export const LANGS = {
+  en: "English",
+  sw: "Kiswahili",
+  Meru: "Kimeru",
+  Luhya: "Luhya",
+  Kikuyu: "Kikuyu",
+  Kikamba: "Kikamba",
+  Kisi: "Kisii",
+  Dholuo: "Luo",
+  Kalenjin: "Kalenjin"
+};
+
 const Ctx = createContext({ lang: "en", setLang: () => {}, t: (s) => s });
 export const useI18n = () => useContext(Ctx);
 
 export function I18nProvider({ children }) {
-  const [lang, setLang] = useState(() => { try { return localStorage.getItem("gp_lang") || "en"; } catch { return "en"; } });
-  useEffect(() => { try { localStorage.setItem("gp_lang", lang); } catch { /* storage may be blocked */ } document.documentElement.lang = lang; }, [lang]);
+  // Force the default language to English on every page load/refresh
+  const [lang, setLang] = useState("en");
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("gp_lang", lang);
+    } catch {
+      /* storage may be blocked */
+    }
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  // Dev-time sanity check — remove after confirming all languages load
+  if (typeof window !== "undefined" && process.env.NODE_ENV !== "production") {
+    Object.entries(DICT).forEach(([k, v]) => {
+      if (!v || Object.keys(v).length === 0) {
+        console.warn(`[i18n] Dictionary for "${k}" is empty or undefined.`);
+      }
+    });
+  }
+
   const t = (s) => DICT[lang]?.[s] ?? s;
+
   return <Ctx.Provider value={{ lang, setLang, t }}>{children}</Ctx.Provider>;
 }
 
@@ -19,11 +56,21 @@ export function LanguageSwitcher() {
   const { lang, setLang, t } = useI18n();
   return (
     <div className="text-sm">
-      <label className="sr-only" htmlFor="lang">{t("Language")}</label>
-      <select id="lang" value={lang} onChange={(e) => setLang(e.target.value)} className="rounded bg-white px-2 py-1 text-canopy">
-        {Object.entries(LANGS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+      <label className="sr-only" htmlFor="lang">
+        {t("Language")}
+      </label>
+      <select
+        id="lang"
+        value={lang}
+        onChange={(e) => setLang(e.target.value)}
+        className="rounded bg-white px-2 py-1 text-canopy"
+      >
+        {Object.entries(LANGS).map(([k, v]) => (
+          <option key={k} value={k}>
+            {v}
+          </option>
+        ))}
       </select>
-      {lang === "luo" && !luoReady && <p className="mt-1 max-w-[12rem] text-xs text-white/80">Dholuo translations are being prepared by a native speaker. English and Swahili is shown for now.</p>}
     </div>
   );
 }

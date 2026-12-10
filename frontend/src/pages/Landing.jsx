@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { LanguageSwitcher, useI18n } from "../lib/i18n.jsx";
 
-       
 const HERO_IMAGES = ["/images/hero-1.jpg", "/images/hero-3.jpg", "/images/hero-2.webp", "/images/hero-4.png", "/images/expert-bg.jpg"];
 
 /* Fill these in and they appear in the footer. Empty ones are hidden. */
@@ -86,7 +85,7 @@ export default function Landing() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [navigate]);
 
-  // Image slideshow — automatic, 3 seconds per slide
+  // Image slideshow — automatic, 3 seconds per slide, NO dots
   useEffect(() => {
     if (reduce) return undefined;
     const id = setInterval(() => setSlide((s) => (s + 1) % HERO_IMAGES.length), 3000);
@@ -144,16 +143,16 @@ export default function Landing() {
       </nav>
 
       {/* ============================== 02 HERO =============================== */}
-      <header id="top" className="relative -mt-16 flex min-h-[92vh] items-end overflow-hidden bg-[#0a2416]">
+      <header id="top" className="relative -mt-16 flex min-h-[85vh] items-center overflow-hidden bg-[#0a2416]">
         {HERO_IMAGES.map((src, i) => (
           <div key={src} aria-hidden="true"
                className={`absolute inset-0 bg-cover bg-center transition-opacity duration-[1400ms] ${i === slide ? "kb opacity-100" : "opacity-0"}`}
                style={{ backgroundImage: `url(${src})` }} />
         ))}
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#06180f]/90 via-[#0b2a1a]/60 to-[#0b2a1a]/25" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#06180f]/95 via-[#0b2a1a]/70 to-[#0b2a1a]/30" />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#071a10] to-transparent" />
 
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-48 pt-36 sm:px-6">
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-28 pb-32 sm:px-6 mt-8">
           <p className="rise text-sm font-bold uppercase tracking-[0.25em] text-goldhi" style={{ animationDelay: ".1s" }}>{t("Responsible mining platform for Kenya")}</p>
           <h1 className="rise mt-4 max-w-3xl font-display text-4xl font-extrabold leading-[1.1] text-white sm:text-5xl lg:text-6xl" style={{ animationDelay: ".25s" }}>
             {t("Mine Responsibly. Protect People. Protect the Environment.")}
@@ -166,24 +165,16 @@ export default function Landing() {
             <a href="#how" onClick={go("how")} className={btnGlass}>{t("Discover How It Works")}</a>
           </div>
         </div>
-
-        {/* slideshow dots */}
-        <div className="absolute bottom-28 right-4 z-10 flex items-center gap-2 sm:right-8">
-          {HERO_IMAGES.map((_, i) => (
-            <button key={i} type="button" onClick={() => setSlide(i)} aria-label={`${t("Show slide")} ${i + 1}`} aria-current={i === slide}
-                    className={`h-2.5 rounded-full transition-all ${i === slide ? "w-8 bg-goldhi" : "w-2.5 bg-white/50 hover:bg-white/80"}`} />
-          ))}
-        </div>
       </header>
 
       <main>
         {/* ========================= 03 LOGIN PORTALS ========================= */}
-        <section id="portals" aria-labelledby="portals-h" className="relative z-20 -mt-32 scroll-mt-20 px-4 sm:px-6">
+        <section id="portals" aria-labelledby="portals-h" className="relative z-20 -mt-24 scroll-mt-20 px-4 pb-12 sm:px-6">
           <h2 id="portals-h" className="sr-only">{t("Choose your portal")}</h2>
           <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-3">
             {PORTAL_CARDS.map((c) => (
               <Link key={c.k} to={`/auth/${c.k}`}
-                    className="group rounded-2xl border border-[#d4a373]/40 bg-[#0c2a1b]/90 p-6 shadow-2xl shadow-black/50 backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:border-goldhi focus-visible:outline focus-visible:outline-2 focus-visible:outline-goldhi">
+                    className="group rounded-2xl border border-[#d4a373]/40 bg-[#0c2a1b]/95 p-6 shadow-2xl shadow-black/50 backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:border-goldhi focus-visible:outline focus-visible:outline-2 focus-visible:outline-goldhi">
                 <span className="grid h-12 w-12 place-items-center rounded-full bg-[#2f8f4e]/25 text-goldhi"><Icon name={c.icon} /></span>
                 <h3 className="mt-4 font-display text-2xl font-bold text-white">{t(c.title)}</h3>
                 <p className="mt-1 text-[#e0cdb0]">{t(c.desc)}</p>
@@ -194,7 +185,7 @@ export default function Landing() {
         </section>
 
         {/* ======================= 04 WHAT MADINIX OFFERS ======================= */}
-        <section id="resources" className="scroll-mt-16 px-4 py-20 sm:px-6 sm:py-24">
+        <section id="resources" className="scroll-mt-16 px-4 py-16 sm:px-6 sm:py-24">
           <div className="mx-auto max-w-6xl">
             <h2 className={h2}>{t("What MADINIX offers")}</h2>
             <p className="mt-3 max-w-2xl text-lg text-[#e0cdb0]">{t("Everything a mining community needs to work safely, legally and responsibly, in one place.")}</p>
@@ -212,7 +203,7 @@ export default function Landing() {
         </section>
 
         {/* ========================== 05 HOW IT WORKS ========================== */}
-        <section id="how" className="scroll-mt-16 bg-[#0c2a1b] px-4 py-20 sm:px-6 sm:py-24">
+        <section id="how" className="scroll-mt-16 bg-[#0c2a1b] px-4 py-16 sm:px-6 sm:py-24">
           <div className="mx-auto max-w-6xl">
             <h2 className={h2}>{t("How MADINIX works")}</h2>
             <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -229,7 +220,7 @@ export default function Landing() {
         </section>
 
         {/* ===================== 06 TRUST AND COMMUNITY ===================== */}
-        <section id="about" className="relative scroll-mt-16 overflow-hidden px-4 py-20 sm:px-6 sm:py-24">
+        <section id="about" className="relative scroll-mt-16 overflow-hidden px-4 py-16 sm:px-6 sm:py-24">
           <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center opacity-20" style={{ backgroundImage: `url(${HERO_IMAGES[1]})` }} />
           <div aria-hidden="true" className="absolute inset-0 bg-[#071a10]/80" />
           <div className="relative mx-auto max-w-6xl">
@@ -254,7 +245,7 @@ export default function Landing() {
       </main>
 
       {/* ============================== 07 FOOTER ============================== */}
-      <footer id="contact" className="scroll-mt-16 border-t border-goldhi/30 bg-[#050f09] px-4 py-14 sm:px-6">
+      <footer id="contact" className="scroll-mt-16 border-t border-goldhi/30 bg-[#050f09] px-4 py-12 pb-24 sm:px-6 sm:py-14 sm:pb-14">
         <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-4">
           <div className="md:col-span-1">
             <img src="/images/logo.png" alt="MADINIX" className="h-12 w-auto" />
