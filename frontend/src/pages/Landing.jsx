@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { LanguageSwitcher, useI18n } from "../lib/i18n.jsx";
 
        
-const HERO_IMAGES = ["/images/hero-1.jpg", "/images/hero-3.jpg", "/images/hero-2.webp", "/images/hero-4.png"];
+const HERO_IMAGES = ["/images/hero-1.jpg", "/images/hero-3.jpg", "/images/hero-2.webp", "/images/hero-4.png", "/images/expert-bg.jpg"];
 
 /* Fill these in and they appear in the footer. Empty ones are hidden. */
 const CONTACT = {
