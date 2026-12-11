@@ -16,6 +16,17 @@ export default {
     "Environmental Education": "Egetia kya Ebiũmba",
     "Responsible Mining": "Gwetimba kwa Obokuri", "Responsible  Mining": "Gwetimba kwa Obokuri",
   
+    // ---------------- NEW: Offices & Maps ----------------
+    "NEMA County Offices": "Ofisi cia Kaunti cia NEMA",
+    "Mining Regional Offices": "Ofisi cia Mkoa cia Gwetimba",
+    "Find a NEMA County Office": "Rũa Ofisi ya Kaunti ya NEMA",
+    "Find a Mining Regional Office": "Rũa Ofisi ya Mkoa ya Gwetimba",
+    "Search offices…": "Raria ofisi…",
+    "Search by county, town or officer…": "Raria kwa kaunti, ekoro kana omotavya…",
+    "Search by town, county or jurisdiction…": "Raria kwa ekoro, kaunti kana obotavya…",
+    "No office found.": "Tĩ ofisi erĩa yonekete.",
+    "match": "tũnganĩ", "matches": "tũnganĩ",
+
     // ---------------- Dashboard ----------------
     "Logout": "Soka", "Language": "Ekiagera", "Search laws, experts, stories": "Raria chik, abamenyi, ebiro",
     "Welcome": "Nwakire", "Send": "Toma", "Save": "Ika", "Account status": "Obokuri bwa akaunt",
@@ -109,4 +120,4 @@ export default {
     "Responsible Mineral mining": "Gwetimba Ebinyũ kwa Obokuri",
     "Hello. Ask me anything about responsible  mining, safety, EIA or Kenyan environmental rules. You can type or tap the microphone.": "Ebiro. Ria ebinto biothe kũsu gwetimba kwa obokuri, obokuri, EIA kana chik ya ebiũmba ya Kenya. Ũtũmĩka kũyandĩka kana kũtĩa maikrofon.",
     "Hello. Ask me about mineral mining, environmental impacts, EIA or sustainable mining": "Ebiro. Ria kũsu gwetimba ebinyũ, ebinto bya ebiũmba, EIA kana gwetimba kwa mbele",
-  };
+};

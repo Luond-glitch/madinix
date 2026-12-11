@@ -16,6 +16,17 @@ export default {
     "Environmental Education": "Enyanja y'Eshialo",
     "Responsible Mining": "Okhupala kwa Obukani", "Responsible  Mining": "Okhupala kwa Obukani",
   
+    // ---------------- NEW: Offices & Maps ----------------
+    "NEMA County Offices": "Ofisi cha Kaunti cha NEMA",
+    "Mining Regional Offices": "Ofisi cha Mkoa cha Okhupala",
+    "Find a NEMA County Office": "Renja Ofisi ya Kaunti ya NEMA",
+    "Find a Mining Regional Office": "Renja Ofisi ya Mkoa ya Okhupala",
+    "Search offices…": "Renja ofisi…",
+    "Search by county, town or officer…": "Renja kwa kaunti, dala kana omukhulundu…",
+    "Search by town, county or jurisdiction…": "Renja kwa dala, kaunti kana obukhulundu…",
+    "No office found.": "Tĩ ofisi eyanyolekha.",
+    "match": "tũnganĩ", "matches": "tũnganĩ",
+
     // ---------------- Dashboard ----------------
     "Logout": "Rula", "Language": "Olulimi", "Search laws, experts, stories": "Renja emilawu, abamanyi, embiro",
     "Welcome": "Wikhala", "Send": "Tuma", "Save": "Ika", "Account status": "Obukani bw'akaunti",
@@ -109,4 +120,4 @@ export default {
     "Responsible Mineral mining": "Okhupala Ebinyũ kwa Obukani",
     "Hello. Ask me anything about responsible  mining, safety, EIA or Kenyan environmental rules. You can type or tap the microphone.": "Obukwa. Ria ebindũ biothe kũsu okhupala kwa obukani, obukani, EIA kana emilawu cha eshialo cha Kenya. Ũtũmĩka okhuyandika kana okhutĩa maikrofon.",
     "Hello. Ask me about mineral mining, environmental impacts, EIA or sustainable mining": "Obukwa. Ria kũsu okhupala ebinyũ, ebindũ bya eshialo, EIA kana okhupala kwa mbeli",
-  };
+};

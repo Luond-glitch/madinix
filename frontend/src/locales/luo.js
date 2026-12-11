@@ -16,6 +16,17 @@ export default {
     "Environmental Education": "Puonj mar Kido",
     "Responsible Mining": "Yuto mar Kwayo", "Responsible  Mining": "Yuto mar Kwayo",
   
+    // ---------------- NEW: Offices & Maps ----------------
+    "NEMA County Offices": "Ofis mar Kaunti mar NEMA",
+    "Mining Regional Offices": "Ofis mar Gweng' mar Yuto",
+    "Find a NEMA County Office": "Many Ofis mar Kaunti mar NEMA",
+    "Find a Mining Regional Office": "Many Ofis mar Gweng' mar Yuto",
+    "Search offices…": "Many ofis…",
+    "Search by county, town or officer…": "Many gi kaunti, dala kata jatij…",
+    "Search by town, county or jurisdiction…": "Many gi dala, kaunti kata loch…",
+    "No office found.": "Onge ofis ma onwang'e.",
+    "match": "romo", "matches": "romo",
+
     // ---------------- Dashboard ----------------
     "Logout": "Wuok", "Language": "Dhok", "Search laws, experts, stories": "Many chik, jorieko, somo",
     "Welcome": "Orwaki", "Send": "Or", "Save": "Kano", "Account status": "Kit mar akaunt",
@@ -109,4 +120,4 @@ export default {
     "Responsible Mineral mining": "Yuto mar Mopa mar Kwayo",
     "Hello. Ask me anything about responsible  mining, safety, EIA or Kenyan environmental rules. You can type or tap the microphone.": "Misawa. Penja gimoro amora kuom yuto mar kwayo, ler, EIA kata chik mar kido mar Kenya. Inyalo ndiko kata muomo maikrofon.",
     "Hello. Ask me about mineral mining, environmental impacts, EIA or sustainable mining": "Misawa. Penja kuom yuto mar mopa, ketho kido, EIA kata yuto mar nyaka",
-  };
+};

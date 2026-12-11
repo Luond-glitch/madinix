@@ -15,6 +15,17 @@ export default {
   "Mining Topics": "Mada za Uchimbaji", "Research Library": "Maktaba ya Utafiti", "Research Discussions": "Mijadala ya Utafiti",
   "Environmental Education": "Elimu ya Mazingira",
   "Responsible Mining": "Uchimbaji kwa Uwajibikaji", "Responsible  Mining": "Uchimbaji kwa Uwajibikaji",
+  
+  // ---------------- NEW: Offices & Maps ----------------
+  "NEMA County Offices": "Ofisi za Kaunti za NEMA",
+  "Mining Regional Offices": "Ofisi za Kikanda za Madini",
+  "Find a NEMA County Office": "Tafuta Ofisi ya Kaunti ya NEMA",
+  "Find a Mining Regional Office": "Tafuta Ofisi ya Kikanda ya Madini",
+  "Search offices…": "Tafuta ofisi…",
+  "Search by county, town or officer…": "Tafuta kwa kaunti, mji au afisa…",
+  "Search by town, county or jurisdiction…": "Tafuta kwa mji, kaunti au mamlaka…",
+  "No office found.": "Hakuna ofisi iliyopatikana.",
+  "match": "sawa", "matches": "sawa",
 
   // ---------------- Dashboard ----------------
   "Logout": "Toka", "Language": "Lugha", "Search laws, experts, stories": "Tafuta sheria, wataalamu, hadithi",

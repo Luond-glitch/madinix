@@ -16,6 +16,17 @@ export default {
     "Environmental Education": "Ũmanyi wa Mũmanyĩko",
     "Responsible Mining": "Kũimba kwa Ũlũngu", "Responsible  Mining": "Kũimba kwa Ũlũngu",
   
+    // ---------------- NEW: Offices & Maps ----------------
+    "NEMA County Offices": "Ofisi sya Kaunti sya NEMA",
+    "Mining Regional Offices": "Ofisi sya Mkoa sya Kũimba",
+    "Find a NEMA County Office": "Lũka Ofisi ya Kaunti ya NEMA",
+    "Find a Mining Regional Office": "Lũka Ofisi ya Mkoa ya Kũimba",
+    "Search offices…": "Sya ofisi…",
+    "Search by county, town or officer…": "Sya kwa kaunti, mũsyĩ kana mũtavya…",
+    "Search by town, county or jurisdiction…": "Sya kwa mũsyĩ, kaunti kana ũtavya…",
+    "No office found.": "Tĩ ofisi ĩla yonekete.",
+    "match": "tũnganĩ", "matches": "tũnganĩ",
+
     // ---------------- Dashboard ----------------
     "Logout": "Ũka", "Language": "Mũtheto", "Search laws, experts, stories": "Sya mĩtheto, atyaũ, mĩsango",
     "Welcome": "Wĩkala", "Send": "Tũma", "Save": "Ika", "Account status": "Ũlũngu wa akaunt",
@@ -109,4 +120,4 @@ export default {
     "Responsible Mineral mining": "Kũimba Mĩvya kwa Ũlũngu",
     "Hello. Ask me anything about responsible  mining, safety, EIA or Kenyan environmental rules. You can type or tap the microphone.": "Ũvoo. Ũlya ĩndũ yonthe kũsu kũimba kwa ũlũngu, ũlũngu, EIA kana mĩtheto ya mũmanyĩko ya Kenya. Ũtũmĩka kũyandĩka kana kũtĩa maikrofon.",
     "Hello. Ask me about mineral mining, environmental impacts, EIA or sustainable mining": "Ũvoo. Ũlya kũsu kũimba mĩvya, ũtũa wa mũmanyĩko, EIA kana kũimba kwa mbele",
-  };
+};

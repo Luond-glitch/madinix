@@ -5,8 +5,9 @@ export const PORTALS = {
     register: [
       ["username", "Username", "text", true], ["phone", "Phone number", "tel", true],
     ],
-    nav: ["Home", "EIA Experts", "AI Mining Assistant", "Environmental Regulations",  "My Requests", "Authorities", "Map", "Mining Safety","Suggest a Law",
-          "Environmental Protection", "Self-Assessment", "Rehabilitation Log", "Mining Education", "Community Stories", "Share Your Story", "Contact and Support", "WhatsApp"],
+    nav: ["Home", "EIA Experts", "Environmental Regulations",  "My Requests", "Authorities", "Map", "Mining Safety","Suggest a Law",
+          "Environmental Protection", "Self-Assessment", "Rehabilitation Log", "Mining Education",     "NEMA County Offices",
+          "Mining Regional Offices", "Community Stories", "Share Your Story", "Contact and Support", "WhatsApp"],
   },
   expert: {
     path: "expert", label: "Environmental expert", blurb: "Offer EIA and compliance services to mining communities.",
@@ -19,7 +20,8 @@ export const PORTALS = {
       ["expertise", "Areas of expertise", "text", false], ["years_experience", "Years of experience", "number", false],
     ],
     nav: ["Dashboard", "My Profile", "Environmental Regulations", "Suggest a Law", "Available Clients", "Consultation Requests",
-          "Messages", "WhatsApp", "Map", "Community Stories", "Share Your Story", "My Services", "Professional Resources", "Reports and Records"],
+          "Messages", "WhatsApp", "Map", "Community Stories", "Share Your Story", "My Services",     "NEMA County Offices",
+          "Mining Regional Offices", "Professional Resources", "Reports and Records"],
   },
   researcher: {
     path: "researcher", label: "Student or researcher", blurb: "Study, discuss and share mining and environment research.",
@@ -30,7 +32,8 @@ export const PORTALS = {
       ["interests", "Research interests", "text", false], ["county", "County or location", "text", false],
       ["phone", "Phone number (optional, for password reset)", "tel", false],
     ],
-    nav: ["Home", "AI Research Assistant", "Mining Topics", "Suggest a Law","Contact and Support","EIA Experts", "Research Library", "Community Stories", "Map",
+    nav: ["Home","Mining Topics", "Suggest a Law","Contact and Support","EIA Experts", "Research Library",    "NEMA County Offices",
+      "Mining Regional Offices", "Community Stories", "Map",
           "Share Your Story", "Research Discussions", "Environmental Education", "WhatsApp"],
   },
   admin: { path: "admin", label: "Administrator", blurb: "", idLabel: "Admin email", idType: "text", bg: "/images/expert-bg.jpg", register: [], nav: [] },

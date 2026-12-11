@@ -11,7 +11,7 @@ export default function ExpertDirectory({ onRequest }) {
   return (
     <section className="pop">
       <h1 className="font-display text-3xl font-extrabold text-goldhi shadow-text">Find an EIA expert</h1>
-      <p className="mt-1 text-moss">Only experts whose EIA licence has been verified by an administrator appear here.</p>
+      <p className="mt-1 text-moss">Only experts whose EIA licence has been verified appear here.</p>
       {error && <p role="alert" className="mt-4 rounded-lg bg-red-100 p-3 text-red-800">{error}</p>}
       {list && !list.length && <p className="panel mt-4">No verified experts yet. Check back soon.</p>}
       <div className="mt-4"><label htmlFor="cty" className="label">Filter by county</label>

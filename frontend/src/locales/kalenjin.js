@@ -16,6 +16,17 @@ export default {
     "Environmental Education": "Kechim ab Emet",
     "Responsible Mining": "Kechim ne Tinye", "Responsible  Mining": "Kechim ne Tinye",
   
+    // ---------------- NEW: Offices & Maps ----------------
+    "NEMA County Offices": "Ofisi ab Kaunti ab NEMA",
+    "Mining Regional Offices": "Ofisi ab Mkoa ab Kechim",
+    "Find a NEMA County Office": "Kechim Ofisi ab Kaunti ab NEMA",
+    "Find a Mining Regional Office": "Kechim Ofisi ab Mkoa ab Kechim",
+    "Search offices…": "Kechim ofisi…",
+    "Search by county, town or officer…": "Kechim kwa kaunti, ka kana mũtavya…",
+    "Search by town, county or jurisdiction…": "Kechim kwa ka, kaunti kana kechim…",
+    "No office found.": "Mĩn kechim ofisi.",
+    "match": "tũnganĩ", "matches": "tũnganĩ",
+
     // ---------------- Dashboard ----------------
     "Logout": "Wendi", "Language": "Kobiro", "Search laws, experts, stories": "Kechim chik, cheret, kobiro",
     "Welcome": "Kobiro", "Send": "Tuma", "Save": "Ika", "Account status": "Kechim ab akaunt",
@@ -109,4 +120,4 @@ export default {
     "Responsible Mineral mining": "Kechim Mĩvya kwa Kechim",
     "Hello. Ask me anything about responsible  mining, safety, EIA or Kenyan environmental rules. You can type or tap the microphone.": "Kobiro. Kechim kobiro ciothe kechim kechim kwa kechim, kechim, EIA kana chik ya emet ya Kenya. Ũtũmĩka kũyandĩka kana kũtĩa maikrofon.",
     "Hello. Ask me about mineral mining, environmental impacts, EIA or sustainable mining": "Kobiro. Kechim kechim kechim mĩvya, kobiro cia emet, EIA kana kechim kwa mbele",
-  };
+};
