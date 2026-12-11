@@ -10,6 +10,7 @@ import AdminSuggestions from "./pages/AdminSuggestions.jsx";   // NEW
 import AdminFeedback from "./pages/AdminFeedback.jsx";         // NEW
 import Dashboard from "./pages/Dashboard.jsx";
 import { useAuth } from "./lib/auth.jsx";
+import MapModeration from "./pages/MapModeration.jsx";
 
 function Guard({ role, children }) {          // UI convenience only; Firestore rules enforce the real permission
   const { user } = useAuth();
@@ -35,6 +36,7 @@ export default function App() {
         <Route path="/admin/feedback" element={<Guard role="admin"><AdminFeedback /></Guard>} />         
         <Route path="/admin" element={<Guard role="admin"><AdminDashboard /></Guard>} />
         <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="/admin/maps" element={<MapModeration />} />
       </Routes>
     </div>
   );

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { onSnapshot } from "firebase/firestore";
 
 export const friendly = (e) => {
-  const m = { "permission-denied": "Submitted", unavailable: "Cannot reach the server. Check your internet connection.",
+  const m = { "permission-denied": "Submitted", unavailable: "Cannot reach the site. Check your internet connection.",
     unauthenticated: "Please sign in again.", "resource-exhausted": "Too many requests. Please wait a minute.", "not-found": "Not found.", "failed-precondition": e?.message || "Not allowed right now.", internal: "The service is temporarily unavailable. Try again in a moment.", "deadline-exceeded": "That took too long. Try again." };
   return m[e?.code?.replace("functions/", "")] || e?.message || "Something went wrong. Try again.";
 };
@@ -42,4 +42,12 @@ export const EXPERT_SERVICES = ["Environmental Impact Assessment", "Environmenta
   "Environmental monitoring", "Mine rehabilitation planning", "Waste management consultancy", "Water quality assessment", "Environmental training", "Community environmental education"];
 export const STORY_CATS = ["Personal experience", "Research finding", "Environmental observation", "Community challenge", "Success story", "Rehabilitation experience", "Lesson learned"];
 export const THREAD_TOPICS = ["General", "Research question", "Field methods", "Policy and law", "Rehabilitation", "Water and soil", "Collaboration"];
-export const MAP_KINDS = { abandoned_pit: "Abandoned mining pit", incident: "Environmental incident", rehabilitation: "Rehabilitation site" };
+export const MAP_KINDS = { 
+  abandoned_pit: "Abandoned mining pit", 
+  incident: "Environmental incident", 
+  rehabilitation: "Rehabilitation site",
+  active_mining: "Active mineral mining",
+  conservation: "Community environment conservation",
+  water_pollution: "Water pollution",
+  land_degradation: "Land degradation"
+};

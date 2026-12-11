@@ -7,12 +7,14 @@ import Kisi from "../locales/Kisi.js";
 import Luhya from "../locales/luhya.js";
 import Dholuo from "../locales/luo.js";
 import Kalenjin from "../locales/kalenjin.js";
+import Maasai from "../locales/masai.js";
 
-const DICT = { en: {}, sw,Luhya, Kikuyu,Kamba, Kisi, Dholuo, Kalenjin};
+const DICT = { en: {}, sw,Luhya, Kikuyu,Kamba, Kisi, Dholuo, Maasai, Kalenjin};
 
 export const LANGS = {
   en: "English",
   sw: "Kiswahili",
+  Maasai: "Maasai",
  // Meru: "Meru",
   Luhya: "Luhya",
   Kikuyu: "Kikuyu",

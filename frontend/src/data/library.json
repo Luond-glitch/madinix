@@ -1,198 +1,631 @@
 {
-    "checked": "2026-12-08",
+    "checked": "2026-12-11",
     "emergency": "If the ground is cracking, rocks are falling or the shaft is moving: leave now, stop everyone from entering, and call 999 or 112. Do not go back in to rescue people. Wait for trained rescuers.",
+    "scope_note": "MADINIX covers responsible mining of every mineral recognised under Kenyan law, not only gold. Rights, approvals and controls depend on the mineral, area, scale, method and activity. A listed deposit, tender or project does not by itself allow extraction. Laws change and some recent rules have been quashed or are still drafts, so confirm with the regulator.",
     "regulations": [
       {
+        "id": "constitution",
+        "group": "Core mining and environment laws",
+        "title": "Constitution of Kenya, 2010",
+        "kind": "Constitution",
+        "regulator": "National and county institutions; courts",
+        "link": "https://new.kenyalaw.org/",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "The supreme law. It protects the right to a clean and healthy environment, requires public participation, and sets the rules for land and natural resources.",
+        "mining": "Mining must respect the right to a clean and healthy environment, community rights and public participation.",
+        "note": "Relevant Articles include 10, 42, 60, 62, 66, 69, 70 and 71."
+      },
+      {
         "id": "emca",
+        "group": "Core mining and environment laws",
         "title": "Environmental Management and Co-ordination Act (EMCA), Cap. 387",
         "kind": "Act",
-        "purpose": "The main law for protecting and managing the environment in Kenya. NEMA works under it, and EIA licences are applied for under it.",
-        "mining": "NEMA decides whether a project needs an EIA licence. Ask NEMA or a licensed EIA expert before you start digging.",
         "regulator": "NEMA",
         "link": "https://new.kenyalaw.org/akn/ke/act/1999/8",
         "source": "Kenya Law",
         "status": "official",
-        "note": "Subsidiary rules such as waste and water-quality regulations are listed under 'Related documents' on this page."
+        "purpose": "The main law for protecting and managing the environment in Kenya. NEMA works under it, and EIA licences are applied for under it.",
+        "mining": "An EIA licence from NEMA is compulsory for mining projects and it comes first. Do not start digging, quarrying or processing until you hold it.",
+        "note": "Subsidiary rules such as the waste and water-quality regulations are listed under 'Related documents' on this page."
       },
       {
         "id": "eia",
+        "group": "Core mining and environment laws",
         "title": "Environmental (Impact Assessment and Audit) Regulations, 2003 (Legal Notice 101 of 2003)",
         "kind": "Regulations",
-        "purpose": "Sets out how an Environmental Impact Assessment and an environmental audit are done. NEMA's website says EIA licences are issued within 45 to 90 days under these Regulations.",
-        "mining": "An EIA study is prepared by a licensed EIA expert and the project owner pays for it.",
         "regulator": "NEMA",
         "link": "https://new.kenyalaw.org/akn/ke/act/ln/2003/101/eng@2022-12-31",
         "source": "Kenya Law",
         "status": "official",
-        "note": "Kenya Law shows these as the latest version. New Strategic and Integrated Environmental Assessment regulations (Legal Notice 52 of 2025) were published, but Kenya Law lists them as repealed. Confirm the current rules with NEMA."
+        "purpose": "Sets out how an Environmental Impact Assessment (EIA) and an environmental audit are done. An EIA must be approved and a licence issued before a project that needs assessment begins. Since 2019 projects are classed as low, medium or high risk (Legal Notices 31 and 32 of 2019).",
+        "mining": "An EIA licence is compulsory for every mining project and it is your first requirement. The State Department for Mining asks for your EIA licence before it can grant your mining right, so the EIA licence comes before the mining licence or permit. EIA licence for medium risk: small-scale and artisanal miners. EIA licence for high risk: large-scale miners and mineral processing. The licence takes about 30 to 90 days once your report is complete, so apply at least three months before you plan to start. A NEMA-licensed expert prepares the report, affected people must be consulted, and the project owner pays.",
+        "note": "NEMA's 2025 to 2027 service charter says a licence is issued within about 30 working days for a project report (medium risk) and 90 working days for a full EIA study report (high risk). Your risk category comes from NEMA's Second Schedule, so confirm it with NEMA. NEMA still publishes the 2003 Regulations as its working reference. The 2025 Strategic and Integrated Environmental Assessment Regulations (LN 52 of 2025) are shown as repealed on Kenya Law, so do not rely on them."
       },
       {
         "id": "mining",
+        "group": "Core mining and environment laws",
         "title": "Mining Act, 2016 (Cap. 306)",
         "kind": "Act",
-        "purpose": "Rules for prospecting and mining minerals in Kenya, including permits for artisanal and small-scale mining.",
-        "mining": "Mineral rights must be used reasonably and responsibly. Holders of mineral rights are not exempt from the Water Act or other environmental laws.",
         "regulator": "State Department for Mining and the Mineral Rights Board",
-        "link": "https://new.kenyalaw.org/akn/ke/act/2016/12",
-        "source": "Kenya Law",
+        "link": "https://kenyalaw.org/akn/ke/act/2016/12/eng@2026-07-24",
+        "source": "Kenya Law, current consolidated text",
         "status": "official",
-        "note": ""
+        "purpose": "Kenya's main law for prospecting, mining, processing, dealing in and transporting minerals. It covers the minerals in its First Schedule and any minerals later declared by Gazette notice.",
+        "mining": "You may not search for, prospect or mine a regulated mineral without the right mineral right. There are different rights for large-scale and small-scale mining, and separate artisanal mining permits. The order matters: get your NEMA EIA licence first, then apply for your mineral right. A mining licence application must include an EIA licence, a social and heritage assessment and an environmental management plan, and an environmental bond. A mining right does not replace environmental, land, water, safety or explosives approvals.",
+        "note": "The consolidated version on Kenya Law is dated 24 July 2026 and records later amendments. Always check the latest Gazette and your licence conditions."
       },
       {
         "id": "licence",
+        "group": "Core mining and environment laws",
         "title": "Mining (Licence and Permit) Regulations, 2017 (Legal Notice 87 of 2017)",
         "kind": "Regulations",
-        "purpose": "Explains how mining licences and permits are applied for. It includes a part on artisanal mining permits. The Online Mining Cadastre is the official way to submit applications.",
-        "mining": "Check this before applying for an artisanal mining permit. Fees and conditions change, so confirm them with the State Department for Mining.",
-        "regulator": "State Department for Mining",
-        "link": "https://new.kenyalaw.org/akn/ke/act/ln/2017/87",
+        "regulator": "State Department for Mining; Mineral Rights Board",
+        "link": "https://new.kenyalaw.org/akn/ke/act/ln/2017/87/eng@2022-12-31/source",
         "source": "Kenya Law",
         "status": "official",
-        "note": ""
+        "purpose": "Explains how mining licences and permits, including artisanal mining permits, are applied for. Applications go through the Online Mining Cadastre.",
+        "mining": "Get your NEMA EIA licence first. Then identify the mineral and area, check the cadastre, choose the right class of mineral right and send in your application with the technical, financial and environmental documents asked for, including the EIA licence. A permit is specific to its mineral, area and conditions.",
+        "note": "The 2024 amendments to these Regulations were quashed by the High Court on 10 September 2025. Do not rely on them. Draft replacement rules are not law until gazetted. Fees change, so confirm with the State Department for Mining."
+      },
+      {
+        "id": "dealings_2017",
+        "group": "Core mining and environment laws",
+        "title": "Mining (Dealings in Minerals) Regulations, 2017 (LN 88 of 2017)",
+        "kind": "Regulations",
+        "regulator": "State Department for Mining; Director of Mines",
+        "link": "https://new.kenyalaw.org/legislation/",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Controls the buying, selling, processing, transport and export of minerals, including dealer licences and records.",
+        "mining": "Mining, buying, selling, processing, transporting and exporting are separate activities. Processing minerals needs a mineral dealer's (processing) licence, and trading needs a dealer's (trading) licence. Check whether you also need a mineral movement permit or an export permit.",
+        "note": "The 2024 amendment was quashed on 10 September 2025. In April 2026 the Government announced that unprocessed minerals will no longer be exported. Ask the State Department for Mining what this means for your mineral before you sell or ship."
+      },
+      {
+        "id": "strategic_2017",
+        "group": "Core mining and environment laws",
+        "title": "Mining (Strategic Minerals) Regulations, 2017 (LN 149 of 2017)",
+        "kind": "Regulations",
+        "regulator": "State Department for Mining; specialist regulators; NEMA",
+        "link": "https://new.kenyalaw.org/akn/ke/act/ln/2017/149/eng@2022-12-31/source",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "A framework for minerals declared strategic, and for radioactive minerals, covering exploration, mining, processing, marketing, import and export.",
+        "mining": "Check whether your mineral or deposit has been declared strategic or is radioactive. Extra approvals, reporting and handling controls may apply on top of normal mining and environmental rules.",
+        "note": "'Strategic' is not a label for every valuable mineral. Check the Gazette declaration for your specific mineral."
+      },
+      {
+        "id": "cda_2017",
+        "group": "Core mining and environment laws",
+        "title": "Mining (Community Development Agreement) Regulations, 2017 (LN 148 of 2017)",
+        "kind": "Regulations",
+        "regulator": "State Department for Mining; county government; affected community",
+        "link": "https://new.kenyalaw.org/akn/ke/act/ln/2017/148/eng@2022-12-31/source",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Provides for community development agreements for qualifying large-scale mining operations.",
+        "mining": "Large-scale miners must agree community benefits with the host community. Check from the Act and the licence category whether it applies to the operation.",
+        "note": "A community development agreement does not replace land rights, compensation or the public participation required in an EIA."
+      },
+      {
+        "id": "royalty_sharing_2026",
+        "group": "Core mining and environment laws",
+        "title": "Mining (Mineral Royalty Sharing) Regulations, 2026 (LN 3 of 2026)",
+        "kind": "Regulations",
+        "regulator": "State Department for Mining; National Treasury; county governments; community committees",
+        "link": "https://new.kenyalaw.org/akn/ke/act/ln/2026/3/eng@2026-01-29/source.pdf",
+        "source": "Kenya Gazette / Kenya Law",
+        "status": "official",
+        "purpose": "Sets out how mineral royalties are collected, paid and shared between the national government, county governments and host communities, and how a community royalty committee works.",
+        "mining": "Royalties are shared 70% to the national government, 20% to the county government and 10% to the host community, which receives its share through a community account and community-chosen projects.",
+        "note": "This is a separate 2026 instrument from the 2024 amendments quashed in September 2025. Check implementation notices with the State Department for Mining."
+      },
+      {
+        "id": "reporting_2017",
+        "group": "Core mining and environment laws",
+        "title": "Mining (Reporting of Mineral Related Activities) Regulations, 2017 (LN 152 of 2017)",
+        "kind": "Regulations",
+        "regulator": "State Department for Mining",
+        "link": "https://new.kenyalaw.org/legislation/",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Sets out the reports that mineral right holders and dealers must send to the State Department.",
+        "mining": "Keep accurate production, operations and dealing records, and file the reports your licence requires.",
+        "note": "Confirm current forms and schedules with the Mining Cadastre."
+      },
+      {
+        "id": "tender_2017",
+        "group": "Core mining and environment laws",
+        "title": "Mining (Award of Mineral Rights by Tender) Regulations, 2017 (LN 153 of 2017)",
+        "kind": "Regulations",
+        "regulator": "State Department for Mining; Mineral Rights Board",
+        "link": "https://new.kenyalaw.org/legislation/",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Provides the tender process for mineral rights in areas the Government has set aside to award by tender.",
+        "mining": "A tender notice or a notice of intention to award is not a mining licence. Winners must still complete the legal steps, engage communities and landowners, and obtain all approvals.",
+        "note": "Check the specific Gazette notice and tender conditions for the block."
+      },
+      {
+        "id": "local_content_2017",
+        "group": "Core mining and environment laws",
+        "title": "Mining local content rules, 2017: Use of Local Goods and Services (LN 81/2017) and Employment and Training (LN 82/2017)",
+        "kind": "Regulations",
+        "regulator": "State Department for Mining; Ministry responsible for labour",
+        "link": "https://new.kenyalaw.org/legislation/",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Support local jobs, training, skills and local purchasing in mining.",
+        "mining": "Larger operators should follow approved local procurement and training plans and report on them.",
+        "note": "Check licence conditions and any court orders before relying on specific thresholds."
+      },
+      {
+        "id": "construction_minerals",
+        "group": "Core mining and environment laws",
+        "title": "Declaration of Construction Minerals, 2017 (LN 62 of 2017)",
+        "kind": "Gazette notice",
+        "regulator": "State Department for Mining; NEMA; county government",
+        "link": "https://new.kenyalaw.org/legislation/",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Declares construction minerals such as stone, gravel, sand and clay for the purposes of the Mining Act.",
+        "mining": "Building materials can fall under the mining rules. Sand harvesting also has its own EMCA rules, so check the mineral class and the activity-specific rules.",
+        "note": "Do not assume that digging or collecting building materials is unregulated. Check the current Gazette and county rules."
+      },
+      {
+        "id": "leaching_sites",
+        "group": "Core mining and environment laws",
+        "title": "Leaching and mineral processing sites (for example gold heap, tank or vat leaching)",
+        "kind": "Guidance",
+        "regulator": "NEMA; State Department for Mining; Water Resources Authority",
+        "link": "https://www.nema.go.ke/images/Docs/Notices/Legal%20Notice%20No.%2031%20%2032%20of%202019.pdf",
+        "source": "NEMA (Legal Notice 31 of 2019); Mining (Dealings in Minerals) Regulations, 2017",
+        "status": "official",
+        "purpose": "Leaching uses chemicals, often cyanide, to dissolve metal such as gold from crushed ore. NEMA's list of projects (Second Schedule, LN 31 of 2019) puts mineral and ore refining and processing in the high-risk class.",
+        "mining": "Get an EIA licence from NEMA before you build or run a leaching site. It needs a full EIA study, which can take up to 90 days. Then get the State Department for Mining licence that covers processing, such as a mineral dealer's (processing) licence, and the other permits: handling of hazardous chemicals, an effluent discharge licence, a water permit and waste management. A qualified engineer must design containment so nothing leaks, and ponds, heaps and tanks must be kept away from rivers, wells and homes.",
+        "note": "This is the usual route. The exact licence name depends on your plant, so confirm it with NEMA and the State Department for Mining before you build."
+      },
+      {
+        "id": "nema_mining_esia_guidelines",
+        "group": "Core mining and environment laws",
+        "title": "Environmental and Social Impact Assessment (ESIA) Guidelines for the Mining Sector",
+        "kind": "Guideline",
+        "regulator": "NEMA",
+        "link": "https://nema.go.ke/wp-content/uploads/2026/10/ESIA-Guildelines-for-the-Mining-Sector.pdf",
+        "source": "NEMA",
+        "status": "official",
+        "purpose": "NEMA guidance on how to carry out an environmental and social impact assessment for mining projects, including how the report must be laid out.",
+        "mining": "Use it with your EIA expert when you prepare the report for your EIA licence. It speaks to artisanal and small-scale miners as well as larger operators.",
+        "note": "A guideline explains how to do the work. The law is in EMCA and the EIA Regulations. Check that you have the final version."
+      },
+      {
+        "id": "water",
+        "group": "Water, waste, air, chemicals and noise",
+        "title": "Water Act, 2016 (Cap. 372), as amended",
+        "kind": "Act",
+        "regulator": "Water Resources Authority (WRA); NEMA for effluent",
+        "link": "https://new.kenyalaw.org/akn/ke/act/2016/43/eng@2024-12-24/source",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Governs how water resources are managed, used and protected, including taking water, building works and controlling pollution.",
+        "mining": "A mineral right does not let you take water from a river, spring or borehole. Check WRA permits for water use, boreholes, diversion, dams and works. NEMA separately regulates effluent released into the environment.",
+        "note": "Read with the Water (Resources) Regulations, 2025 (LN 58 of 2025)."
+      },
+      {
+        "id": "water_resources_2025",
+        "group": "Water, waste, air, chemicals and noise",
+        "title": "Water (Resources) Regulations, 2025 (LN 58 of 2025)",
+        "kind": "Regulations",
+        "regulator": "Water Resources Authority (WRA); NEMA",
+        "link": "https://new.kenyalaw.org/akn/ke/act/ln/2025/58/eng@2025-03-07/source",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Implement the Water Act for abstraction, permits, groundwater, riparian reserves, pollution and monitoring.",
+        "mining": "Before you take, divert or store water, drill a borehole or build works near a watercourse, check the WRA permit rules. Prevent contamination and follow the monitoring rules.",
+        "note": "These Regulations repealed the Water Resources Regulations, 2021. Water authorisation is separate from your mineral right and from a NEMA effluent licence."
+      },
+      {
+        "id": "water_quality_2024",
+        "group": "Water, waste, air, chemicals and noise",
+        "title": "Environmental Management and Co-ordination (Water Quality) Regulations, 2024 (LN 177 of 2024)",
+        "kind": "Regulations",
+        "regulator": "NEMA; Water Resources Authority where water permits are involved",
+        "link": "https://nema.go.ke/laws-and-guidelines/water-quality-regulations-2/",
+        "source": "NEMA; Kenya Law",
+        "status": "official",
+        "purpose": "Sets standards and controls to protect surface water and groundwater from pollution.",
+        "mining": "Stop sediment, chemicals, fuel, oils, sewage and tailings from reaching rivers, lakes, wetlands, springs and groundwater. Confirm whether you need an effluent discharge licence and monitoring before releasing any wastewater.",
+        "note": "NEMA says releasing effluent into the environment needs a valid NEMA Effluent Discharge Licence. Check the full Gazette text for standards and exemptions."
+      },
+      {
+        "id": "waste_2024",
+        "group": "Water, waste, air, chemicals and noise",
+        "title": "Environmental Management and Co-ordination (Waste Management) Regulations, 2024 (LN 178 of 2024)",
+        "kind": "Regulations",
+        "regulator": "NEMA; relevant county government",
+        "link": "https://nema.go.ke/gazetted-regulations-2024/",
+        "source": "NEMA; Kenya Law",
+        "status": "official",
+        "purpose": "The latest and current waste rules (2024). They set out how waste must be sorted, handled, transported, treated and disposed of.",
+        "mining": "Sort and manage waste rock, tailings, used oil, scrap, domestic waste, chemical containers and contaminated material. Use authorised waste handlers where required and never dump, burn or bury waste illegally.",
+        "note": "These Regulations replaced the 2006 Waste Management Regulations. See NEMA's notice and gazetted-regulations page for licensing and transition details."
+      },
+      {
+        "id": "waste_2006",
+        "group": "Water, waste, air, chemicals and noise",
+        "title": "Environmental Management and Co-ordination (Waste Management) Regulations, 2006 (replaced)",
+        "kind": "Regulations",
+        "regulator": "NEMA",
+        "link": "https://new.kenyalaw.org/akn/ke/act/1999/8",
+        "source": "Kenya Law (EMCA page, then Related documents)",
+        "status": "superseded",
+        "purpose": "Older waste rules, replaced by the 2024 Waste Management Regulations (LN 178 of 2024).",
+        "mining": "Do not rely on the 2006 Regulations. Use the 2024 Regulations and the Sustainable Waste Management Act, 2022, and check any transition rules.",
+        "note": "NEMA's public notice of 13 January 2025 states that the 2024 Regulations replace the 2006 Regulations."
+      },
+      {
+        "id": "sustainable_waste_2022",
+        "group": "Water, waste, air, chemicals and noise",
+        "title": "Sustainable Waste Management Act, 2022 (Cap. 387C)",
+        "kind": "Act",
+        "regulator": "NEMA; county governments",
+        "link": "https://new.kenyalaw.org/akn/ke/act/2022/31/eng@2022-08-12/source",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Sets the legal framework for sustainable waste management and the polluter-pays approach.",
+        "mining": "Mine operators and contractors must sort waste, use authorised channels, keep records where required, and restore sites where the law requires.",
+        "note": "Read with the Waste Management Regulations, 2024."
+      },
+      {
+        "id": "air_quality_2024",
+        "group": "Water, waste, air, chemicals and noise",
+        "title": "Environmental Management and Co-ordination (Air Quality) Regulations, 2024 (LN 180 of 2024)",
+        "kind": "Regulations",
+        "regulator": "NEMA; DOSHS for workplace exposure",
+        "link": "https://nema.go.ke/gazetted-regulations-2024/",
+        "source": "NEMA; Kenya Law",
+        "status": "official",
+        "purpose": "Controls to prevent, monitor and reduce air pollution.",
+        "mining": "Control dust from drilling, crushing, screening, haul roads and stockpiles. Assess emissions from generators, furnaces and processing, and get any emission permits needed.",
+        "note": "Check the applicable emission, ambient-air and permit requirements for your actual operation."
+      },
+      {
+        "id": "hazardous_chemicals_2024",
+        "group": "Water, waste, air, chemicals and noise",
+        "title": "Environmental Management and Co-ordination (Management of Toxic and Hazardous Chemicals and Materials) Regulations, 2024 (LN 182 of 2024)",
+        "kind": "Regulations",
+        "regulator": "NEMA and other competent agencies",
+        "link": "https://nema.go.ke/gazetted-regulations-2024/",
+        "source": "NEMA; Kenya Law",
+        "status": "official",
+        "purpose": "Controls the management of toxic and hazardous chemicals and materials.",
+        "mining": "List your fuels, oils, reagents (including leaching chemicals such as cyanide), mercury-bearing material and chemical containers. Store, label, handle, transport and dispose of them lawfully with trained people. Never discharge chemicals to land or water.",
+        "note": "Confirm the substance-specific requirements in the full instrument and with the competent agencies."
+      },
+      {
+        "id": "noise_vibration_2009",
+        "group": "Water, waste, air, chemicals and noise",
+        "title": "Environmental Management and Co-ordination (Noise and Excessive Vibration Pollution) (Control) Regulations, 2009 (LN 61 of 2009)",
+        "kind": "Regulations",
+        "regulator": "NEMA; DOSHS; county government",
+        "link": "https://new.kenyalaw.org/legislation/",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Controls noise and excessive vibration.",
+        "mining": "Blasting, crushing, drilling, generators and hauling make noise and vibration. Check the limits, permits, monitoring and notice rules, and the effect on neighbours.",
+        "note": "Also check the Explosives Act. An ordinary mining licence does not authorise blasting."
+      },
+      {
+        "id": "sand_harvesting_2025",
+        "group": "Water, waste, air, chemicals and noise",
+        "title": "Environmental Management and Co-ordination (Sand Harvesting) Regulations, 2024 (LN 179 of 2024), as amended by LN 65 of 2025",
+        "kind": "Regulations as amended",
+        "regulator": "NEMA; County Environment Committee; Ward Sand Harvesting Committee; county government",
+        "link": "https://new.kenyalaw.org/akn/ke/act/ln/2024/179/eng@2025-03-24/source",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Regulates sand harvesting and sand dealing, including designated sites, committees, rehabilitation, transport and dealer requirements.",
+        "mining": "Before harvesting, check site designation, land consent, environmental assessment, county and ward procedures, dealer registration and transport permits. A landowner's permission alone is not enough.",
+        "note": "LN 65 of 2025 amends LN 179 of 2024 and revokes the earlier LN 22 of 2025 amendment. These rules cover sand, not every mineral."
+      },
+      {
+        "id": "minamata",
+        "group": "Water, waste, air, chemicals and noise",
+        "title": "Minamata Convention on Mercury",
+        "kind": "International treaty",
+        "regulator": "International (UN Environment Programme secretariat)",
+        "link": "https://minamataconvention.org",
+        "source": "Minamata Convention",
+        "status": "official",
+        "purpose": "A global treaty that controls mercury through its whole life cycle, including its use in artisanal and small-scale gold mining.",
+        "mining": "This matters where gold is processed with mercury. It is not a rule for every mineral. Choose mercury-free methods and confirm Kenya's current measures with NEMA.",
+        "note": "A treaty is separate from your mining permit. Do not assume mercury is used or relevant in every mineral operation."
+      },
+      {
+        "id": "biodiversity",
+        "group": "Nature, land and communities",
+        "title": "Environmental Management and Co-ordination (Conservation of Biological Diversity and Resources, Access to Genetic Resources and Benefit Sharing) Regulations, 2006",
+        "kind": "Regulations",
+        "regulator": "NEMA; Kenya Wildlife Service and other conservation agencies",
+        "link": "https://new.kenyalaw.org/legislation/",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "A framework for conserving biological diversity and regulating access to biological resources.",
+        "mining": "Check your site for protected habitats, threatened species, wetlands and sensitive ecosystems. Do not clear or disturb them without approval.",
+        "note": "Check current amendments and protected-area restrictions."
+      },
+      {
+        "id": "wetlands_2009",
+        "group": "Nature, land and communities",
+        "title": "Environmental Management and Co-ordination (Wetlands, River Banks, Lake Shores and Sea Shore Management) Regulations, 2009",
+        "kind": "Regulations",
+        "regulator": "NEMA; WRA; county governments",
+        "link": "https://new.kenyalaw.org/legislation/",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Protects wetlands, river banks, lake shores and the sea shore and controls activity in them.",
+        "mining": "Mining, quarrying, access roads, water use, stockpiles and waste sites near rivers, wetlands, lakes or the coast may need more assessment or may be banned.",
+        "note": "Check riparian boundaries, protected-area orders and current NEMA requirements."
+      },
+      {
+        "id": "forest_2016",
+        "group": "Nature, land and communities",
+        "title": "Forest Conservation and Management Act, 2016 (Cap. 385)",
+        "kind": "Act",
+        "regulator": "Kenya Forest Service; NEMA; county government",
+        "link": "https://new.kenyalaw.org/akn/ke/act/2016/34/eng@2022-12-31/source.pdf",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Protects and manages public, community and private forests.",
+        "mining": "Quarrying in a public forest needs a Forest Service licence and other approvals, including an EIA, and restoration may be required. A mineral right does not allow mining in a forest.",
+        "note": "The Act sets specific conditions for quarrying in public forests."
+      },
+      {
+        "id": "wildlife_2013",
+        "group": "Nature, land and communities",
+        "title": "Wildlife Conservation and Management Act, 2013 (Cap. 376), as amended",
+        "kind": "Act",
+        "regulator": "Kenya Wildlife Service; relevant Cabinet Secretary; NEMA",
+        "link": "https://new.kenyalaw.org/legislation/",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Protects wildlife and protected areas.",
+        "mining": "Mining in or near national parks, reserves, sanctuaries, wildlife corridors or sensitive habitats may be banned, restricted or need extra approval.",
+        "note": "Check the current consolidated Act and protected-area Gazette notices."
+      },
+      {
+        "id": "climate_change_act",
+        "group": "Nature, land and communities",
+        "title": "Climate Change Act, 2016, as amended",
+        "kind": "Act",
+        "regulator": "Ministry responsible for climate change; NEMA and counties",
+        "link": "https://new.kenyalaw.org/legislation/",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Sets up Kenya's climate change response and the way climate is built into planning.",
+        "mining": "Plan for heavy rain, floods, drought, water shortage, erosion and energy use. Link site restoration to county and national climate plans.",
+        "note": "Use the latest consolidated Act."
+      },
+      {
+        "id": "community_land_2016",
+        "group": "Nature, land and communities",
+        "title": "Community Land Act, 2016 (Cap. 287)",
+        "kind": "Act",
+        "regulator": "Community land institutions; county government; National Land Commission; State Department for Mining",
+        "link": "https://new.kenyalaw.org/akn/ke/act/2016/27/eng@2016-09-09/source",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Recognises and protects community land rights and how communities govern their land.",
+        "mining": "A mineral right does not remove community land rights. Work with the legally recognised community institutions, check who holds the land, and follow consent, compensation, access and benefit-sharing rules.",
+        "note": "The steps depend on whether the community land is registered."
+      },
+      {
+        "id": "land_act_2012",
+        "group": "Nature, land and communities",
+        "title": "Land Act, 2012 (Cap. 280)",
+        "kind": "Act",
+        "regulator": "Ministry responsible for Lands; National Land Commission; land registries",
+        "link": "https://new.kenyalaw.org/legislation/",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Governs land administration, leases, easements and compulsory acquisition.",
+        "mining": "Confirm ownership, lawful access, surface rights, compensation and any wayleaves for roads and pipes. A mineral right does not replace all land-access agreements.",
+        "note": "Read with the Constitution and the Community Land Act."
+      },
+      {
+        "id": "heritage",
+        "group": "Nature, land and communities",
+        "title": "National Museums and Heritage Act, 2006 (Cap. 216)",
+        "kind": "Act",
+        "regulator": "National Museums of Kenya",
+        "link": "https://new.kenyalaw.org/legislation/",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Protects national heritage, monuments, archaeological sites and objects of cultural importance.",
+        "mining": "Digging, blasting and earthworks can damage archaeological or cultural sites. Screen your site, consult the authorities, and stop and report if you find something.",
+        "note": "Heritage checks can also form part of the information needed for a mineral-right application."
+      },
+      {
+        "id": "physical_land_use_2019",
+        "group": "Nature, land and communities",
+        "title": "Physical and Land Use Planning Act, 2019",
+        "kind": "Act",
+        "regulator": "County governments; Ministry responsible for physical planning",
+        "link": "https://new.kenyalaw.org/legislation/",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Sets up national and county physical and land use plans and the approval of development.",
+        "mining": "Mine buildings, roads, processing plants and camps may need county development permission and must fit the county land use plan.",
+        "note": "Check with the county planning office. Verify the current consolidated text on Kenya Law."
+      },
+      {
+        "id": "public_health_act",
+        "group": "Nature, land and communities",
+        "title": "Public Health Act (Cap. 242)",
+        "kind": "Act",
+        "regulator": "Ministry of Health; county public health officers",
+        "link": "https://new.kenyalaw.org/legislation/",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Protects public health, including clean water, sanitation and the control of nuisances.",
+        "mining": "Camps and processing sites need safe water, toilets and waste handling. Public health officers can act on nuisances and health risks.",
+        "note": "Verify the current consolidated text on Kenya Law."
+      },
+      {
+        "id": "access_info_2016",
+        "group": "Nature, land and communities",
+        "title": "Access to Information Act, 2016",
+        "kind": "Act",
+        "regulator": "Commission on Administrative Justice",
+        "link": "https://new.kenyalaw.org/legislation/",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Gives citizens the right to request information held by public bodies.",
+        "mining": "Communities can request public information about a project, such as approvals and public reports, from the relevant public body.",
+        "note": "Ask the body in writing and keep a copy of your request."
+      },
+      {
+        "id": "elc_2011",
+        "group": "Nature, land and communities",
+        "title": "Environment and Land Court Act, 2011",
+        "kind": "Act",
+        "regulator": "Environment and Land Court",
+        "link": "https://new.kenyalaw.org/legislation/",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Sets up the court that hears environment and land disputes.",
+        "mining": "Disputes about land use, the environment and related natural-resource matters, which can include mining, can be taken to this court.",
+        "note": "This is general information, not legal advice. Speak to a lawyer or a legal aid provider for your case."
       },
       {
         "id": "osha",
+        "group": "Worker safety, explosives and radiation",
         "title": "Occupational Safety and Health Act, 2007 (Cap. 236A on Kenya Law)",
         "kind": "Act",
-        "purpose": "Protects the safety, health and welfare of people at work. The Directorate of Occupational Safety and Health Services carries out inspections.",
-        "mining": "Applies to workplaces including mining sites: safe working conditions, protective equipment and reporting accidents.",
         "regulator": "Directorate of Occupational Safety and Health Services (DOSHS)",
         "link": "https://new.kenyalaw.org/akn/ke/act/2007/15/eng@2022-12-31",
         "source": "Kenya Law",
         "status": "official",
-        "note": ""
+        "purpose": "Protects the safety, health and welfare of people at work. DOSHS carries out inspections.",
+        "mining": "Applies to mines, quarries and processing plants: risk assessment, safe systems, machines, ventilation, hazardous substances, protective equipment and accident reporting.",
+        "note": "The Mining Act also applies. A 2026 Mine Health, Safety and Environment package is still a draft, so do not treat it as law."
       },
       {
         "id": "wiba",
+        "group": "Worker safety, explosives and radiation",
         "title": "Work Injury Benefits Act, 2007 (Cap. 236)",
         "kind": "Act",
-        "purpose": "Provides compensation to employees injured at work or who get a work-related disease. Claims are handled through the Director of Occupational Safety and Health Services.",
-        "mining": "Relevant if a worker is hurt in a pit or shaft accident.",
         "regulator": "Directorate of Occupational Safety and Health Services (DOSHS)",
         "link": "https://new.kenyalaw.org/akn/ke/act/2007/13/eng@2022-12-31",
         "source": "Kenya Law",
         "status": "official",
-        "note": ""
+        "purpose": "Gives compensation to workers hurt at work or who get a work-related disease. Claims go through the Director of Occupational Safety and Health Services.",
+        "mining": "Relevant if a worker is hurt in a pit, shaft, quarry or plant. Employers should understand insurance, accident notification and compensation duties.",
+        "note": "Read with the Occupational Safety and Health Act."
       },
       {
-        "id": "waste",
-        "title": "Environmental Management and Co-ordination (Waste Management) Regulations, 2006",
+        "id": "explosives",
+        "group": "Worker safety, explosives and radiation",
+        "title": "Explosives Act (Cap. 115)",
+        "kind": "Act",
+        "regulator": "State Department for Mining; Explosives Inspectors / Director of Mines",
+        "link": "https://new.kenyalaw.org/legislation/",
+        "source": "Kenya Law; Mining Cadastre Portal",
+        "status": "official",
+        "purpose": "Regulates making, importing, storing, moving, selling and using explosives.",
+        "mining": "Blasting needs the right explosives permits and competent supervision. A mining right alone does not let you buy, store, move or use explosives.",
+        "note": "The Mining Cadastre lists separate permits for buying, using, moving and storing explosives."
+      },
+      {
+        "id": "radiation",
+        "group": "Worker safety, explosives and radiation",
+        "title": "Radiation Protection Act (Cap. 243), as amended",
+        "kind": "Act",
+        "regulator": "Kenya Nuclear Regulatory Authority (KNRA); State Department for Mining",
+        "link": "https://new.kenyalaw.org/legislation/",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Controls protection from ionising radiation and radioactive material.",
+        "mining": "Relevant to uranium, thorium-bearing rare earths, mineral sands and other radioactive ores and residues. Get specialist advice before prospecting, handling, storing or moving radioactive material.",
+        "note": "The Strategic Minerals Regulations, 2017 also cover radioactive minerals."
+      },
+      {
+        "id": "geologists",
+        "group": "Worker safety, explosives and radiation",
+        "title": "Geologists Registration Act, 1993 (Cap. 530)",
+        "kind": "Act",
+        "regulator": "Geologists Registration Board",
+        "link": "https://new.kenyalaw.org/legislation/",
+        "source": "Kenya Law",
+        "status": "official",
+        "purpose": "Provides for the registration of professional geologists.",
+        "mining": "Geological surveys and mineral resource assessments should be done by properly registered professionals where required.",
+        "note": "Verify registration with the Board."
+      },
+      {
+        "id": "eia_2025_repealed",
+        "group": "Drafts, repealed rules, policy and court decisions",
+        "title": "EMCA (Strategic and Integrated Environmental Assessments and Environmental Audits) Regulations, 2025 (LN 52 of 2025)",
         "kind": "Regulations",
-        "purpose": "Rules for handling, transporting and disposing of waste. NEMA's service charter lists licences for waste transport, recycling and disposal under these Regulations.",
-        "mining": "Applies to mine waste and to anyone who transports or disposes of waste from a site.",
         "regulator": "NEMA",
-        "link": "https://new.kenyalaw.org/akn/ke/act/1999/8",
-        "source": "Kenya Law (EMCA page, then Related documents)",
-        "status": "official",
-        "note": "Open the EMCA page and look under Related documents for the Regulations."
-      },
-      {
-        "id": "water",
-        "title": "Water Act (Cap. 372)",
-        "kind": "Act",
-        "purpose": "Governs the use and protection of water resources. The Mining Act says mineral rights holders must still comply with it.",
-        "mining": "Relevant to water use, pits that fill with water and pollution of streams and wells.",
-        "regulator": "Water Resources Authority",
-        "link": "https://new.kenyalaw.org",
-        "source": "Kenya Law (search for 'Water Act')",
-        "status": "unchecked",
-        "note": "Direct link not yet verified. Search the title on Kenya Law."
-      },
-      {
-        "id": "minamata",
-        "title": "Minamata Convention on Mercury",
-        "kind": "International treaty",
-        "purpose": "A global treaty to protect people and the environment from mercury, including mercury used in small-scale gold mining.",
-        "mining": "Mercury harms miners, families and water. Ask an expert about mercury-free methods.",
-        "regulator": "International (United Nations Environment Programme secretariat)",
-        "link": "https://minamataconvention.org",
-        "source": "Minamata Convention",
-        "status": "unchecked",
-        "note": "Address not yet verified. Whether and how Kenya applies each part should be confirmed with NEMA."
-      },
-      {
-        "id": "water_quality_2024",
-        "title": "Environmental Management and Co-ordination (Water Quality) Regulations, 2024 (Legal Notice 177 of 2024)",
-        "kind": "Regulations",
-        "purpose": "Sets standards and controls for protecting water quality and preventing pollution of surface water and groundwater.",
-        "mining": "Mine operators should prevent sediment, processing chemicals, fuel, oils, sewage and tailings from entering rivers, lakes, wetlands, springs and groundwater. Confirm whether a discharge or effluent licence/approval and monitoring are required before releasing wastewater.",
-        "regulator": "NEMA; Water Resources Authority where water-resource permits or resource protection are involved",
-        "link": "https://new.kenyalaw.org/legislation/",
-        "source": "Kenya Law; NEMA gazetted regulations",
-        "status": "official",
-        "note": "Search Kenya Law for Legal Notice 177 of 2024 and confirm the current consolidated text and any amendments."
-      },
-      {
-        "id": "waste_2024",
-        "title": "Environmental Management and Co-ordination (Waste Management) Regulations, 2024 (Legal Notice 178 of 2024)",
-        "kind": "Regulations",
-        "purpose": "Provides the current 2024 framework for waste management, segregation, handling, transport, treatment and disposal.",
-        "mining": "Classify and manage waste rock, tailings, used oils, scrap, domestic waste, chemical containers and contaminated materials appropriately. Use authorised waste service providers where required and do not dump, burn or bury waste unlawfully.",
-        "regulator": "NEMA; relevant county government",
-        "link": "https://new.kenyalaw.org/legislation/",
-        "source": "Kenya Law; NEMA gazetted regulations",
-        "status": "official",
-        "note": "Replaces reliance on the 2006 Waste Management Regulations as the sole/current reference. Check Legal Notice 178 of 2024 and transition provisions."
-      },
-      {
-        "id": "air_quality_2024",
-        "title": "Environmental Management and Co-ordination (Air Quality) Regulations, 2024 (Legal Notice 180 of 2024)",
-        "kind": "Regulations",
-        "purpose": "Provides controls for prevention, monitoring and abatement of air pollution.",
-        "mining": "Control dust from drilling, crushing, screening, haul roads and stockpiles. Assess emissions from generators, furnaces and mineral processing. Apply any required emission permits and occupational exposure controls.",
-        "regulator": "NEMA; DOSHS for workplace exposure and worker health",
-        "link": "https://new.kenyalaw.org/legislation/",
-        "source": "Kenya Law; NEMA gazetted regulations",
-        "status": "official",
-        "note": "Check Legal Notice 180 of 2024 for applicable standards, permits and exemptions."
-      },
-      {
-        "id": "hazardous_chemicals_2024",
-        "title": "Environmental Management and Co-ordination (Management of Toxic and Hazardous Chemicals and Materials) Regulations, 2024 (Legal Notice 182 of 2024)",
-        "kind": "Regulations",
-        "purpose": "Provides controls for management of toxic and hazardous chemicals and materials to protect human health and the environment.",
-        "mining": "Identify and inventory hazardous reagents, fuels, oils, mercury-bearing materials and contaminated containers. Store, label, handle, transport and dispose of them using legally compliant controls and competent personnel. Never discharge chemicals into land or water.",
-        "regulator": "NEMA and other competent agencies according to the substance and activity",
-        "link": "https://new.kenyalaw.org/legislation/",
-        "source": "Kenya Law; NEMA gazetted regulations",
-        "status": "official",
-        "note": "Confirm the precise requirements and any substance-specific approvals in Legal Notice 182 of 2024."
-      },
-      {
-        "id": "sand_harvesting_amendments_2025",
-        "title": "Environmental Management and Co-ordination (Sand Harvesting) Regulations, 2024, as amended by Legal Notices 22 and 65 of 2025",
-        "kind": "Regulations as amended",
-        "purpose": "Regulates sand harvesting and dealings, including designated sites, county and ward structures, rehabilitation, transportation and dealer requirements.",
-        "mining": "Before harvesting, check site designation, land rights/consent, environmental assessment and NEMA requirements, applicable county/ward committee procedures, dealer registration and transport permits. Do not assume that permission from a landowner alone authorises harvesting.",
-        "regulator": "NEMA; County Environment Committee; Ward Sand Harvesting Committee; relevant county government",
-        "link": "https://new.kenyalaw.org/akn/ke/act/ln/2024/179/eng@2025-03-24/source",
+        "link": "https://new.kenyalaw.org/akn/ke/act/ln/2025/52/eng@2025-02-28/source",
         "source": "Kenya Law",
-        "status": "official",
-        "note": "The 2024 Regulations were amended by Legal Notice 22 of 2025 and Legal Notice 65 of 2025. Use the latest consolidated text and verify site-specific conditions with NEMA and the county."
+        "status": "repealed",
+        "purpose": "A 2025 instrument on strategic and integrated environmental assessment and environmental audits.",
+        "mining": "Do not rely on it as current. Kenya Law marks it repealed. Check NEMA's current EIA and audit requirements.",
+        "note": "Status checked on 11 December 2026."
       },
       {
-        "id": "biodiversity",
-        "title": "Environmental Management and Co-ordination (Conservation of Biological Diversity and Resources, Access to Genetic Resources and Benefit Sharing) Regulations, 2006",
-        "kind": "Regulations",
-        "purpose": "Provides a framework for conservation of biological diversity and regulation of access to biological resources.",
-        "mining": "Screen proposed sites for protected habitats, threatened species, wetlands and sensitive ecosystems. Avoid unauthorised clearance or disturbance and obtain any additional approvals required for protected areas or biological resources.",
-        "regulator": "NEMA; Kenya Wildlife Service and other conservation agencies where relevant",
-        "link": "https://new.kenyalaw.org/legislation/",
-        "source": "Kenya Law",
-        "status": "official",
-        "note": "Check current amendments and any protected-area-specific restrictions."
+        "id": "mine_hse_draft_2026",
+        "group": "Drafts, repealed rules, policy and court decisions",
+        "title": "Draft Mining (Mine Health, Safety and Environment) Regulations, 2026",
+        "kind": "Draft regulations",
+        "regulator": "State Department for Mining",
+        "link": "https://mining.go.ke/node/313",
+        "source": "State Department for Mining",
+        "status": "draft",
+        "purpose": "Proposed mining-specific health, safety and environment rules.",
+        "mining": "Useful to see where the rules may go on safety, tailings, closure and environmental management. It is not binding until gazetted and in force.",
+        "note": "Confirm gazettement and commencement before treating any provision as law."
       },
       {
-        "id": "climate_change_act",
-        "title": "Climate Change Act, 2016, as amended",
-        "kind": "Act",
-        "purpose": "Establishes the framework for climate change response, mainstreaming and climate-related governance in Kenya.",
-        "mining": "Consider climate risks in mine planning, including intense rainfall, flooding, drought, water scarcity, erosion and energy use. Align site rehabilitation and environmental management with applicable county and national climate plans.",
-        "regulator": "Ministry responsible for climate change; NEMA and county governments within their mandates",
-        "link": "https://new.kenyalaw.org/legislation/",
+        "id": "mining_policy_draft_2026",
+        "group": "Drafts, repealed rules, policy and court decisions",
+        "title": "Draft Minerals, Mining and Beneficiation Policy, 2026",
+        "kind": "Draft policy",
+        "regulator": "Ministry responsible for Mining",
+        "link": "https://mining.go.ke/sites/default/files/2026-06/1.%20DRAFT%20Minerals%2C%20Mining%20and%20Beneficiation%20Policy%202026.pdf",
+        "source": "State Department for Mining",
+        "status": "draft",
+        "purpose": "A proposed policy on exploration, mining, adding value locally, small-scale mining and sustainability.",
+        "mining": "Useful context on where mining policy is heading. A draft policy is not a licence or a binding rule.",
+        "note": "Check whether a final policy has been approved."
+      },
+      {
+        "id": "raw_export_2026",
+        "group": "Drafts, repealed rules, policy and court decisions",
+        "title": "Government direction on exporting raw minerals (April 2026)",
+        "kind": "Policy announcement",
+        "regulator": "State Department for Mining",
+        "link": "https://www.the-star.co.ke/news/2026-04-23-ruto-kenya-will-no-longer-export-raw-minerals",
+        "source": "News reports (The Star, April 2026)",
+        "status": "policy",
+        "purpose": "In April 2026 the President and the Cabinet Secretary for Mining announced that minerals must be processed in Kenya before export.",
+        "mining": "This could affect how you sell or ship minerals. Ask the State Department for Mining which rules and permits apply to your mineral and your buyer.",
+        "note": "These are public statements and policy direction. Confirm the legal instrument and start date with the State Department for Mining."
+      },
+      {
+        "id": "mining_2024_judgment",
+        "group": "Drafts, repealed rules, policy and court decisions",
+        "title": "Kenya Chamber of Mines v Cabinet Secretary, Ministry of Mining, Blue Economy and Maritime Affairs [2025] KEHC 12697 (KLR)",
+        "kind": "Court judgment",
+        "regulator": "High Court of Kenya",
+        "link": "https://new.kenyalaw.org/akn/ke/judgment/kehc/2025/12697/eng@2025-09-10",
         "source": "Kenya Law",
-        "status": "official",
-        "note": "Use the latest consolidated Act and verify any subsidiary instruments relevant to the proposed activity."
+        "status": "court",
+        "purpose": "On 10 September 2025 the High Court quashed five Mining Regulations 2024 amendments, including the Licence and Permit, Dealings in Minerals and Royalty Collection and Management amendments, for inadequate public participation.",
+        "mining": "Do not treat the quashed 2024 amendments, including their fee increases, as valid. Check the 2017 base rules and any valid later regulations, and confirm the royalty collection rules with the State Department for Mining.",
+        "note": "The Mining (Mineral Royalty Sharing) Regulations, 2026 (LN 3 of 2026) are a different instrument."
       }
     ],
     "sites": [
@@ -220,6 +653,35 @@
       },
       {
         "group": "NEMA",
+        "name": "NEMA: ESIA Guidelines for the Mining Sector",
+        "url": "https://nema.go.ke/wp-content/uploads/2026/10/ESIA-Guildelines-for-the-Mining-Sector.pdf",
+        "what": "How to prepare an environmental and social impact assessment for a mining project.",
+        "status": "official"
+      },
+      {
+        "group": "NEMA",
+        "name": "NEMA: EIA and Environmental Audit Regulations",
+        "url": "https://nema.go.ke/laws-and-guidelines/environmental-regulations-eia-ea/",
+        "what": "NEMA guidance on EIA, audits, licensed experts and public participation.",
+        "status": "official"
+      },
+      {
+        "group": "NEMA",
+        "name": "NEMA: Gazetted Regulations 2024",
+        "url": "https://nema.go.ke/gazetted-regulations-2024/",
+        "what": "Official summaries and downloads for the 2024 water quality, waste, sand harvesting, air quality, plastics and toxic and hazardous chemicals regulations.",
+        "status": "official"
+      },
+      {
+        "group": "NEMA",
+        "name": "NEMA: guidelines",
+        "url": "https://nema.go.ke/laws-and-guidelines/guidelines/",
+        "what": "NEMA guideline library, including mine decommissioning and rehabilitation guidance.",
+        "status": "official",
+        "note": "Check which documents are final and which are drafts."
+      },
+      {
+        "group": "NEMA",
         "name": "NEMA downloads: forms, reports and guidelines",
         "url": "https://nema.go.ke/general-downloads",
         "what": "Application forms (including the EIA/EA experts form), State of the Environment reports and other documents.",
@@ -242,9 +704,9 @@
       },
       {
         "group": "EMCA and environmental law",
-        "name": "Kenya Law (home)",
-        "url": "https://new.kenyalaw.org",
-        "what": "Search Kenyan Acts, regulations and court decisions.",
+        "name": "Kenya Law: current legislation and Gazette instruments",
+        "url": "https://new.kenyalaw.org/legislation/",
+        "what": "The official place to check Acts, regulations, Gazette notices and court decisions. Search a Legal Notice number and check its status.",
         "status": "official"
       },
       {
@@ -271,6 +733,20 @@
       },
       {
         "group": "Mining sector",
+        "name": "State Department for Mining: licensing",
+        "url": "https://www.mining.go.ke/licensing",
+        "what": "How mineral rights and mineral dealing are applied for, and the roles of the Mineral Rights Board and the Cabinet Secretary.",
+        "status": "official"
+      },
+      {
+        "group": "Mining sector",
+        "name": "State Department for Mining: resources and notices",
+        "url": "https://www.mining.go.ke/resources-0",
+        "what": "Mining legislation, public notices, draft regulations, Gazette notices, tender areas and sector reports.",
+        "status": "official"
+      },
+      {
+        "group": "Mining sector",
         "name": "Ministry of Mining, Blue Economy and Maritime Affairs",
         "url": "https://mibema.go.ke",
         "what": "The parent ministry of the State Department for Mining.",
@@ -285,39 +761,94 @@
       },
       {
         "group": "Mining sector",
-        "name": "Online Mining Cadastre portal",
-        "url": "https://portal.miningcadastre.go.ke",
-        "what": "Where mining licences and permits are applied for and mineral rights are checked.",
-        "status": "secondary",
-        "note": "This address comes from a non-official guide. Confirm it from the State Department for Mining website before entering any details."
+        "name": "Artisanal Mining Committee Manual",
+        "url": "https://nema.go.ke/wp-content/uploads/2026/10/Artisanal-Mining-Committee-Manual.pdf",
+        "what": "How artisanal mining permits are granted, renewed and appealed through Artisanal Mining Committees.",
+        "status": "secondary"
       },
       {
-        "group": "Other authorities (not yet checked)",
-        "name": "Water Resources Authority",
-        "url": "https://wra.go.ke",
-        "what": "Regulates water resources, including water use permits.",
-        "status": "unchecked"
+        "group": "Mining sector",
+        "name": "Kenya Mining Cadastre Portal",
+        "url": "https://portal.miningcadastre.go.ke/",
+        "what": "Online platform for mineral-right applications, cadastre information, mineral dealing and explosives permits. Check the instructions before you submit.",
+        "status": "official"
       },
       {
-        "group": "Other authorities (not yet checked)",
+        "group": "Mining sector",
+        "name": "Mining Cadastre: explosives permits",
+        "url": "https://portal.miningcadastre.go.ke/site/CustomHtml.aspx?PageID=845df66b-ece6-423b-b23b-1edbb7c497c8",
+        "what": "Guidance and forms for permits to buy, use, move, store and deal in blasting explosives.",
+        "status": "official"
+      },
+      {
+        "group": "Water, land, forests and wildlife",
+        "name": "Water Resources Authority (WRA)",
+        "url": "https://wra.go.ke/",
+        "what": "Water use permits, abstraction, groundwater and catchment protection.",
+        "status": "official"
+      },
+      {
+        "group": "Water, land, forests and wildlife",
+        "name": "Kenya Forest Service",
+        "url": "https://www.kenyaforestservice.org/",
+        "what": "Forest protection and licensing, relevant to quarrying or mining in forest areas.",
+        "status": "official"
+      },
+      {
+        "group": "Water, land, forests and wildlife",
+        "name": "Kenya Wildlife Service",
+        "url": "https://www.kws.go.ke/",
+        "what": "Protected areas and wildlife approvals where mining could affect habitats.",
+        "status": "official"
+      },
+      {
+        "group": "Water, land, forests and wildlife",
         "name": "National Land Commission",
         "url": "https://landcommission.go.ke",
         "what": "Land matters, where relevant to mining sites.",
         "status": "unchecked"
       },
       {
-        "group": "Other authorities (not yet checked)",
+        "group": "Water, land, forests and wildlife",
         "name": "County Government of Siaya",
         "url": "https://siaya.go.ke",
         "what": "Local government for Abimbo and Bondo.",
         "status": "unchecked"
       },
       {
-        "group": "Other authorities (not yet checked)",
+        "group": "Worker safety",
         "name": "Directorate of Occupational Safety and Health Services (DOSHS)",
-        "url": "",
-        "what": "Workplace safety inspections. Find its page through the Ministry of Labour website.",
-        "status": "unchecked"
+        "url": "https://www.labour.go.ke/directorate-occupational-safety-and-health-services-doshs",
+        "what": "Workplace safety, inspections, accident reporting and occupational health guidance.",
+        "status": "official"
+      },
+      {
+        "group": "Data and investment",
+        "name": "InvestKenya: mining sector",
+        "url": "https://www.investkenya.go.ke/mining/",
+        "what": "Government investment overview of mineral opportunities. An opportunity is not a granted mineral right.",
+        "status": "official"
+      },
+      {
+        "group": "Data and investment",
+        "name": "National Mining Corporation: investment opportunities",
+        "url": "https://nmckenya.go.ke/investing-kenyas-mineral-potential",
+        "what": "Updates on strategic mineral projects, joint ventures and value addition.",
+        "status": "official"
+      },
+      {
+        "group": "Data and investment",
+        "name": "U.S. Geological Survey: Kenya mineral industry profile",
+        "url": "https://www.usgs.gov/centers/national-minerals-information-center/kenya",
+        "what": "Independent yearly profile of mineral production and facilities. Useful to check whether a mine is operating or closed.",
+        "status": "secondary"
+      },
+      {
+        "group": "Data and investment",
+        "name": "Kenya National Bureau of Statistics",
+        "url": "https://www.knbs.or.ke/",
+        "what": "Economic Survey and statistics on mining, quarrying, production and trade.",
+        "status": "official"
       }
     ],
     "guides": [
@@ -419,7 +950,8 @@
           "Do not throw mercury or contaminated water into streams, pits or soil."
         ],
         "law": "minamata",
-        "help": "NEMA and a licensed EIA expert."
+        "help": "NEMA and a licensed EIA expert.",
+        "tag": "Metals and coal"
       },
       {
         "id": "g-cyanide",
@@ -427,14 +959,15 @@
         "title": "Cyanide: only with proper authority and training",
         "intro": "Cyanide is extremely poisonous to people and wildlife.",
         "do": [
-          "Ask NEMA and a qualified expert before any chemical is used to process ore."
+          "Use cyanide only if your EIA licence and your processing licence cover it, and only with trained people."
         ],
         "dont": [
           "Do not use or store cyanide without training, approval and safe handling.",
           "Do not let chemicals reach water, soil or children."
         ],
-        "law": "emca",
-        "help": "NEMA and a licensed EIA expert."
+        "law": "hazardous_chemicals_2024",
+        "help": "NEMA and a licensed EIA expert.",
+        "tag": "Metals and coal"
       },
       {
         "id": "g-water-protect",
@@ -449,8 +982,9 @@
           "Do not wash ore or equipment directly in a stream.",
           "Do not dump waste into rivers or pits."
         ],
-        "law": "water",
-        "help": "Water Resources Authority and an EIA expert."
+        "law": "water_quality_2024",
+        "help": "Water Resources Authority and an EIA expert.",
+        "tag": "All minerals"
       },
       {
         "id": "g-soil",
@@ -465,7 +999,8 @@
           "Do not leave bare slopes without cover."
         ],
         "law": "emca",
-        "help": "An EIA expert can prepare a management plan."
+        "help": "An EIA expert can prepare a management plan.",
+        "tag": "All minerals"
       },
       {
         "id": "g-tailings",
@@ -480,8 +1015,9 @@
           "Do not pile waste at the edge of a pit or near a stream.",
           "Do not burn or bury mixed waste without advice."
         ],
-        "law": "waste",
-        "help": "NEMA licenses some waste activities. Check with NEMA."
+        "law": "waste_2024",
+        "help": "NEMA licenses some waste activities. Check with NEMA.",
+        "tag": "All minerals"
       },
       {
         "id": "g-rehab",
@@ -497,102 +1033,712 @@
           "Do not leave pits open when you move on."
         ],
         "law": "mining",
-        "help": "A licensed EIA expert can prepare a rehabilitation plan."
+        "help": "A licensed EIA expert can prepare a rehabilitation plan.",
+        "tag": "All minerals"
+      },
+      {
+        "id": "g-eia-permits",
+        "topic": "environment",
+        "title": "Environmental approvals: your EIA licence comes first",
+        "intro": "An EIA licence from NEMA is compulsory for mining projects, and it is the first step. The State Department for Mining asks for it before it will grant your mining right. Other approvals follow.",
+        "do": [
+          "Hire a NEMA-licensed EIA expert and get your EIA licence before you apply for your mining licence or permit.",
+          "Apply at least three months before you plan to start. Small-scale and artisanal mining is usually medium risk and large-scale mining is high risk. Expect about 30 to 90 days once your report is complete.",
+          "Then check the other approvals you need: a water permit, an effluent discharge licence, a waste licence and explosives permits.",
+          "Keep copies of every approval and its conditions on site."
+        ],
+        "dont": [
+          "Do not start digging, quarrying or processing before you hold the EIA licence.",
+          "Do not treat a mining licence as a substitute for an EIA licence. You need both, in this order.",
+          "Do not copy an approval from a neighbour. Each site is assessed separately."
+        ],
+        "law": "eia",
+        "help": "NEMA, the State Department for Mining and a licensed EIA expert.",
+        "tag": "All minerals"
+      },
+      {
+        "id": "g-water-use",
+        "topic": "environment",
+        "title": "Using water: permits and saving it",
+        "intro": "Mines, quarries and plants can use a lot of water. Taking it without permission can leave neighbours and wildlife short.",
+        "do": [
+          "Check WRA rules before you take water from a river, spring or borehole, or build a dam or diversion.",
+          "Reuse wash water in a closed loop where you can.",
+          "Measure how much water you use and write it down."
+        ],
+        "dont": [
+          "Do not divert or block a stream without approval.",
+          "Do not drill a borehole without the proper permit."
+        ],
+        "law": "water_resources_2025",
+        "help": "Water Resources Authority.",
+        "tag": "All minerals"
+      },
+      {
+        "id": "g-dust",
+        "topic": "environment",
+        "title": "Dust and air quality",
+        "intro": "Dust from digging, crushing, hauling and stockpiles harms lungs, crops and neighbours.",
+        "do": [
+          "Wet roads and working areas, or use covers, to keep dust down.",
+          "Cover trucks and stockpiles, and keep speed low on dirt roads.",
+          "Give workers dust masks and place crushers away from homes and schools."
+        ],
+        "dont": [
+          "Do not burn waste, tyres or oil on site.",
+          "Do not run engines or furnaces without checking emission rules."
+        ],
+        "law": "air_quality_2024",
+        "help": "NEMA, and DOSHS for workers' exposure.",
+        "tag": "All minerals"
+      },
+      {
+        "id": "g-noise-blast",
+        "topic": "environment",
+        "title": "Noise, vibration and blasting",
+        "intro": "Blasting, crushing and heavy machines can crack houses, frighten livestock and cause hearing loss.",
+        "do": [
+          "Warn neighbours before blasts and use only licensed, trained blasters.",
+          "Give workers ear protection and keep noisy plant away from homes.",
+          "Record complaints and fix their causes."
+        ],
+        "dont": [
+          "Do not blast without explosives permits.",
+          "Do not store or move explosives yourself."
+        ],
+        "law": "noise_vibration_2009",
+        "help": "State Department for Mining (explosives) and NEMA.",
+        "tag": "All minerals"
+      },
+      {
+        "id": "g-fuel-spills",
+        "topic": "environment",
+        "title": "Fuel, oil and chemical storage and spills",
+        "intro": "A small spill can poison soil and water for years.",
+        "do": [
+          "Store fuel, oils and chemicals on a sealed base with a bund or tray, with labels, away from water.",
+          "Keep spill kits and know how to use them.",
+          "Report serious spills to NEMA."
+        ],
+        "dont": [
+          "Do not change oil or wash vehicles on bare ground.",
+          "Do not pour used oil on roads or into pits, drains or streams."
+        ],
+        "law": "hazardous_chemicals_2024",
+        "help": "NEMA incident line: 0786 101 100 or 0741 101 100.",
+        "tag": "All minerals"
+      },
+      {
+        "id": "g-waste-daily",
+        "topic": "environment",
+        "title": "Everyday waste: oil, tyres, containers, plastic and rubbish",
+        "intro": "Camps and workshops produce waste that is easy to forget.",
+        "do": [
+          "Sort waste into general, hazardous (oil, batteries, chemical containers) and recyclable.",
+          "Use licensed waste collectors for hazardous and bulk waste.",
+          "Keep records of what leaves the site."
+        ],
+        "dont": [
+          "Do not burn or bury mixed waste.",
+          "Do not dump waste in pits, rivers or road edges."
+        ],
+        "law": "waste_2024",
+        "help": "NEMA and your county government.",
+        "tag": "All minerals"
+      },
+      {
+        "id": "g-biodiversity",
+        "topic": "environment",
+        "title": "Forests, wildlife and sensitive habitats",
+        "intro": "Clearing land removes homes for plants and animals and can bring conflict with wildlife.",
+        "do": [
+          "Check your site and its edges for forest, wetlands, wildlife routes and protected areas before you start.",
+          "Clear only what you need, and keep trees and ground cover elsewhere.",
+          "Replant with local species when you restore the land."
+        ],
+        "dont": [
+          "Do not mine or quarry in a forest or protected area without the proper approvals.",
+          "Do not hunt, trap or disturb wildlife."
+        ],
+        "law": "biodiversity",
+        "help": "NEMA, Kenya Forest Service and Kenya Wildlife Service.",
+        "tag": "All minerals"
+      },
+      {
+        "id": "g-riparian",
+        "topic": "environment",
+        "title": "Rivers, wetlands and riparian buffers",
+        "intro": "River banks and wetlands filter water, hold soil and protect against floods.",
+        "do": [
+          "Keep pits, stockpiles, fuel stores and waste facilities well back from rivers, springs and wetlands.",
+          "Leave strips of natural vegetation along banks.",
+          "Check for riparian boundaries before you start."
+        ],
+        "dont": [
+          "Do not dig in a riverbed or bank without approval.",
+          "Do not drain or fill a wetland."
+        ],
+        "law": "wetlands_2009",
+        "help": "NEMA and the Water Resources Authority.",
+        "tag": "All minerals"
+      },
+      {
+        "id": "g-community-land",
+        "topic": "environment",
+        "title": "Land, communities and consent",
+        "intro": "Mining affects neighbours' land, water, roads and livelihoods. Good relations protect the project.",
+        "do": [
+          "Check who owns or holds the land and get written agreements before you start.",
+          "Talk to the community early and keep a way for people to raise complaints.",
+          "Pay agreed compensation on time, and keep records."
+        ],
+        "dont": [
+          "Do not start work on land you have not secured.",
+          "Do not promise things you cannot deliver."
+        ],
+        "law": "community_land_2016",
+        "help": "County government, National Land Commission and community leaders.",
+        "tag": "All minerals"
+      },
+      {
+        "id": "g-heritage",
+        "topic": "environment",
+        "title": "Cultural heritage and chance finds",
+        "intro": "Graves, shrines, rock art and old sites matter to communities and may be protected by law.",
+        "do": [
+          "Ask elders and the National Museums of Kenya about sites near you.",
+          "If you find bones, old tools or a grave, stop work in that area and report it."
+        ],
+        "dont": [
+          "Do not disturb graves, shrines or sacred places.",
+          "Do not collect or sell objects you find."
+        ],
+        "law": "heritage",
+        "help": "National Museums of Kenya and community elders.",
+        "tag": "All minerals"
+      },
+      {
+        "id": "g-climate",
+        "topic": "environment",
+        "title": "Heavy rain, drought and energy",
+        "intro": "Floods, droughts and rising fuel costs are part of daily mining risk.",
+        "do": [
+          "Plan drains and spoil heaps for heavy rain, and inspect them after storms.",
+          "Save energy and fuel, and consider solar for pumps and lights.",
+          "Plan for water shortages in the dry season."
+        ],
+        "dont": [
+          "Do not stack waste or soil where storm water will wash it into rivers."
+        ],
+        "law": "climate_change_act",
+        "help": "An EIA expert can advise on climate risks for your site.",
+        "tag": "All minerals"
+      },
+      {
+        "id": "g-monitoring",
+        "topic": "environment",
+        "title": "Monitoring and record keeping",
+        "intro": "Records prove you did the right thing and help you spot problems early.",
+        "do": [
+          "Take dated photos of the site, water points and rehabilitation work.",
+          "Test water upstream and downstream when a licence or an expert advises it.",
+          "Keep logs of waste, spills, complaints and inspections."
+        ],
+        "dont": [
+          "Do not delete records or alter dates."
+        ],
+        "law": "eia",
+        "help": "A licensed EIA expert can set up a monitoring plan.",
+        "tag": "All minerals"
+      },
+      {
+        "id": "g-closure-plan",
+        "topic": "environment",
+        "title": "Planning mine closure and progressive restoration",
+        "intro": "The cheapest and best restoration starts on day one, not after the last load leaves.",
+        "do": [
+          "Write a closure plan before you start and update it as the mine changes.",
+          "Restore worked-out areas while the rest of the site is still working.",
+          "Set money aside during operations to pay for closure."
+        ],
+        "dont": [
+          "Do not leave shafts, pits or waste heaps unsafe when you leave.",
+          "Do not abandon the site without telling the authorities."
+        ],
+        "law": "mining",
+        "help": "A licensed EIA expert and the State Department for Mining.",
+        "tag": "All minerals"
+      },
+      {
+        "id": "g-leaching",
+        "topic": "environment",
+        "title": "Leaching sites: heap, tank or vat leaching of gold and other ores",
+        "intro": "Leaching uses chemicals, usually cyanide, to dissolve metal from crushed ore. A leak can poison water, soil, livestock and wildlife.",
+        "do": [
+          "Get your EIA licence from NEMA before you build. Ore processing is a high-risk project and needs a full EIA study, which can take up to 90 days.",
+          "Then get the State Department for Mining licence that covers processing, such as a mineral dealer's (processing) licence.",
+          "Have a qualified engineer design the pads, ponds and tanks so nothing leaks, and keep them well away from rivers, wells and homes.",
+          "Keep chemicals locked, labelled and handled only by trained people, with an emergency and first-aid plan.",
+          "Fence leaching areas and cover or net ponds so animals and birds cannot drink from them."
+        ],
+        "dont": [
+          "Do not leach ore without the EIA licence and the processing licence.",
+          "Do not let solution, wash water or tailings reach water or soil.",
+          "Do not leave heaps or ponds unmanaged after you stop."
+        ],
+        "law": "leaching_sites",
+        "help": "NEMA, the State Department for Mining and a licensed EIA expert.",
+        "tag": "Metals and coal"
+      },
+      {
+        "id": "g-acid-drainage",
+        "topic": "environment",
+        "title": "Acid and metal-rich drainage from sulphide ores and waste rock",
+        "intro": "Rock that contains sulphide minerals can turn water acidic and carry metals into streams, long after mining stops.",
+        "do": [
+          "Ask an expert to test waste rock and tailings before you decide how to store them.",
+          "Keep clean water away from waste, and collect and treat drainage from it.",
+          "Cover and shape waste heaps so less water gets in."
+        ],
+        "dont": [
+          "Do not leave sulphide-rich waste exposed in the rain.",
+          "Do not release orange, red or very clear acidic water into streams."
+        ],
+        "law": "water_quality_2024",
+        "help": "NEMA and a licensed EIA expert.",
+        "tag": "Metals and coal"
+      },
+      {
+        "id": "g-coal",
+        "topic": "environment",
+        "title": "Coal mining: dust, fires and water",
+        "intro": "Coal dust harms lungs, coal waste can catch fire, and drainage can be acidic.",
+        "do": [
+          "Keep coal stocks small, compact and covered to cut dust and the risk of self-heating.",
+          "Treat drainage from coal and waste areas before it leaves the site.",
+          "Get ventilation and gas advice for any underground coal work."
+        ],
+        "dont": [
+          "Do not burn coal waste in the open.",
+          "Do not work underground without gas monitoring and a competent supervisor."
+        ],
+        "law": "mining",
+        "help": "State Department for Mining, NEMA and DOSHS.",
+        "tag": "Metals and coal"
+      },
+      {
+        "id": "g-quarry",
+        "topic": "environment",
+        "title": "Quarries, limestone and building stone",
+        "intro": "Quarries change the landscape, create dust and noise, and leave open faces and pits.",
+        "do": [
+          "Cut faces in safe benches, and keep people and animals away from edges.",
+          "Keep topsoil for restoring the site, and plan the end use (such as a pond, farmland or forest).",
+          "Control dust from crushers and roads."
+        ],
+        "dont": [
+          "Do not leave steep faces or deep water-filled pits unfenced.",
+          "Do not dump waste on slopes or into watercourses."
+        ],
+        "law": "construction_minerals",
+        "help": "County government, NEMA and State Department for Mining.",
+        "tag": "Quarries and construction minerals"
+      },
+      {
+        "id": "g-sand",
+        "topic": "environment",
+        "title": "Sand harvesting and river sand",
+        "intro": "Taking too much sand erodes banks, damages bridges and lowers the water table.",
+        "do": [
+          "Harvest only in designated sites with the approvals and permits required.",
+          "Leave river banks and bridges unharmed and restore the site.",
+          "Carry only permitted loads on registered transport."
+        ],
+        "dont": [
+          "Do not dig river banks or sand near bridges, water points or farms.",
+          "Do not rely on a landowner's permission alone."
+        ],
+        "law": "sand_harvesting_2025",
+        "help": "NEMA, the county and the ward sand harvesting committee.",
+        "tag": "Quarries and construction minerals"
+      },
+      {
+        "id": "g-brine",
+        "topic": "environment",
+        "title": "Soda ash, salt and brines",
+        "intro": "Brines and alkaline effluent can harm soils, freshwater and the birds and animals that live on salt lakes.",
+        "do": [
+          "Control where brine and process water go, and keep it out of fresh water and farmland.",
+          "Protect lakes, wetlands and wildlife areas near the works.",
+          "Monitor water and soil near the plant."
+        ],
+        "dont": [
+          "Do not discharge brine or alkaline water to rivers, soil or wetlands without a licence."
+        ],
+        "law": "water_quality_2024",
+        "help": "NEMA and the Water Resources Authority.",
+        "tag": "Salts, fluorspar and gemstones"
+      },
+      {
+        "id": "g-fluorspar",
+        "topic": "environment",
+        "title": "Fluorspar: fluoride in dust and water",
+        "intro": "Fluorspar can add fluoride to dust and water. Too much fluoride in drinking water harms teeth and bones.",
+        "do": [
+          "Keep dust down at the pit, the crusher and the roads.",
+          "Test nearby drinking water for fluoride, and tell the community the results.",
+          "Treat or contain drainage from stockpiles and waste."
+        ],
+        "dont": [
+          "Do not let fluorspar waste or wash water run into streams or wells."
+        ],
+        "law": "water_quality_2024",
+        "help": "NEMA, the Ministry of Health and a licensed EIA expert.",
+        "tag": "Salts, fluorspar and gemstones"
+      },
+      {
+        "id": "g-gemstones",
+        "topic": "environment",
+        "title": "Gemstones and small-scale pit mining",
+        "intro": "Many small pits scattered over a hillside cause erosion, trap people and animals and pollute streams.",
+        "do": [
+          "Work in organised, licensed sites and backfill pits as you go.",
+          "Settle sluicing water before it leaves the site.",
+          "Keep records and sell through licensed dealers."
+        ],
+        "dont": [
+          "Do not leave open pits, and do not dig on steep slopes or near streams.",
+          "Do not employ children."
+        ],
+        "law": "mining",
+        "help": "State Department for Mining and a licensed EIA expert.",
+        "tag": "Salts, fluorspar and gemstones"
+      },
+      {
+        "id": "g-mineral-sands",
+        "topic": "environment",
+        "title": "Mineral sands (titanium and zircon): dust, water and restoration",
+        "intro": "Mineral sands mining moves large amounts of sand and soil, and heavy minerals can be slightly radioactive.",
+        "do": [
+          "Control dust, and protect water used by nearby communities.",
+          "Plan restoration and land use with the community, and monitor after closure.",
+          "Check radiation safety with the regulator."
+        ],
+        "dont": [
+          "Do not leave stockpiles or tailings unmanaged after mining ends."
+        ],
+        "law": "radiation",
+        "help": "NEMA, the State Department for Mining and the radiation regulator.",
+        "tag": "Mineral sands, rare earths and radioactive minerals"
+      },
+      {
+        "id": "g-radioactive",
+        "topic": "environment",
+        "title": "Radioactive minerals and rare earths",
+        "intro": "Some ores, including those with uranium or thorium, give off radiation. Getting it wrong can harm workers for life.",
+        "do": [
+          "Get specialist radiation advice and the right licence before you explore, handle or store such ores.",
+          "Limit exposure with distance, time and shielding, and control dust.",
+          "Store and move material only as the regulator allows."
+        ],
+        "dont": [
+          "Do not take radioactive ore or waste home or sell it informally.",
+          "Do not process it without specialist approval."
+        ],
+        "law": "radiation",
+        "help": "Kenya's radiation regulator and the State Department for Mining.",
+        "tag": "Mineral sands, rare earths and radioactive minerals"
       }
     ],
     "edu": [
       {
         "id": "e-steps",
         "title": "Before you start: the steps in order",
-        "summary": "Doing things in the right order protects you, your workers and your investment.",
+        "summary": "The right order protects workers, communities, the environment and your investment, whatever the mineral.",
         "points": [
-          "Confirm who owns or has rights to the land and get written consent where it is needed.",
-          "Ask the State Department for Mining which permit or licence you need, and apply through the Online Mining Cadastre.",
-          "Ask NEMA or a licensed EIA expert whether you need an EIA licence. Have the study done before you dig.",
-          "Write a simple safety plan and a plan for closing and restoring the land.",
-          "Talk with neighbours and local leaders about water, access and what to do if something goes wrong.",
-          "Keep records: permits, who works on site, costs, gold produced and any incidents."
+          "Identify the mineral and confirm it falls under the Mining Act. Check whether it is strategic or radioactive.",
+          "Get your EIA licence from NEMA first. It is compulsory for mining projects, and the State Department for Mining asks for it before it can grant your mining right. Hire a NEMA-licensed EIA expert. Small-scale and artisanal mining is usually medium risk and large-scale mining is high risk. Allow about 30 to 90 days once your report is complete, and apply at least three months before you start.",
+          "Then check the mining cadastre, who holds the land, any restricted areas, and which mineral right fits your scale and activity, and apply with your EIA licence.",
+          "Get the other permissions your activity needs: prospecting, mining, dealer (including processing), transport, export and explosives. A permit for one activity does not cover another.",
+          "Check water permits, land access, county planning, forest, wildlife and heritage approvals, and workplace safety duties.",
+          "Prepare plans for environment and community, worker safety, waste and tailings, emergencies and closure.",
+          "Keep copies of licences, approved plans, monitoring results, production and sales records, training, incidents and community meetings."
         ],
-        "caution": "Requirements and fees change. Confirm each step with the authority concerned."
+        "caution": "The route depends on the mineral, place, scale, method and processing. Confirm current requirements with each regulator before work starts."
+      },
+      {
+        "id": "e-law-map",
+        "title": "Which law does what: a quick map for sustainable mining",
+        "summary": "Several laws work together. A mining right is only one of them.",
+        "points": [
+          "Mining Act, 2016 and its Regulations: mineral rights, dealing, reporting, royalties and community agreements.",
+          "EMCA and its Regulations: EIA and audits, and the rules on water quality, waste, air, chemicals, noise, wetlands and biodiversity.",
+          "Water Act, 2016 and the Water (Resources) Regulations, 2025: permits to use water, boreholes and works.",
+          "Land laws and the Community Land Act: who owns or holds the land, access, compensation and consent.",
+          "Forest, wildlife and heritage laws: protect forests, protected areas and cultural sites.",
+          "Occupational Safety and Health Act, Work Injury Benefits Act and Explosives Act: worker safety, injuries and blasting.",
+          "Radiation Protection Act: radioactive minerals and residues.",
+          "The Constitution: the right to a clean and healthy environment and public participation."
+        ],
+        "caution": "Laws and notices change, and some recent mining rules have been quashed by the courts. Check status on Kenya Law and with the regulator."
       },
       {
         "id": "e-deposits",
-        "title": "Understanding where gold occurs",
-        "summary": "The type of deposit decides the method, the risks and the equipment.",
+        "title": "Understanding mineral deposits and geological information",
+        "summary": "Mineral type, geology, grade, depth and groundwater shape the method, the engineering and the environmental risk.",
         "points": [
-          "Alluvial or placer gold is found in river sediments and gravels. It is usually worked in shallow pits or by washing.",
-          "Hard-rock or reef gold is found in veins and rock. It often needs deeper workings, so the ground risks are higher.",
-          "A geologist or mining professional can tell you what you have and how to work it safely.",
-          "Do not dig where you cannot keep the walls and roof safe."
+          "Metals include examples such as gold, iron ore, copper, nickel, chromite and manganese.",
+          "Industrial and construction minerals include limestone, gypsum, fluorspar, granite, sand, gravel, clay, silica sand and dimension stone.",
+          "Gemstones include ruby, sapphire, tsavorite and tourmaline. Energy and strategic minerals can have extra controls.",
+          "An occurrence, a target, a resource and an economic reserve are not the same. A geological sign does not prove a mine.",
+          "Qualified geologists should interpret geological, geochemical and geophysical information.",
+          "Do not choose a mining method from a general description. Ground, water, ore and site studies matter."
         ],
-        "caution": "Ask a qualified person before choosing a method."
+        "caution": "Only qualified professionals should make site-specific resource, reserve, geotechnical and mine design decisions."
+      },
+      {
+        "id": "e-kenya-minerals",
+        "title": "Kenya's minerals: examples of what is mined and where",
+        "summary": "Kenya has many minerals. Each brings different risks and different rules.",
+        "points": [
+          "Titanium minerals and zircon: Kwale (the mine has closed and is being rehabilitated).",
+          "Soda ash from trona: Lake Magadi, Kajiado County.",
+          "Fluorspar: Kerio Valley, including Kimwarer.",
+          "Gold: parts of western Kenya, including Migori, Kakamega and Vihiga, and other areas.",
+          "Gemstones: Taita Taveta and Kwale, including ruby, tsavorite and sapphire.",
+          "Limestone and other raw materials for cement and building, plus sand, gravel, murram and building stone, across the country.",
+          "Rare earths and niobium: Mrima Hills, Kwale. Coal: the Mui Basin in Kitui.",
+          "Diatomite, gypsum, salt and other industrial minerals in several counties."
+        ],
+        "caution": "These are examples, not a licence map. A deposit or a tender does not mean mining is allowed. Check the cadastre and approvals."
+      },
+      {
+        "id": "e-leaching",
+        "title": "Leaching and processing sites: licences and safeguards",
+        "summary": "Leaching dissolves metal from crushed ore with chemicals such as cyanide. It is a high-risk activity that needs its own approvals before anything is built.",
+        "points": [
+          "Get an EIA licence from NEMA first. Mineral and ore processing is in the high-risk class, so a full EIA study is needed (up to about 90 working days).",
+          "Then get the State Department for Mining licence that covers processing, such as a mineral dealer's (processing) licence. A mining licence alone may not cover a separate processing site.",
+          "Get the other permits: hazardous chemicals handling, an effluent discharge licence, a water permit and waste management arrangements.",
+          "Containment (pads, ponds, tanks and drains) must be designed by a qualified engineer so nothing leaks, and kept away from rivers, wells and homes.",
+          "Only trained people should handle leaching chemicals. Keep them locked and labelled, with an emergency plan and first aid.",
+          "Fence the area and keep animals and birds away from solution ponds.",
+          "Plan how heaps, tailings and ponds will be treated, covered and restored when you close."
+        ],
+        "caution": "This is the usual route. Check your plant's exact licence names and category with NEMA and the State Department for Mining before you build."
+      },
+      {
+        "id": "e-risk",
+        "title": "Environmental risks by type of mineral",
+        "summary": "Different minerals carry different risks. Knowing them helps you plan.",
+        "points": [
+          "Gold: mercury and cyanide, tailings, muddy water and open pits.",
+          "Coal: dust, fires in coal waste, acidic drainage and gas underground.",
+          "Sulphide ores such as copper, lead and zinc: acid and metal-rich drainage from waste rock and tailings.",
+          "Limestone, sand, gravel, stone and clay: dust, noise, blasting, erosion and riverbank damage.",
+          "Soda ash, salt and brines: brine disposal, effects on fresh water, wildlife and soils.",
+          "Fluorspar: fluoride in dust and water.",
+          "Mineral sands, rare earths and uranium: dust, large land areas, and radioactivity that needs special rules.",
+          "Gemstones: many small pits, erosion and open holes."
+        ],
+        "caution": "Every site is different. Use a licensed EIA expert to assess your site."
+      },
+      {
+        "id": "e-eia",
+        "title": "Environmental Impact Assessment, audits and licences explained",
+        "summary": "An EIA looks at what a project could do to people and the environment and how to prevent or reduce harm. For mining it is compulsory and it comes first.",
+        "points": [
+          "An EIA licence from NEMA is required before any mining project begins. It comes before the mining licence, because the State Department for Mining asks for it when you apply.",
+          "Projects are low, medium or high risk. Small-scale and artisanal mining is usually medium risk and large-scale mining is high risk. Mineral or ore processing, such as leaching, is high risk.",
+          "The licence takes about 30 to 90 days once your report is complete: about 30 working days for a project report and up to 90 working days for a full EIA study. Apply at least three months before you start.",
+          "A NEMA-licensed expert writes the report and the owner pays.",
+          "Affected people must be able to take part and give their views.",
+          "The licence has conditions, such as monitoring, waste handling and restoration. Follow them.",
+          "An environmental audit checks later whether the project follows its plan and the law.",
+          "Keep the approved report and licence on site."
+        ],
+        "caution": "NEMA sets your risk category and the level of assessment. Ask your EIA expert to confirm it with NEMA early."
+      },
+      {
+        "id": "e-water",
+        "title": "Water stewardship for mines and quarries",
+        "summary": "Water is often the first thing mining affects and the first thing communities notice.",
+        "points": [
+          "Know your water: where it comes from, where it goes, and who else uses it.",
+          "Get a water permit before you take water or build works.",
+          "Keep clean water away from the working area and keep dirty water in settling ponds.",
+          "Keep fuel, chemicals and waste away from rivers, springs and wells.",
+          "Test water upstream and downstream when your licence or expert advises it, and keep records.",
+          "Check drains and ponds after heavy rain."
+        ],
+        "caution": "Releasing effluent into the environment needs a NEMA effluent discharge licence."
+      },
+      {
+        "id": "e-waste",
+        "title": "Waste rock, tailings and mine waste",
+        "summary": "Mine waste can be heavy, dusty, acidic or toxic, and some can collapse.",
+        "points": [
+          "Know your wastes: waste rock, tailings, slag, dust, used oil and general rubbish.",
+          "Test mine waste for acid and metals when advised.",
+          "Store waste on stable, planned ground away from water, with drains around it.",
+          "Tailings dams and large heaps need professional design and checks.",
+          "Reuse waste rock for backfilling or construction where it is safe and allowed.",
+          "Keep records of what is produced and where it goes."
+        ],
+        "caution": "Never copy a waste design from another site. Get an engineer to design and inspect it."
+      },
+      {
+        "id": "e-air",
+        "title": "Dust, air quality and noise",
+        "summary": "Dust and noise affect workers first and neighbours next.",
+        "points": [
+          "Wet or cover dusty areas, haul roads and stockpiles.",
+          "Place crushers, furnaces and generators away from homes, schools and clinics.",
+          "Give workers dust masks and hearing protection, and rotate noisy jobs.",
+          "Tell neighbours before blasts, and use trained blasters only.",
+          "Keep a log of complaints and what you did about them."
+        ],
+        "caution": "Follow the Air Quality, Noise and Occupational Safety and Health rules and licence conditions."
+      },
+      {
+        "id": "e-biodiv",
+        "title": "Biodiversity, forests, wetlands and protected areas",
+        "summary": "Healthy land and water support farming, fishing and tourism, and many sites need special approval.",
+        "points": [
+          "Screen your site for forests, wetlands, rivers, wildlife routes and protected areas.",
+          "Avoid the most sensitive places altogether where you can.",
+          "Clear only what you need and keep topsoil and seeds for restoration.",
+          "Restore with local plants, not just fast-growing exotic trees.",
+          "Do not hunt, trap or disturb wildlife, and report sightings of threatened species.",
+          "Check with NEMA, Kenya Forest Service and Kenya Wildlife Service."
+        ],
+        "caution": "Mining in forests and protected areas needs extra approval and may be banned."
+      },
+      {
+        "id": "e-climate",
+        "title": "Climate, energy and resilient mining",
+        "summary": "Heavy rain, drought and energy costs affect safety, water and profit.",
+        "points": [
+          "Design drains, ponds and heaps for heavy rain and check them after storms.",
+          "Plan for water shortages in the dry season.",
+          "Save fuel and electricity, and consider solar for pumps, lights and camps.",
+          "Restore land with plants that suit the changing climate.",
+          "Record your energy and fuel use to find savings."
+        ],
+        "caution": "A site expert can advise on climate risk for your location."
+      },
+      {
+        "id": "e-community",
+        "title": "Community rights, land and benefit sharing",
+        "summary": "Communities have rights over land, a say in projects, and a share of mineral royalties.",
+        "points": [
+          "Check who holds the land and get written agreements before you start.",
+          "Talk to communities early and keep a way for complaints to be heard.",
+          "An EIA must include public participation.",
+          "Mineral royalties are shared 70% to the national government, 20% to the county government and 10% to the host community under the Mining Act and the 2026 Royalty Sharing Regulations.",
+          "Larger mines must agree community development agreements with the host community.",
+          "Local jobs, training and buying locally are part of responsible mining."
+        ],
+        "caution": "Benefit-sharing rules are new and being put into practice. Check the latest from the State Department for Mining."
+      },
+      {
+        "id": "e-asm",
+        "title": "Artisanal and small-scale mining: permits and good practice",
+        "summary": "Small operators can mine responsibly and legally when they organise and get the right permits.",
+        "points": [
+          "Get your EIA licence from NEMA first (usually medium risk for artisanal and small-scale mining). Then check which permit or licence fits your size and mineral, and apply through the Mining Cadastre.",
+          "Work in a group or cooperative to share equipment, training and expert advice.",
+          "Use mercury-free methods and never use cyanide without training and approval.",
+          "Use protective equipment, never work alone underground, and keep children away.",
+          "Restore pits as you go and keep records of permits, workers, incidents and restoration.",
+          "Sell only to licensed dealers."
+        ],
+        "caution": "Permit rules and fees change. Confirm them with the State Department for Mining."
       },
       {
         "id": "e-structures",
-        "title": "Pit and shaft structures: the principles that keep people safe",
-        "summary": "There is no single best structure. Safe design depends on the ground, the water and the depth, and must be decided by a qualified person for your site.",
+        "title": "Mine and quarry design: safety principles",
+        "summary": "Pits, shafts, quarries, heaps and tailings facilities need designs based on the site and a risk assessment.",
         "points": [
-          "Support must match the ground. Loose, wet or cracked ground needs more support, and a qualified person must assess it.",
-          "Common kinds of support are timber props and sets, steel sets, rock bolts with mesh, and sprayed concrete. Use them only when designed and installed by competent people.",
-          "Open pits: cut walls back so they slope or step down instead of standing vertical. Never undercut a wall.",
-          "Keep spoil heaps, vehicles, tools and people well back from the edge of any pit or shaft.",
-          "Shafts: build a secure collar at the top so nothing can fall in, use ladders or lifting gear made for people, and ask your adviser whether a second way out is needed.",
-          "Agree a signal system so people at the top and bottom can warn each other.",
-          "Drain water away from the workings, and do not put heavy loads near the top of a shaft.",
-          "Inspect before every shift and after rain, blasting or any ground movement. Write down what you find."
+          "Ground stability depends on rock, cracks, weathering, water, excavation shape and nearby loads.",
+          "Loose, cracked, wet or moving ground needs a qualified person to assess it straight away.",
+          "Keep people, vehicles and spoil away from edges, and use barriers set by competent staff.",
+          "Underground work needs the right support, ventilation, ways out, communication and emergency plans.",
+          "Tailings stores, waste heaps and water-control works need professional design, construction checks and monitoring.",
+          "Inspect after heavy rain, blasting or unusual water or movement, and stop and evacuate if the ground looks unstable."
         ],
-        "caution": "This platform does not give sizes, spacings or load figures. Copying dimensions from another site can kill. Get them from a qualified mining or geotechnical engineer."
+        "caution": "MADINIX gives general education only. It does not give excavation sizes, support designs, blast designs or engineering approvals. Use a qualified mining, geotechnical or civil engineer."
       },
       {
         "id": "e-recovery",
-        "title": "Recovering gold with less harm",
-        "summary": "How you separate gold from the ore affects your health and the water downstream.",
+        "title": "Mineral processing and beneficiation with less harm",
+        "summary": "Processing routes differ for each mineral and each ore. A competent specialist should choose and control them.",
         "points": [
-          "Gravity methods such as panning, sluicing and shaking tables recover gold without mercury in many ores.",
-          "Ask an expert which method suits your ore and how to improve recovery.",
-          "Let muddy wash water settle in a contained area before it leaves the site.",
-          "Never burn mercury or amalgam in the open or at home. Do not use cyanide without training and approval."
+          "Processing can include sorting, crushing, grinding, screening, washing, separating, smelting, refining or cutting and polishing.",
+          "Choose the route from mineralogy and test work, with water, energy, worker exposure and waste in mind.",
+          "Reuse process water in a closed loop where you can and keep reagents, oils and tailings out of rivers and groundwater.",
+          "Test and manage waste rock, tailings, slag, dust and residues according to what they contain.",
+          "Use chemicals only where lawful, with trained people, approved facilities and emergency plans.",
+          "Mercury and cyanide advice applies only where those chemicals are used."
         ],
-        "caution": "See Environmental Protection for mercury and cyanide guidance."
+        "caution": "Never copy a processing recipe from another mineral or site. Use test work, a qualified process engineer and the required approvals."
       },
       {
         "id": "e-safe",
-        "title": "Working safely every day",
-        "summary": "Most accidents can be prevented with simple habits.",
+        "title": "Worker health and safety across mineral operations",
+        "summary": "Mines, quarries, transport and plants expose workers to different hazards.",
         "points": [
-          "Wear a hard hat, sturdy boots, gloves, and eye and dust protection suited to the task.",
-          "Never work alone underground. Use a buddy system and count everyone in and out.",
-          "Do not work when tired, ill, very hot or after drinking alcohol.",
-          "Keep a first-aid kit and know who can use it. Know the nearest health facility.",
-          "Keep children away from working areas.",
-          "Report every injury and near miss, and fix the cause."
+          "Identify hazards such as collapse, falling rock, machines, vehicles, blasting, dust, noise, vibration, heat and chemicals.",
+          "Give task-specific training, supervision, protective equipment, machine guards and traffic rules.",
+          "Check dust exposure, including silica where relevant, and use controls and health checks.",
+          "Never enter unsupported, flooded or poorly ventilated workings, and never work alone underground.",
+          "Keep first aid, communication, evacuation plans and incident reporting ready.",
+          "Stop work and leave if there are cracks, falling rock, movement, water inflow, fire or gas alarms."
         ],
-        "caution": "See Mining Safety for warning signs of collapse and what to do."
+        "caution": "Follow the Occupational Safety and Health Act and your site safety plan. In immediate danger call 999 or 112."
       },
       {
         "id": "e-business",
-        "title": "Money and business basics",
-        "summary": "Good records and planning keep a small mine going and keep you legal.",
+        "title": "Mineral business, trade and responsible sourcing",
+        "summary": "Responsible businesses keep legal permissions, clear records and traceable supply chains.",
         "points": [
-          "Write down every cost and every sale. Keep work money separate from household money.",
-          "Budget for safety equipment, permits and closing the site, not only for digging.",
-          "Save a little each time to pay for restoring the land when you finish.",
-          "Working in a group or cooperative can share equipment, training and the cost of expert advice.",
-          "Sell gold only through legal channels. Ask the State Department for Mining which buyers and dealers are licensed."
+          "Keep separate records for rights, production, processing, stock, sales, transport and exports.",
+          "Check whether you also need a dealer, processing, transport or export permit.",
+          "Learn the current royalties, taxes and fees from official sources, not old fee tables.",
+          "Use written contracts and clear payments. Avoid bribes, smuggling and unlicensed dealers.",
+          "Include worker protection, monitoring, community commitments and closure costs in the budget.",
+          "In April 2026 the Government said raw minerals will no longer be exported. Ask the State Department for Mining how this affects your mineral."
         ],
-        "caution": "Fees and rules change. Confirm with the authorities."
+        "caution": "Fees, royalties and trade rules change. Confirm with the State Department for Mining and KRA before you trade."
       },
       {
         "id": "e-close",
-        "title": "Closing the site and restoring the land",
-        "summary": "Plan the end of the mine from the beginning.",
+        "title": "Mine closure, rehabilitation and post-mining land use",
+        "summary": "Closure planning starts before digging and continues through restoration and monitoring after mining.",
         "points": [
-          "Fence or block off open pits until they are restored.",
-          "Keep topsoil aside and put it back when you refill.",
-          "Shape the ground so rain does not wash it away, then replant with local plants.",
-          "Record what you restored and keep photographs."
+          "Plan closure from the start and update the plan when the mine changes.",
+          "Make pits, shafts, waste heaps and tailings stores safe as your approved plan says.",
+          "Deal with contaminated soil, residues, chemicals, fuel stores, water and drainage before you leave.",
+          "Restore landform, drainage, soil and vegetation with local plants, as your plan says.",
+          "Monitor water quality, erosion, ground stability, wildlife and plant growth after operations stop.",
+          "Keep records and photographs to show closure work is done.",
+          "In July 2026 the Government launched a first Post-Mining Land Use Advisory report for Kwale as a national guide."
         ],
-        "caution": "A licensed EIA expert can prepare a rehabilitation plan."
+        "caution": "Closure standards and financial guarantees depend on the licence, EIA and law. Get the regulator's and an expert's advice."
+      },
+      {
+        "id": "e-rehab",
+        "title": "Rehabilitation methods and ecological restoration",
+        "summary": "Restoration works best when it follows a clear plan and uses nature.",
+        "points": [
+          "Make the ground safe and stable first: refill, slope and shape so rain does not cause erosion.",
+          "Put the saved topsoil back on top, and loosen compacted ground.",
+          "Plant a mix of local grasses, shrubs and trees, and protect young plants from grazing.",
+          "Restore drainage and keep clean water flowing away from raw soil.",
+          "Check the site regularly, replant where plants have died, and record results.",
+          "Agree the final land use, such as farming, forest, grazing or a water point, with the community."
+        ],
+        "caution": "Ask a licensed EIA expert to prepare the rehabilitation plan for your site."
       }
     ],
     "support": [
@@ -702,54 +1848,126 @@
       {
         "group": "Permits and approvals",
         "items": [
-          { "id": "c1", "text": "I have asked the State Department for Mining which permit or licence I need.", "help": "regs" },
-          { "id": "c2", "text": "I have written consent from the landowner or community where it is needed.", "help": "edu" },
-          { "id": "c3", "text": "I have asked NEMA or a licensed EIA expert whether I need an EIA licence.", "help": "experts" }
+          {
+            "id": "c3",
+            "text": "I have my NEMA EIA licence (or my EIA expert has applied for it). It comes before my mining licence or permit.",
+            "help": "experts"
+          },
+          {
+            "id": "c1",
+            "text": "I have applied to the State Department for Mining for the right licence or permit, with my EIA licence.",
+            "help": "regs"
+          },
+          {
+            "id": "c2",
+            "text": "I have written consent from the landowner or community where it is needed.",
+            "help": "edu"
+          }
         ]
       },
       {
         "group": "Safety",
         "items": [
-          { "id": "c4", "text": "Everyone on site has a hard hat, boots, gloves, and eye and dust protection.", "help": "safety" },
-          { "id": "c5", "text": "A qualified person has inspected my pit or shaft walls and support.", "help": "safety" },
-          { "id": "c6", "text": "We have a first-aid kit and know the nearest health facility and emergency numbers.", "help": "support" },
-          { "id": "c7", "text": "Nobody works alone underground and children are kept away from the site.", "help": "safety" }
+          {
+            "id": "c4",
+            "text": "Everyone on site has a hard hat, boots, gloves, and eye and dust protection.",
+            "help": "safety"
+          },
+          {
+            "id": "c5",
+            "text": "A qualified person has inspected my pit or shaft walls and support.",
+            "help": "safety"
+          },
+          {
+            "id": "c6",
+            "text": "We have a first-aid kit and know the nearest health facility and emergency numbers.",
+            "help": "support"
+          },
+          {
+            "id": "c7",
+            "text": "Nobody works alone underground and children are kept away from the site.",
+            "help": "safety"
+          }
         ]
       },
       {
         "group": "Water and soil",
         "items": [
-          { "id": "c8", "text": "Wash water settles in a contained area before it leaves the site.", "help": "environment" },
-          { "id": "c9", "text": "Fuel, chemicals and waste are kept away from rivers, wells and springs.", "help": "environment" },
-          { "id": "c10", "text": "Topsoil is kept aside to put back later.", "help": "environment" }
+          {
+            "id": "c8",
+            "text": "Wash water settles in a contained area before it leaves the site.",
+            "help": "environment"
+          },
+          {
+            "id": "c9",
+            "text": "Fuel, chemicals and waste are kept away from rivers, wells and springs.",
+            "help": "environment"
+          },
+          {
+            "id": "c10",
+            "text": "Topsoil is kept aside to put back later.",
+            "help": "environment"
+          }
         ]
       },
       {
         "group": "Mercury and chemicals",
         "items": [
-          { "id": "c11", "text": "We do not burn mercury or amalgam in the open or at home.", "help": "environment" },
-          { "id": "c12", "text": "We do not use cyanide or other chemicals without training and approval.", "help": "environment" }
+          {
+            "id": "c11",
+            "text": "We do not burn mercury or amalgam in the open or at home.",
+            "help": "environment"
+          },
+          {
+            "id": "c12",
+            "text": "We do not use cyanide or other chemicals without training and approval.",
+            "help": "environment"
+          }
         ]
       },
       {
         "group": "Waste",
         "items": [
-          { "id": "c13", "text": "Waste rock and tailings are stored in a planned place away from water.", "help": "environment" }
+          {
+            "id": "c13",
+            "text": "Waste rock and tailings are stored in a planned place away from water.",
+            "help": "environment"
+          }
         ]
       },
       {
         "group": "Community and emergencies",
         "items": [
-          { "id": "c14", "text": "I have talked with neighbours and local leaders about water, access and safety.", "help": "stories" },
-          { "id": "c15", "text": "We have a plan for what to do in an emergency.", "help": "support" }
+          {
+            "id": "c14",
+            "text": "I have talked with neighbours and local leaders about water, access and safety.",
+            "help": "stories"
+          },
+          {
+            "id": "c15",
+            "text": "We have a plan for what to do in an emergency.",
+            "help": "support"
+          }
         ]
       },
       {
         "group": "Closing the site",
         "items": [
-          { "id": "c16", "text": "Open pits are fenced or blocked off.", "help": "environment" },
-          { "id": "c17", "text": "I have a plan to refill, shape and replant the land when I finish.", "help": "environment" },
-          { "id": "c18", "text": "I keep records of permits, workers, incidents and restoration.", "help": "edu" }
+          {
+            "id": "c16",
+            "text": "Open pits are fenced or blocked off.",
+            "help": "environment"
+          },
+          {
+            "id": "c17",
+            "text": "I have a plan to refill, shape and replant the land when I finish.",
+            "help": "environment"
+          },
+          {
+            "id": "c18",
+            "text": "I keep records of permits, workers, incidents and restoration.",
+            "help": "edu"
+          }
         ]
       }
     ],
@@ -760,6 +1978,13 @@
         "category": "Official data",
         "url": "https://nema.go.ke/general-downloads",
         "summary": "Environmental reports, guidelines and application forms published by NEMA."
+      },
+      {
+        "title": "NEMA Gazetted Regulations 2024",
+        "issuer": "National Environment Management Authority",
+        "category": "Environmental law",
+        "url": "https://nema.go.ke/gazetted-regulations-2024/",
+        "summary": "Official summaries of the 2024 water quality, waste, sand harvesting, air quality and toxic and hazardous chemicals regulations."
       },
       {
         "title": "Environmental (Impact Assessment and Audit) Regulations, 2003: PDF copy",
@@ -790,11 +2015,226 @@
         "summary": "Search legislation and environmental court cases."
       },
       {
-        "title": "NEMA Gazetted Regulations: 2024 regulations and later notices",
+        "title": "Kenya Chamber of Mines v Cabinet Secretary [2025] KEHC 12697",
+        "issuer": "High Court of Kenya",
+        "category": "Mining law and court decisions",
+        "url": "https://new.kenyalaw.org/akn/ke/judgment/kehc/2025/12697/eng@2025-09-10",
+        "summary": "Judgment of 10 September 2025 quashing the 2024 Mining Regulations amendments for inadequate public participation."
+      },
+      {
+        "title": "Mining (Mineral Royalty Sharing) Regulations, 2026 (LN 3/2026)",
+        "issuer": "Kenya Gazette / Kenya Law",
+        "category": "Mining law and benefit sharing",
+        "url": "https://new.kenyalaw.org/akn/ke/act/ln/2026/3/eng@2026-01-29/source.pdf",
+        "summary": "Sets out how mineral royalties are shared between the national government, counties and host communities (70%, 20% and 10%)."
+      },
+      {
+        "title": "Water (Resources) Regulations, 2025 (LN 58/2025)",
+        "issuer": "Kenya Gazette / Kenya Law",
+        "category": "Water and environmental compliance",
+        "url": "https://new.kenyalaw.org/akn/ke/act/ln/2025/58/eng@2025-03-07/source",
+        "summary": "Current water-resource rules for abstraction, permits, groundwater, riparian reserves and pollution."
+      },
+      {
+        "title": "Kenya mineral industry profile",
+        "issuer": "U.S. Geological Survey",
+        "category": "Mineral industry and infrastructure",
+        "url": "https://www.usgs.gov/centers/national-minerals-information-center/kenya",
+        "summary": "Independent profile of reported mineral production and facilities, including the Magadi soda ash chain and the closure of Kwale titanium mining in December 2024."
+      },
+      {
+        "title": "Kenya mining sector projects and mineral value addition",
+        "issuer": "Ministry of Mining, Blue Economy and Maritime Affairs",
+        "category": "Mineral infrastructure",
+        "url": "https://mibema.go.ke/ministry-projects",
+        "summary": "Project information on the Voi gemstone value-addition centre, the Vihiga granite plant and geological and mineral information projects."
+      },
+      {
+        "title": "Kimwarer fluorspar plant revival update",
+        "issuer": "State Department for Mining",
+        "category": "Mineral infrastructure",
+        "url": "https://www.mining.go.ke/ps-kimtai-discusses-revival-fluorspar-processing-plant-elgeyo-marakwet-county",
+        "summary": "Update of 8 December 2025 on talks to revive fluorspar mining and processing at Kimwarer. It is a revival announcement, not proof of production."
+      },
+      {
+        "title": "Mining Cadastre Portal: mineral-right applications",
+        "issuer": "State Department for Mining",
+        "category": "Mining licensing",
+        "url": "https://portal.miningcadastre.go.ke/Site/CustomHtml.aspx?PageID=f768285c-2560-4322-a2b7-8cc70299977f",
+        "summary": "Help page for mineral-right application categories and uploads."
+      },
+      {
+        "title": "Post-Mining Land Use Advisory report, Kwale (July 2026)",
+        "issuer": "Kenya News Agency",
+        "category": "Mine closure",
+        "url": "https://www.kenyanews.go.ke/?p=174901",
+        "summary": "News report on the launch of Kenya's first post-mining land use advisory report for Kwale, described as a national guide to closure."
+      },
+      {
+        "title": "ESIA Guidelines for the Mining Sector",
         "issuer": "NEMA",
-        "category": "Official regulations",
-        "url": "https://nema.go.ke/laws-and-guidelines/gazetted-regulations/",
-        "summary": "Official NEMA listing for the 2024 Waste Management, Sand Harvesting, Water Quality, Air Quality and Toxic and Hazardous Chemicals regulations."
+        "category": "Environmental assessment",
+        "url": "https://nema.go.ke/wp-content/uploads/2026/10/ESIA-Guildelines-for-the-Mining-Sector.pdf",
+        "summary": "How to prepare an environmental and social impact assessment for a mining project, including the layout of the report."
+      },
+      {
+        "title": "NEMA service charter 2025 to 2027",
+        "issuer": "NEMA",
+        "category": "Official services",
+        "url": "https://nema.go.ke/wp-content/uploads/2025/09/NEMA-RESOLVED-SERVICE-CHARTER-2025-2027.pdf",
+        "summary": "NEMA service times, including EIA licence timelines for project reports and EIA study reports."
+      },
+      {
+        "title": "Draft Minerals, Mining and Beneficiation Policy 2026",
+        "issuer": "State Department for Mining",
+        "category": "Draft policy",
+        "url": "https://mining.go.ke/sites/default/files/2026-06/1.%20DRAFT%20Minerals%2C%20Mining%20and%20Beneficiation%20Policy%202026.pdf",
+        "summary": "Draft policy. Keep it labelled as a draft unless a final version is published."
+      },
+      {
+        "title": "Draft Mining (Mine Health, Safety and Environment) Regulations 2026",
+        "issuer": "State Department for Mining",
+        "category": "Draft regulations",
+        "url": "https://mining.go.ke/node/313",
+        "summary": "Draft rules for mine health, safety and environment. Not binding until gazetted and in force."
+      }
+    ],
+    "infrastructure": [
+      {
+        "id": "voi_gemstone_centre",
+        "name": "Voi Gemstone Value Addition Centre",
+        "mineral": "Gemstones: ruby, tsavorite, sapphire, spinel and others",
+        "location": "Voi, Taita Taveta County",
+        "type": "Gemstone trading, cutting and faceting centre",
+        "stage": "Established and commissioned. Confirm which services are running.",
+        "description": "Government-supported centre to help gemstone miners and traders reach cutting, polishing, trading and value-addition services. Later government reports note the centre is established but under-used.",
+        "access": "Do not assume walk-in access, equipment or fees. Contact the Voi regional mining office before you travel.",
+        "source": "Ministry of Mining, Blue Economy and Maritime Affairs; State Department for Mining",
+        "url": "https://mibema.go.ke/ministry-projects",
+        "status": "established",
+        "note": "A built facility is not the same as a fully working service."
+      },
+      {
+        "id": "magadi_soda_ash",
+        "name": "Magadi soda ash processing and rail chain",
+        "mineral": "Trona / natural soda ash",
+        "location": "Lake Magadi, Kajiado County; rail to Mombasa",
+        "type": "Mineral extraction, processing and rail and port export",
+        "stage": "Operating per USGS 2024. In July 2026 the Cabinet Secretary suspended mining over compliance issues, and in September 2026 government and the company agreed a technical committee. Check the current status.",
+        "description": "Trona from Lake Magadi is processed into soda ash and carried by rail to Mombasa for export.",
+        "access": "Private industrial site, not open to the public. Commercial access needs an agreement with the operator.",
+        "source": "USGS Kenya profile; news reports July and September 2026",
+        "url": "https://www.usgs.gov/centers/national-minerals-information-center/kenya",
+        "status": "operating",
+        "note": "An example of a mine-to-port chain. Operating status has been in dispute in 2026."
+      },
+      {
+        "id": "kwale_titanium",
+        "name": "Kwale mineral sands mine and processing plant",
+        "mineral": "Titanium minerals (ilmenite, rutile, leucoxene) and zircon",
+        "location": "Kwale County",
+        "type": "Mineral sands mine and processing",
+        "stage": "Mining ceased in December 2024. Closure and rehabilitation phase reported.",
+        "description": "A large-scale titanium operation. It is now a lesson in closure, decommissioning and land restoration.",
+        "access": "Not an operating mine. Any reuse of the infrastructure needs the owner, regulators and landholders to agree.",
+        "source": "USGS Kenya profile",
+        "url": "https://www.usgs.gov/centers/national-minerals-information-center/kenya",
+        "status": "closed",
+        "note": "Do not describe this as an active titanium mine."
+      },
+      {
+        "id": "kimwarer_fluorspar",
+        "name": "Kimwarer fluorspar plant revival",
+        "mineral": "Fluorspar",
+        "location": "Kimwarer, Kerio Valley, Elgeyo Marakwet County",
+        "type": "Proposed revival of a mine and processing plant",
+        "stage": "Revival announced in December 2025. Restart not confirmed.",
+        "description": "The State Department reported talks with a company to revive operations that stopped in 2016, with a first-phase investment announcement.",
+        "access": "Pipeline project only. Confirm permits, EIA, construction and operation with the State Department.",
+        "source": "State Department for Mining, 8 December 2025",
+        "url": "https://www.mining.go.ke/ps-kimtai-discusses-revival-fluorspar-processing-plant-elgeyo-marakwet-county",
+        "status": "planned",
+        "note": "An announced meeting or investment is not proof the plant has reopened."
+      },
+      {
+        "id": "kakamega_gold_refinery",
+        "name": "Kakamega gold refinery project",
+        "mineral": "Gold",
+        "location": "Kakamega County",
+        "type": "Proposed gold refinery",
+        "stage": "Government initiative. Operating status not confirmed.",
+        "description": "A proposed domestic gold refinery meant to keep more value in Kenya. Government has also said it plans at least three gold refineries.",
+        "access": "Pipeline project only. Check the investor, construction and commissioning with the State Department.",
+        "source": "State Department for Mining sector reports",
+        "url": "https://www.mining.go.ke/resources-0",
+        "status": "planned",
+        "note": "Do not treat earlier cost estimates as approved budgets, or the refinery as open."
+      },
+      {
+        "id": "vihiga_granite",
+        "name": "Vihiga granite processing plant",
+        "mineral": "Granite / dimension stone",
+        "location": "Emuhaya, Vihiga County",
+        "type": "Proposed granite cutting and processing plant",
+        "stage": "Feasibility stage. Delay and search for a new investor reported in April 2026.",
+        "description": "A government initiative to process local granite into slabs.",
+        "access": "Not an operating service. Check procurement and feasibility status with the Ministry and the county.",
+        "source": "Ministry project page; Kenya News Agency, April 2026",
+        "url": "https://mibema.go.ke/ministry-projects",
+        "status": "planned",
+        "note": "A tender and secured land do not mean the plant is built."
+      },
+      {
+        "id": "kisii_soapstone",
+        "name": "Kisii soapstone value-addition initiative",
+        "mineral": "Soapstone",
+        "location": "Kisii County",
+        "type": "Proposed value-addition initiative",
+        "stage": "Reported in sector plans. Current status not verified.",
+        "description": "A government-promoted initiative to support local processing of soapstone products.",
+        "access": "Do not list as an open facility until the Ministry confirms site, equipment and access.",
+        "source": "State Department for Mining planning documents",
+        "url": "https://www.mining.go.ke/resources-0",
+        "status": "unverified",
+        "note": "Operating status was not verified as at 11 December 2026."
+      }
+    ],
+    "projects": [
+      {
+        "id": "mrima_rare_earths",
+        "name": "Mrima Hills rare-earth project",
+        "mineral": "Rare earths and niobium (confirm the licensed minerals)",
+        "location": "Mrima Hills, Kwale County",
+        "stage": "Notice of intention to award reported in November 2026. Not a mining licence.",
+        "description": "A strategic mineral tender reached the notice-of-intention-to-award stage. The Cabinet Secretary said an award is not permission to break ground. Legal steps and engagement with communities, landowners and the county still apply.",
+        "source": "Kenya News Agency / KBC, November 2026",
+        "url": "https://www.kenyanews.go.ke/kenya-awards-three-strategic-mineral-projects-to-investors/",
+        "status": "tender",
+        "note": "Check the final award, the mineral right, the exact minerals, the EIA and land approvals before calling it approved."
+      },
+      {
+        "id": "kangura_chromite",
+        "name": "Kangu'ra chromite project",
+        "mineral": "Chromite",
+        "location": "Samburu County",
+        "stage": "Notice of intention to award reported in November 2026. No licence to mine confirmed.",
+        "description": "A joint venture tender reached the notice-of-intention-to-award stage. Licensing and local engagement still apply.",
+        "source": "Kenya News Agency / KBC, November 2026",
+        "url": "https://www.kenyanews.go.ke/kenya-awards-three-strategic-mineral-projects-to-investors/",
+        "status": "tender",
+        "note": "Do not describe it as a licensed operating mine."
+      },
+      {
+        "id": "kamacabi_copper",
+        "name": "Kamacabi copper project",
+        "mineral": "Copper and associated minerals",
+        "location": "Tharaka Nithi County",
+        "stage": "Notice of intention to award reported in November 2026. No licence to mine confirmed.",
+        "description": "A joint venture tender reached the notice-of-intention-to-award stage. Licensing, community and land engagement and environmental approvals still follow.",
+        "source": "Kenya News Agency / KBC, November 2026",
+        "url": "https://www.kenyanews.go.ke/kenya-awards-three-strategic-mineral-projects-to-investors/",
+        "status": "tender",
+        "note": "A tender result is not a mining licence or an EIA licence."
       }
     ]
   }

@@ -39,6 +39,7 @@ const VIEW = {
   "Suggest a Law": "suggest",                                   
   "NEMA County Offices": "nema",                                
   "Mining Regional Offices": "miningOffices",                   
+  "Mining Infrastructure": "infra",                             // NEW
 };
 
 const STATUS = {
@@ -53,6 +54,7 @@ export default function Dashboard({ portal }) {
   const [mobileNav, setMobileNav] = useState(false);
   const [q, setQ] = useState(""); const [sq, setSq] = useState("");
   const [target, setTarget] = useState(null); 
+  const [seed, setSeed] = useState(null);                              // FIXED: Topics used setSeed but it was not defined
   const [askFeedback, setAskFeedback] = useState(false);              
 
   const name = user.fullName || user.username;
@@ -142,7 +144,7 @@ export default function Dashboard({ portal }) {
             <div className="mx-auto w-full max-w-7xl">
               {view === "discuss" && <Discussions />}
               {view === "library" && <ResearchLibrary />}
-              {view === "topics" && <Topics ask={(q) => { setSeed(q); setView("chat"); }} />}
+              {view === "topics" && <Topics ask={(q) => setSeed(q)} />}   {/* FIXED: no longer calls undefined setSeed / the removed chat view */}
               
               {/* CHAT IS NO LONGER RENDERED AS A MAIN VIEW */}
               
@@ -164,6 +166,7 @@ export default function Dashboard({ portal }) {
               {view === "profile" && <ExpertProfile />}
               {view === "regs" && <Library kind="regulations" />}
               {view === "sites" && <Library kind="sites" />}
+              {view === "infra" && <Library kind="infrastructure" />}   {/* NEW */}
               {view === "whatsapp" && <WhatsApp />}
               {view === "suggest" && !locked && <SuggestLaw />}
               {view === "nema" && <NemaOffices />}
@@ -174,7 +177,7 @@ export default function Dashboard({ portal }) {
                   <h1 className="font-display text-3xl font-extrabold text-goldhi shadow-text sm:text-4xl">{t("Welcome")}, {name}</h1>
                   {st && <p className={`mt-3 inline-block rounded-full px-3 py-1 text-sm font-bold ${st[1]}`}>{t("Account status")}: {t(st[0])}</p>}
                   <p className="mt-3 max-w-2xl text-lg text-white">
-                    {portal === "miner" && t("Before you dig, consult. Use the AI Mining Assistant for guidance and EIA Experts to find a verified professional.")}
+                    {portal === "miner" && t("Your EIA licence from NEMA comes first, before your mining licence. Use the AI assistant for guidance and EIA Experts to find a verified professional.")}   {/* CHANGED */}
                     {portal === "expert" && t(user.verification === "verified" ? "Your account is Active and your profile is visible to miners." : "Your EIA licence is awaiting review by the administrator. Your profile stays hidden from miners until you are approved.")}
                     {portal === "researcher" && t("Use the AI Research Assistant to explore mining and environmental topics. The library and discussions come next.")}
                   </p>
@@ -197,8 +200,8 @@ export default function Dashboard({ portal }) {
         </div>
       </div>
 
-      {/* NEW: Floating AI Chat Widget */}
-      <FloatingChat portal={portal} setView={setView} />
+      {/* Floating AI Chat Widget (seed = topic chosen on the Mining Topics page) */}
+      <FloatingChat portal={portal} setView={setView} seed={seed} />
 
       <LogoutFeedback open={askFeedback} portal={portal} onDone={logout} />
     </Backdrop>
