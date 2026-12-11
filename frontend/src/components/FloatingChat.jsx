@@ -6,16 +6,38 @@ export default function FloatingChat({ portal, setView }) {
   const [open, setOpen] = useState(false);
   const { t } = useI18n();
 
-  const starter = portal === "researcher" 
-    ? "Hello. Ask me about mineral mining, environmental impacts, EIA or sustainable mining."
-    : "Hello. Ask me anything about responsible mining, safety, EIA or Kenyan environmental rules. I can also navigate you to any page on this platform.";
+  // A rich welcome message with feature highlights and internal action links
+  const welcomeMessage = `
+Welcome to **MADINIX**! 
+
+I am your AI Mining Assistant. Here is what you can do on this platform:
+
+** Learn & Research**
+• [Read Mining Laws & Regulations](view:regs)
+• [Explore the Research Library](view:library) and [Discussions](view:discuss)
+
+**Safety & Protection**
+• [Access Mining Safety Guides](view:safety)
+• [View Environmental Protection](view:environment)
+
+** Community & Maps**
+• [View the Community Map](view:map) (report incidents)
+• [Find NEMA County Offices](view:nema) & [Mining Regional Offices](view:miningOffices)
+• [Read or Share Community Stories](view:stories)
+
+** Expert Services**
+• [Find and consult verified EIA Experts](view:experts)
+• [Suggest a new Environmental Law](view:suggest)
+
+**What would you like to explore first? You can ask me to take you to any of these pages!**
+  `;
 
   return (
     <>
-      {/* Floating Button */}
+      {/* Floating Button - Adjusted for mobile */}
       <button
         onClick={() => setOpen(!open)}
-        className="fixed bottom-6 right-6 z-50 grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-goldhi to-gold text-canopy shadow-[0_4px_20px_rgba(255,215,0,0.4)] transition hover:scale-105"
+        className="fixed bottom-4 right-4 z-50 grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-goldhi to-gold text-canopy shadow-[0_4px_20px_rgba(255,215,0,0.4)] transition hover:scale-105 sm:bottom-6 sm:right-6"
         aria-label="Open AI Assistant"
       >
         {open ? (
@@ -25,12 +47,12 @@ export default function FloatingChat({ portal, setView }) {
         )}
       </button>
 
-      {/* Chat Window */}
+      {/* Chat Window - Fully responsive */}
       {open && (
-        <div className="fixed bottom-24 right-6 z-50 w-full max-w-[400px] shadow-2xl animate-in slide-in-from-bottom-5">
+        <div className="fixed bottom-[5.5rem] right-2 left-2 z-50 shadow-2xl sm:bottom-24 sm:left-auto sm:right-6 sm:w-full sm:max-w-[400px] animate-in slide-in-from-bottom-5">
           <ChatPanel 
             title={t(portal === "researcher" ? "AI Research Assistant" : "AI Mining Assistant")} 
-            starter={t(starter)} 
+            starter={welcomeMessage} 
             portal={portal} 
             setView={(v) => { setView(v); setOpen(false); }} 
             isFloating={true}
