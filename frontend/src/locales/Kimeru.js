@@ -175,7 +175,14 @@ export default {
     "Your account is Active and your profile is visible to miners.": "Akaunt yaku nĩ Ĩtũmĩka na profaili yaku yonekana kũrĩ acimbi.",
     "Your EIA licence is awaiting review by the administrator. Your profile stays hidden from miners until you are approved.": "Leseni yaku ya EIA ĩtĩtĩka kũrĩ mũtavya. Profaili yaku ĩkala ĩhithĩtwe kũrĩ acimbi mpa ĩtĩkĩrĩka.",
     "Use the AI Research Assistant to explore mining and environmental topics. The library and discussions come next.": "Tũmĩra Mũteithia wa AI wa Ũcaria gũcaria ũvoo wa gũcimba na mũbũgĩ. Maktaba na mĩvoo ĩũka thĩinĩ.",
+    
+    // --- MISSING KEYS ADDED HERE (From the screenshot) ---
+    "Your EIA licence from NEMA comes first, before your mining licence. Use the AI assistant for guidance and EIA Experts to find a verified professional.": "Leseni yaku ya EIA kuuma kũrĩ NEMA yĩũka mbele, mbele wa leseni yaku ya gũcimba. Tũmĩra mũteithia wa AI kwa ũtongo na Ateithia a EIA kwa kũrũa mũteithia mũtĩtĩkĩtwe.",
     "Know a law we're missing? Suggest it": "Ũmenyĩte mũtheto tũtarĩ nao? Ũka",
+    "Find a NEMA County Office": "Rũa Ofisi ya Kaunti ya NEMA",
+    "Find a Mining Regional Office": "Rũa Ofisi ya Mkoa ya Gũcimba",
+    // ----------------------------------------------------
+
     "Cannot reach the server. Check your internet connection.": "Ĩtanyala kũfĩka server. Caria ũtũngi waku wa internet.",
     "Ask about mining, safety, EIA or the law": "Ũria ũvoo wa gũcimba, ũgitĩ, EIA kana mũtheto", "Listening… speak now": "Nĩũrĩkĩra… aria rĩu", "Voice language": "Mũtheto wa ĩtũmo",
   

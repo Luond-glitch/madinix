@@ -175,7 +175,14 @@ export default {
     "Your account is Active and your profile is visible to miners.": "Akaunt nyoon nĩ Kechim ak profaili nyoon yonekana kũrĩ cheret.",
     "Your EIA licence is awaiting review by the administrator. Your profile stays hidden from miners until you are approved.": "Leseni nyoon ab EIA kechim kũrĩ mũtavya. Profaili nyoon kechim kũrĩ cheret mpa kechim.",
     "Use the AI Research Assistant to explore mining and environmental topics. The library and discussions come next.": "Tũmĩra Konyi wa AI wa Kechim kechim kobiro ab kechim ak emet. Maktaba ak kobiro biro.",
+    
+    // --- MISSING KEYS ADDED HERE (From the screenshot) ---
+    "Your EIA licence from NEMA comes first, before your mining licence. Use the AI assistant for guidance and EIA Experts to find a verified professional.": "Leseni nyoon ab EIA kuuma kũrĩ NEMA yĩũka mbee, mbee wa leseni nyoon ab kechim. Tũmĩra konyi wa AI kwa kechim ak Cheret ab EIA kwa kechim cheret ne tinye.",
     "Know a law we're missing? Suggest it": "Kechim chik ne tinye? Kono",
+    "Find a NEMA County Office": "Kechim Ofisi ab Kaunti ab NEMA",
+    "Find a Mining Regional Office": "Kechim Ofisi ab Mkoa ab Kechim",
+    // ----------------------------------------------------
+
     "Cannot reach the server. Check your internet connection.": "Kechim kũfĩka server. Kechim internet nyoon.",
     "Ask about mining, safety, EIA or the law": "Kechim kobiro ab kechim, kechim, EIA kana chik", "Listening… speak now": "Kechim… kechim", "Voice language": "Kobiro ab kechim",
   

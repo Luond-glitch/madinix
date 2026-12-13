@@ -175,7 +175,14 @@ export default {
   "Your account is Active and your profile is visible to miners.": "Akaunti yako iko hai na wasifu wako unaonekana kwa wachimbaji.",
   "Your EIA licence is awaiting review by the administrator. Your profile stays hidden from miners until you are approved.": "Leseni yako ya EIA inasubiri ukaguzi wa msimamizi. Wasifu wako unabaki umefichwa kwa wachimbaji hadi uidhinishwe.",
   "Use the AI Research Assistant to explore mining and environmental topics. The library and discussions come next.": "Tumia Msaidizi wa AI wa Utafiti kuchunguza mada za uchimbaji na mazingira. Maktaba na mijadala vinafuata.",
+  
+  // --- MISSING KEYS ADDED HERE (From the screenshot) ---
+  "Your EIA licence from NEMA comes first, before your mining licence. Use the AI assistant for guidance and EIA Experts to find a verified professional.": "Leseni yako ya EIA kutoka NEMA inakuja kwanza, kabla ya leseni yako ya uchimbaji. Tumia msaidizi wa AI kupata mwongozo na Wataalamu wa EIA kupata mtaalamu aliyethibitishwa.",
   "Know a law we're missing? Suggest it": "Unajua sheria tunayokosa? Ipendekeze",
+  "Find a NEMA County Office": "Tafuta Ofisi ya Kaunti ya NEMA",
+  "Find a Mining Regional Office": "Tafuta Ofisi ya Kikanda ya Madini",
+  // ----------------------------------------------------
+
   "Cannot reach the server. Check your internet connection.": "Haiwezi kuunganishwa na seva. Tafadhali angalia muunganisho wako wa intaneti.",
   "Ask about mining, safety, EIA or the law": "Uliza kuhusu uchimbaji, usalama, EIA au sheria", "Listening… speak now": "Nasikiliza… sema sasa", "Voice language": "Lugha ya sauti",
 

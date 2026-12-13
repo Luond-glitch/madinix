@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { addDoc, collection, deleteDoc, doc, serverTimestamp, updateDoc } from "firebase/firestore";
+import { addDoc, collection, deleteDoc, doc, serverTimestamp, updateDoc, query, where, getDocs } from "firebase/firestore";
 import Backdrop from "../components/Backdrop.jsx";
 import { db } from "../lib/firebase.js";
 import { audit } from "../lib/admin.js";
@@ -55,13 +55,18 @@ export default function MapModeration() {
       // 1. Delete from private collection
       await deleteDoc(doc(db, "map_points_private", p.id));
       
-      // 2. If it was approved, we need to find and delete the public copy too.
-      // Since the public copy has a different ID, we rely on the exact lat/lon/title to find it.
-      // In a perfect setup, the public point would store the privateId, but for now, this works.
+      // 2. Delete from public collection
+      // Since the public copy has a different ID, we query by matching title and coordinates
       if (p.status === "approved") {
-        // Note: For this to work perfectly, you'd normally query the public collection where title == p.title && lat == p.lat
-        // Firestore doesn't allow multiple inequality filters without an index, so you may need to manually delete from the map view if this fails.
-        // However, the admin "Resolve" button on the actual MapView is the safest way to delete both.
+        const q = query(
+          collection(db, "map_points"), 
+          where("title", "==", p.title), 
+          where("lat", "==", p.lat), 
+          where("lon", "==", p.lon)
+        );
+        const snap = await getDocs(q);
+        const deletePromises = snap.docs.map((docSnap) => deleteDoc(doc(db, "map_points", docSnap.id)));
+        await Promise.all(deletePromises);
       }
       
       audit(user, `map_point_resolved`, `point ${p.id}`);

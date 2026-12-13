@@ -8,8 +8,10 @@ import Luhya from "../locales/luhya.js";
 import Dholuo from "../locales/luo.js";
 import Kalenjin from "../locales/kalenjin.js";
 import Maasai from "../locales/masai.js";
+import Hindi from "../locales/hindi.js"
+import Chinese from "../locales/chinese.js"
 
-const DICT = { en: {}, sw,Luhya, Kikuyu,Kamba, Kisi, Dholuo, Maasai, Kalenjin};
+const DICT = { en: {}, sw,Luhya, Kikuyu,Kamba, Kisi, Dholuo, Maasai, Kalenjin, Hindi, Chinese};
 
 export const LANGS = {
   en: "English",
@@ -21,7 +23,9 @@ export const LANGS = {
   Kamba: "Kamba",
   Kisi: "Kisii",
   Dholuo: "Luo",
-  Kalenjin: "Kalenjin"
+  Kalenjin: "Kalenjin",
+  Hindi: "Hindi",
+  Chinese: "Chinese"
 };
 
 const Ctx = createContext({ lang: "en", setLang: () => {}, t: (s) => s });

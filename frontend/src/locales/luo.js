@@ -175,7 +175,14 @@ export default {
     "Your account is Active and your profile is visible to miners.": "Akaunt mari ni Machielo kendo profil mari nyiso ne jiyuto.",
     "Your EIA licence is awaiting review by the administrator. Your profile stays hidden from miners until you are approved.": "Leseni mari mar EIA rito nonro mar jachung. Profil mari pod opandi ne jiyuto nyaka iyie.",
     "Use the AI Research Assistant to explore mining and environmental topics. The library and discussions come next.": "Tiy gi Jakony mar AI mar Nonro ne nono wach mar yuto gi kido. Maktaba gi wach biro bang'.",
+    
+    // --- MISSING KEYS ADDED HERE (From the screenshot) ---
+    "Your EIA licence from NEMA comes first, before your mining licence. Use the AI assistant for guidance and EIA Experts to find a verified professional.": "Leseni mari mar EIA modhi mang'eny kuom NEMA biro mokwongo, kapok leseni mari mar yuto. Tiy gi jakony mar AI ne mwongozo kendo Jorieko mar EIA ne manyo jarieko mononore.",
     "Know a law we're missing? Suggest it": "Ing'eyo chik ma wagori? Ket",
+    "Find a NEMA County Office": "Many Ofis mar Kaunti mar NEMA",
+    "Find a Mining Regional Office": "Many Ofis mar Gweng' mar Yuto",
+    // ----------------------------------------------------
+
     "Cannot reach the server. Check your internet connection.": "Ok nyal chopo server. Non internet mari.",
     "Ask about mining, safety, EIA or the law": "Penj kuom yuto, ler, EIA kata chik", "Listening… speak now": "Awinyo… wuo sani", "Voice language": "Dhok mar dwol",
   
