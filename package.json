@@ -9,5 +9,14 @@
     "test:rules": "firebase emulators:exec --only firestore \"node --test tests/\"",
     "deploy": "firebase deploy"
   },
-  "devDependencies": { "firebase": "^11.0.0", "firebase-admin": "^13.0.0", "@firebase/rules-unit-testing": "^4.0.0", "firebase-tools": "^13.0.0" }
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.0",
+    "firebase": "^11.0.0",
+    "firebase-admin": "^13.0.0",
+    "firebase-tools": "^13.0.0"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "react-leaflet": "^5.0.0"
+  }
 }
