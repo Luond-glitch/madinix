@@ -15,7 +15,61 @@ export default {
     "Mining Topics": "∆ênkolomi …î…î ∆ênkutuk", "Research Library": "∆ênkaji …î…î ∆êny…îrr…îta", "Research Discussions": "∆ênkolomi …î…î ∆êny…îrr…îta",
     "Environmental Education": "∆êny…îrr…îta …î…î ∆ênk…îp…în",
     "Responsible Mining": "∆ênkutuk …î…î ∆ênkit…î", "Responsible  Mining": "∆ênkutuk …î…î ∆ênkit…î",
-  
+    "My Investments": "Uwekezaji Wangu", "ESG & Compliance": "ESG na Utiifu",
+
+    // ---------------- NEW: Investor portal ----------------
+    "Investor": "Mwekezaji",
+    "Investor type (local or international)": "Aina ya mwekezaji (wa ndani au wa kimataifa)",
+    "Organisation or company": "Shirika au kampuni",
+    "Country or county": "Nchi au kaunti",
+    "Track mining investments, compliance and ESG performance.": "Fuatilia uwekezaji wa madini, utiifu na utendaji wa ESG.",
+    "Track your mining investments, their compliance status and ESG performance.": "Fuatilia uwekezaji wako wa madini, hali yao ya utiifu na utendaji wa ESG.",
+    "Active projects": "Miradi inayoendelea",
+    "Total invested": "Jumla iliyowekezwa",
+    "Compliant": "Inayotii",
+    "No investments yet. Add your first project to begin tracking.": "Bado hakuna uwekezaji. Ongeza mradi wako wa kwanza ili kuanza kufuatilia.",
+    "Add investment": "Ongeza uwekezaji",
+    "Project name": "Jina la mradi",
+    "Mineral": "Madini",
+    "Location": "Eneo",
+    "Invested": "Iliyowekezwa",
+    "Invested amount": "Kiasi kilichowekezwa",
+    "Currency": "Sarafu",
+    "Latitude": "Latitudo",
+    "Longitude": "Longitudo",
+    "Coordinates": "Kuratibu",
+    "Stage": "Hatua",
+    "Preliminary": "Awali",
+    "In production": "Katika uzalishaji",
+    "Closed": "Imefungwa",
+    "Environmental, social and governance indicators for your mining investments.": "Viashiria vya mazingira, jamii na utawala kwa uwekezaji wako wa madini.",
+    "Project": "Mradi",
+    "EIA status": "Hali ya EIA",
+    "Reported incidents": "Matukio yaliyoripotiwa",
+    "Rehabilitation": "Urejeshaji",
+    "ESG score": "Alama ya ESG",
+    "How ESG is scored": "Jinsi ESG inavyopimwa",
+    "EIA licence status and renewal history.": "Hali ya leseni ya EIA na historia ya kuihuisha.",
+    "Community-reported environmental incidents within 5km on the MADINIX map.": "Matukio ya kimazingira yaliyoripotiwa na jamii katika eneo la kilomita 5 kwenye ramani ya MADINIX.",
+    "Rehabilitation records and restoration progress.": "Kumbukumbu za urejeshaji na maendeleo ya kurejesha.",
+    "Project stage (preliminary/suspended reduce score).": "Hatua ya mradi (awali/ilizimwa hupunguza alama).",
+    "No investments to evaluate yet.": "Bado hakuna uwekezaji wa kutathmini.",
+    "Valid": "Halali",
+    "Pending": "Inasubiri",
+    "Expired": "Imeisha muda",
+    "Not started": "Haijaanza",
+    "Community-reported environmental incidents on the MADINIX map.": "Matukio ya kimazingira yaliyoripotiwa na jamii kwenye ramani ya MADINIX.",
+    "Expert verification and compliance documentation.": "Uthibitisho wa wataalamu na nyaraka za utiifu.",
+
+    // ---------------- NEW: Google sign-in / AuthPage ----------------
+    "Continue with Google": "Endelea na Google",
+    "or": "au",
+    "Google sign-in was cancelled.": "Kuingia na Google kumeghairiwa.",
+    "Your browser blocked the Google popup. Allow popups and try again.": "Kivinjari chako kimezuia kidirisha cha Google. Ruhusu vidirisha na ujaribu tena.",
+    "This Google account is registered for a different portal.": "Akaunti hii ya Google imesajiliwa kwa lango tofauti.",
+    "Google sign-in is only available for researcher and investor accounts.": "Kuingia na Google kunapatikana tu kwa akaunti za watafiti na wawekezaji.",
+    "That Google account is already in use.": "Akaunti hiyo ya Google tayari inatumika.",
+
     // ---------------- NEW: Offices & Maps ----------------
     "NEMA County Offices": "∆ênkaji …î…î Kaunti …î…î NEMA",
     "Mining Regional Offices": "∆ênkaji …î…î Mkoa …î…î ∆ênkutuk",
@@ -175,7 +229,7 @@ export default {
     "Your account is Active and your profile is visible to miners.": "Akaunt yaku n…õ ∆êny…îrr…îta na profaili yaku ∆êny…îrr…îta k…îr…õ ∆êl…î…ît…îl…îkani.",
     "Your EIA licence is awaiting review by the administrator. Your profile stays hidden from miners until you are approved.": "Leseni yaku ya EIA ∆êny…îrr…îta k…îr…õ ∆êl…î…ît…îl…îkani. Profaili yaku ∆êny…îrr…îta k…îr…õ ∆êl…î…ît…îl…îkani mpa ∆êny…îrr…îta.",
     "Use the AI Research Assistant to explore mining and environmental topics. The library and discussions come next.": "∆êny…îrr…îta ∆Ül…ît…õr…õb…õni …î…î AI …î…î ∆êny…îrr…îta ∆êny…îrr…îta ∆ênkolomi …î…î ∆ênkutuk na ∆ênk…îp…în. Maktaba na ∆ênkolomi ∆êny…îrr…îta.",
-    
+
     // --- MISSING KEYS ADDED HERE (From the screenshot) ---
     "Your EIA licence from NEMA comes first, before your mining licence. Use the AI assistant for guidance and EIA Experts to find a verified professional.": "Leseni yaku ya EIA kutoka NEMA inakuja kwanza, kabla ya leseni yaku ya uchimbaji. Tumia msaidizi wa AI kupata mwongozo na Wataalamu wa EIA kupata mtaalamu aliyethibitishwa.",
     "Know a law we're missing? Suggest it": "∆êny…îrr…îta ∆ênkit…î t…îtar…õ nao? ∆êsh…îm…î",
@@ -185,7 +239,7 @@ export default {
 
     "Cannot reach the server. Check your internet connection.": "∆êny…îrr…îta k…îf…õka server. ∆êny…îrr…îta internet yaku.",
     "Ask about mining, safety, EIA or the law": "∆êny…îrr…îta ∆ênkolomi …î…î ∆ênkutuk, ∆ênkit…î, EIA kana ∆ênkit…î", "Listening… speak now": "∆êny…îrr…îta… ∆êny…îrr…îta", "Voice language": "∆ênkutuk …î…î ∆êny…îrr…îta",
-  
+
     // ---------------- Sign in / register / reset ----------------
     "Administrator sign in": "∆êny…îrr…îta …î…î ∆êl…î…ît…îl…îkani", "Administrator": "∆êl…î…ît…îl…îkani",
     "Mineral miner": "∆êl…î…ît…îl…îkani …î…î ∆ênkaji", "Mineral Miner": "∆êl…î…ît…îl…îkani …î…î ∆ênkaji",
@@ -210,14 +264,14 @@ export default {
     "Professional qualifications": "∆êny…îrr…îta …î…î ∆êl…î…ît…îl…îkani", "Areas of expertise": "∆ênkaji …î…î ∆êny…îrr…îta", "Years of experience": "∆êny…îrr…îta …î…î ∆êny…îrr…îta",
     "Institution or university": "Sukulu kana yunivesiti", "Course or discipline": "Kosi kana ∆ênkutuk", "Research interests": "∆ênkaji …î…î ∆êny…îrr…îta",
     "County or location": "Kaunti kana ∆ênkaji", "Phone number (optional, for password reset)": "Namba ya simu (∆êny…îrr…îta, kwa ∆êny…îrr…îta ∆êny…îrr…îta)",
-  
+
     // ---------------- Landing page (old text kept; both with and without the final full stop) ----------------
     "Responsible Mineral Extraction and Environmental Protection Platform": "Jukwaa ya ∆ênkutuk ∆ênkaji kwa ∆ênkit…î na ∆ênk…îp…în ∆ênk…îp…în",
     "An intelligent platform connecting miners, environmental experts and researchers to promote safe, sustainable and responsible extraction of the earth's valuable minerals and materials": "Jukwaa ya ∆êny…îrr…îta ∆êny…îrr…îta ∆êl…î…ît…îl…îkani, ∆êl…î…ît…îl…îkani …î…î ∆ênk…îp…în na ∆êny…îrr…îta kwa ∆êny…îrr…îta ∆ênkutuk kwa ∆ênkit…î, kwa mbele na kwa ∆ênkit…î ∆ênkaji na ∆ênkaji …î…î th…õ ∆êny…îrr…îta",
     "An intelligent platform connecting miners, environmental experts and researchers to promote safe, sustainable and responsible extraction of the earth's valuable minerals and materials.": "Jukwaa ya ∆êny…îrr…îta ∆êny…îrr…îta ∆êl…î…ît…îl…îkani, ∆êl…î…ît…îl…îkani …î…î ∆ênk…îp…în na ∆êny…îrr…îta kwa ∆êny…îrr…îta ∆ênkutuk kwa ∆ênkit…î, kwa mbele na kwa ∆ênkit…î ∆ênkaji na ∆ênkaji …î…î th…õ ∆êny…îrr…îta.",
     "Consult before you mine. Protect lives. Protect the environment.": "∆êny…îrr…îta mbee wa ∆ênkutuk. ∆ênkaji ∆êny…îrr…îta. ∆ênkaji ∆ênk…îp…în.",
     "Get started": "∆êny…îrr…îta",
-  
+
     // ---------------- Landing page (new design) ----------------
     "How It Works": "∆êny…îrr…îta …î…î ∆êny…îrr…îta", "Resources": "∆ênkaji", "About": "∆êny…îrr…îta", "Contact": "∆ênk…îp…în", "Menu": "Menyu",
     "Responsible mining platform for Kenya": "Jukwaa ya ∆ênkutuk kwa ∆ênkit…î ya Kenya",

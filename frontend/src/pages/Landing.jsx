@@ -4,7 +4,6 @@ import { LanguageSwitcher, useI18n } from "../lib/i18n.jsx";
 
 const HERO_IMAGES = ["/images/hero-1.jpg", "/images/hero-3.jpg", "/images/hero-2.webp", "/images/hero-4.png", "/images/expert-bg.jpg"];
 
-/* Fill these in and they appear in the footer. Empty ones are hidden. */
 const CONTACT = {
   email: "novietech160@gmail.com",
   phone: "+254707029633",
@@ -17,6 +16,7 @@ const PORTAL_CARDS = [
   { k: "miner", icon: "tool", title: "Mineral Miner", desc: "Safety, permits and responsible mining." },
   { k: "researcher", icon: "grad", title: "Student / Researcher", desc: "Research library, learning and discussions." },
   { k: "expert", icon: "expert", title: "Environmental Expert", desc: "Professional profile and consultations." },
+  { k: "investor", icon: "briefcase", title: "Investor", desc: "Track mining investments, compliance and ESG performance." },
 ];
 
 const FEATURES = [
@@ -49,7 +49,6 @@ const LINKS = [
   ["State Department for Mining", "https://www.mining.go.ke"],
 ];
 
-/* ---------------------------------------------------------------- ICONS */
 const ICONS = {
   chat: ["M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"],
   doc: ["M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z", "M14 2v6h6", "M16 13H8", "M16 17H8", "M10 9H8"],
@@ -58,6 +57,7 @@ const ICONS = {
   grad: ["M22 10 12 5 2 10l10 5z", "M6 12v5c3 2 9 2 12 0v-5"],
   pin: ["M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z", "M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"],
   tool: ["M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"],
+  briefcase: ["M4 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z", "M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2", "M2 13h20"],
   whatsapp: ["M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"],
 };
 const Icon = ({ name, className = "h-6 w-6" }) => (
@@ -66,7 +66,6 @@ const Icon = ({ name, className = "h-6 w-6" }) => (
   </svg>
 );
 
-/* ----------------------------------------------------------------- PAGE */
 export default function Landing() {
   const { t } = useI18n();
   const navigate = useNavigate();
@@ -76,7 +75,6 @@ export default function Landing() {
   const reduce = typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const [slide, setSlide] = useState(0);
 
-  // Hidden shortcut: Ctrl + S (Cmd + S on Mac) opens the administrator sign in
   useEffect(() => {
     const onKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); navigate("/auth/admin"); }
@@ -85,7 +83,6 @@ export default function Landing() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [navigate]);
 
-  // Image slideshow — automatic, 3 seconds per slide, NO dots
   useEffect(() => {
     if (reduce) return undefined;
     const id = setInterval(() => setSlide((s) => (s + 1) % HERO_IMAGES.length), 3000);
@@ -113,7 +110,6 @@ export default function Landing() {
         @media (prefers-reduced-motion: reduce) { .kb, .rise { animation: none; } }
       `}</style>
 
-      {/* ============================ 01 NAVIGATION ============================ */}
       <nav aria-label="Main" className={`sticky top-0 z-40 transition-colors duration-300 ${scrolled || menu ? "bg-[#071a10]/95 shadow-lg shadow-black/40 backdrop-blur" : "bg-gradient-to-b from-black/60 to-transparent"}`}>
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
           <a href="#top" onClick={go("top")} className="shrink-0">
@@ -142,7 +138,6 @@ export default function Landing() {
         )}
       </nav>
 
-      {/* ============================== 02 HERO =============================== */}
       <header id="top" className="relative -mt-16 flex min-h-[85vh] items-center overflow-hidden bg-[#0a2416]">
         {HERO_IMAGES.map((src, i) => (
           <div key={src} aria-hidden="true"
@@ -168,10 +163,9 @@ export default function Landing() {
       </header>
 
       <main>
-        {/* ========================= 03 LOGIN PORTALS ========================= */}
         <section id="portals" aria-labelledby="portals-h" className="relative z-20 -mt-24 scroll-mt-20 px-4 pb-12 sm:px-6">
           <h2 id="portals-h" className="sr-only">{t("Choose your portal")}</h2>
-          <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-3">
+          <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {PORTAL_CARDS.map((c) => (
               <Link key={c.k} to={`/auth/${c.k}`}
                     className="group rounded-2xl border border-[#d4a373]/40 bg-[#0c2a1b]/95 p-6 shadow-2xl shadow-black/50 backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:border-goldhi focus-visible:outline focus-visible:outline-2 focus-visible:outline-goldhi">
@@ -184,7 +178,6 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* ======================= 04 WHAT MADINIX OFFERS ======================= */}
         <section id="resources" className="scroll-mt-16 px-4 py-16 sm:px-6 sm:py-24">
           <div className="mx-auto max-w-6xl">
             <h2 className={h2}>{t("What MADINIX offers")}</h2>
@@ -202,7 +195,6 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* ========================== 05 HOW IT WORKS ========================== */}
         <section id="how" className="scroll-mt-16 bg-[#0c2a1b] px-4 py-16 sm:px-6 sm:py-24">
           <div className="mx-auto max-w-6xl">
             <h2 className={h2}>{t("How MADINIX works")}</h2>
@@ -219,7 +211,6 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* ===================== 06 TRUST AND COMMUNITY ===================== */}
         <section id="about" className="relative scroll-mt-16 overflow-hidden px-4 py-16 sm:px-6 sm:py-24">
           <div aria-hidden="true" className="absolute inset-0 bg-cover bg-center opacity-20" style={{ backgroundImage: `url(${HERO_IMAGES[1]})` }} />
           <div aria-hidden="true" className="absolute inset-0 bg-[#071a10]/80" />
@@ -244,7 +235,6 @@ export default function Landing() {
         </section>
       </main>
 
-      {/* ============================== 07 FOOTER ============================== */}
       <footer id="contact" className="scroll-mt-16 border-t border-goldhi/30 bg-[#050f09] px-4 py-12 pb-24 sm:px-6 sm:py-14 sm:pb-14">
         <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-4">
           <div className="md:col-span-1">
@@ -284,14 +274,8 @@ export default function Landing() {
         <p className="mx-auto mt-10 max-w-6xl border-t border-white/10 pt-6 text-sm text-[#a99a82]">© {new Date().getFullYear()} MADINIX. {t("All rights reserved.")}</p>
       </footer>
 
-      {/* ===================== FLOATING WHATSAPP SUPPORT ===================== */}
-      <a
-        href="https://wa.me/254707029633"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={t("Chat with MADINIX support on WhatsApp")}
-        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-2xl shadow-black/50 ring-2 ring-white/20 transition hover:-translate-y-1 hover:bg-[#1ebe5b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-      >
+      <a href="https://wa.me/254707029633" target="_blank" rel="noopener noreferrer" aria-label={t("Chat with MADINIX support on WhatsApp")}
+         className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-2xl shadow-black/50 ring-2 ring-white/20 transition hover:-translate-y-1 hover:bg-[#1ebe5b]">
         <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor" aria-hidden="true">
           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
         </svg>

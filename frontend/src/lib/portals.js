@@ -36,5 +36,20 @@ export const PORTALS = {
       "Mining Regional Offices", "Community Stories", "Map",
           "Share Your Story", "Research Discussions", "Environmental Education", "WhatsApp"],
   },
+  investor: {
+    path: "investor", label: "Investor", blurb: "Track mining investments, compliance and ESG performance.",
+    idLabel: "Email address", idType: "text", bg: "/images/investor-bg.jpg",
+    register: [
+      ["full_name", "Full name", "text", true], ["email", "Email address", "email", true],
+      ["organisation", "Organisation or company", "text", false],
+      ["investor_type", "Investor type (local or international)", "text", false],
+      ["country", "Country or county", "text", false],
+      ["phone", "Phone number (optional, for password reset)", "tel", false],
+    ],
+    nav: ["Home", "My Investments", "ESG & Compliance", "Map", "EIA Experts",
+          "Environmental Regulations", "Mining Education", "Suggest a Law",
+          "NEMA County Offices", "Mining Regional Offices",
+          "Community Stories", "Contact and Support", "WhatsApp"],
+  },
   admin: { path: "admin", label: "Administrator", blurb: "", idLabel: "Admin email", idType: "text", bg: "/images/expert-bg.jpg", register: [], nav: [] },
 };

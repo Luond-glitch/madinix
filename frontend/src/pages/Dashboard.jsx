@@ -18,12 +18,16 @@ import ExpertDirectory from "../components/ExpertDirectory.jsx";
 import { useAuth } from "../lib/auth.jsx";
 import { PORTALS } from "../lib/portals.js";
 import WhatsApp from "../components/WhatsApp.jsx";
-import SuggestLaw from "../components/SuggestLaw.jsx";                
-import LogoutFeedback from "../components/LogoutFeedback.jsx";        
-import { hasRated } from "../lib/community.js";                       
-import NemaOffices from "../components/NemaOffices.jsx";              
-import MiningOffices from "../components/MiningOffices.jsx";          
-import FloatingChat from "../components/FloatingChat.jsx"; // NEW IMPORT
+import SuggestLaw from "../components/SuggestLaw.jsx";
+import LogoutFeedback from "../components/LogoutFeedback.jsx";
+import { hasRated } from "../lib/community.js";
+import NemaOffices from "../components/NemaOffices.jsx";
+import MiningOffices from "../components/MiningOffices.jsx";
+import FloatingChat from "../components/FloatingChat.jsx";
+
+// NEW investor components
+import InvestorInvestments from "../components/InvestorInvestments.jsx";
+import InvestorESG from "../components/InvestorESG.jsx";
 
 const VIEW = {
   "Reports and Records": "reports", "Self-Assessment": "checklist", "Rehabilitation Log": "rehab",
@@ -36,15 +40,20 @@ const VIEW = {
   "Environmental Regulations": "regs", "Mining Safety": "safety", "Environmental Protection": "environment",
   "Environmental and Mining Authorities": "sites", Authorities: "sites", "Professional Resources": "sites",
   WhatsApp: "whatsapp",
-  "Suggest a Law": "suggest",                                   
-  "NEMA County Offices": "nema",                                
-  "Mining Regional Offices": "miningOffices",                   
-  "Mining Infrastructure": "infra",                             // NEW
+  "Suggest a Law": "suggest",
+  "NEMA County Offices": "nema",
+  "Mining Regional Offices": "miningOffices",
+  "Mining Infrastructure": "infra",
+  // NEW investor views
+  "My Investments": "investments",
+  "ESG & Compliance": "esg",
 };
 
 const STATUS = {
-  pending: ["Pending verification", "bg-white/20 text-goldhi"], verified: ["Active", "bg-gradient-to-b from-goldhi to-gold text-canopy"],
-  rejected: ["Verification rejected", "bg-red-200 text-red-900"], suspended: ["Suspended", "bg-red-700 text-white"],
+  pending: ["Pending verification", "bg-white/20 text-goldhi"],
+  verified: ["Active", "bg-gradient-to-b from-goldhi to-gold text-canopy"],
+  rejected: ["Verification rejected", "bg-red-200 text-red-900"],
+  suspended: ["Suspended", "bg-red-700 text-white"],
 };
 
 export default function Dashboard({ portal }) {
@@ -53,9 +62,9 @@ export default function Dashboard({ portal }) {
   const [view, setView] = useState("home"); const [menu, setMenu] = useState(false);
   const [mobileNav, setMobileNav] = useState(false);
   const [q, setQ] = useState(""); const [sq, setSq] = useState("");
-  const [target, setTarget] = useState(null); 
-  const [seed, setSeed] = useState(null);                              // FIXED: Topics used setSeed but it was not defined
-  const [askFeedback, setAskFeedback] = useState(false);              
+  const [target, setTarget] = useState(null);
+  const [seed, setSeed] = useState(null);
+  const [askFeedback, setAskFeedback] = useState(false);
 
   const name = user.fullName || user.username;
   const st = user.verification && STATUS[user.verification];
@@ -69,7 +78,7 @@ export default function Dashboard({ portal }) {
   return (
     <Backdrop src={cfg.bg} tint={0.22}>
       <div className="flex h-screen overflow-hidden">
-        
+
         {/* SIDEBAR */}
         <aside className={`fixed inset-y-0 left-0 z-50 w-64 transform border-r border-gold/30 bg-canopy/95 backdrop-blur shadow-2xl transition-transform duration-300 ease-in-out md:relative md:translate-x-0 flex flex-col ${mobileNav ? "translate-x-0" : "-translate-x-full"}`}>
           <div className="flex shrink-0 items-center justify-between p-5 border-b border-gold/20">
@@ -83,7 +92,7 @@ export default function Dashboard({ portal }) {
 
           <nav aria-label="Portal" className="gold-scroll flex-1 overflow-y-auto p-3 space-y-1">
             {cfg.nav.map((item) => {
-              const v = item === "My Profile" && portal !== "expert" ? undefined : item === "My Profile" ? "profile" : VIEW[item];
+              const v = item === "My Profile" ? "profile" : VIEW[item];
               const on = v && !(locked && v !== "home" && v !== "profile");
               return (
                 <div key={item}>
@@ -112,7 +121,7 @@ export default function Dashboard({ portal }) {
         <div className="flex-1 flex flex-col min-w-0 h-full">
           <header className="shrink-0 z-30 border-b border-gold/30 bg-canopy/90 shadow-lg shadow-black/30 backdrop-blur">
             <div className="flex items-center gap-3 px-4 py-2.5">
-              
+
               <button className="md:hidden p-2 text-white/80 hover:text-white" onClick={() => setMobileNav(true)}>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
               </button>
@@ -144,10 +153,8 @@ export default function Dashboard({ portal }) {
             <div className="mx-auto w-full max-w-7xl">
               {view === "discuss" && <Discussions />}
               {view === "library" && <ResearchLibrary />}
-              {view === "topics" && <Topics ask={(q) => setSeed(q)} />}   {/* FIXED: no longer calls undefined setSeed / the removed chat view */}
-              
-              {/* CHAT IS NO LONGER RENDERED AS A MAIN VIEW */}
-              
+              {view === "topics" && <Topics ask={(q) => setSeed(q)} />}
+
               {view === "experts" && <ExpertDirectory onRequest={(e) => { setTarget(e); setView("requests"); }} />}
               {view === "requests" && <MinerRequests target={target} clearTarget={() => setTarget(null)} />}
               {view === "open" && <ExpertOpen />}
@@ -166,20 +173,25 @@ export default function Dashboard({ portal }) {
               {view === "profile" && <ExpertProfile />}
               {view === "regs" && <Library kind="regulations" />}
               {view === "sites" && <Library kind="sites" />}
-              {view === "infra" && <Library kind="infrastructure" />}   {/* NEW */}
+              {view === "infra" && <Library kind="infrastructure" />}
               {view === "whatsapp" && <WhatsApp />}
               {view === "suggest" && !locked && <SuggestLaw />}
               {view === "nema" && <NemaOffices />}
               {view === "miningOffices" && <MiningOffices />}
+
+              {/* NEW investor views */}
+              {view === "investments" && <InvestorInvestments />}
+              {view === "esg" && <InvestorESG />}
 
               {view === "home" && (
                 <section className="panel pop">
                   <h1 className="font-display text-3xl font-extrabold text-goldhi shadow-text sm:text-4xl">{t("Welcome")}, {name}</h1>
                   {st && <p className={`mt-3 inline-block rounded-full px-3 py-1 text-sm font-bold ${st[1]}`}>{t("Account status")}: {t(st[0])}</p>}
                   <p className="mt-3 max-w-2xl text-lg text-white">
-                    {portal === "miner" && t("Your EIA licence from NEMA comes first, before your mining licence. Use the AI assistant for guidance and EIA Experts to find a verified professional.")}   {/* CHANGED */}
+                    {portal === "miner" && t("Your EIA licence from NEMA comes first, before your mining licence. Use the AI assistant for guidance and EIA Experts to find a verified professional.")}
                     {portal === "expert" && t(user.verification === "verified" ? "Your account is Active and your profile is visible to miners." : "Your EIA licence is awaiting review by the administrator. Your profile stays hidden from miners until you are approved.")}
                     {portal === "researcher" && t("Use the AI Research Assistant to explore mining and environmental topics. The library and discussions come next.")}
+                    {portal === "investor" && t("Track your mining investments, compliance and ESG performance.")}
                   </p>
                   {!locked && (
                     <div className="mt-5 flex flex-wrap gap-3">
@@ -200,9 +212,7 @@ export default function Dashboard({ portal }) {
         </div>
       </div>
 
-      {/* Floating AI Chat Widget (seed = topic chosen on the Mining Topics page) */}
       <FloatingChat portal={portal} setView={setView} seed={seed} />
-
       <LogoutFeedback open={askFeedback} portal={portal} onDone={logout} />
     </Backdrop>
   );

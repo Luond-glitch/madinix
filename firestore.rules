@@ -16,7 +16,7 @@ service cloud.firestore {
       return signedIn()
         && exists(/databases/$(database)/documents/users/$(uid()))
         && userOf(uid()).active == true
-        && userOf(uid()).role in ['miner', 'expert', 'researcher'];
+        && userOf(uid()).role in ['miner', 'expert', 'researcher', 'investor'];
     }
     function hasRole(r) {
       return isMember() && userOf(uid()).role == r;
@@ -70,15 +70,22 @@ service cloud.firestore {
       allow read: if signedIn() && (uid() == id || isAdmin());
       allow create: if signedIn()
         && uid() == id
-        && request.resource.data.role in ['miner', 'expert', 'researcher']
+        && request.resource.data.role in ['miner', 'expert', 'researcher', 'investor']
         && request.resource.data.active == true
         && request.resource.data.createdAt == request.time
-        && request.resource.data.keys().hasOnly(['role','username','fullName','email','phone','language','active','createdAt','institution','discipline','interests','county']);
+        && request.resource.data.keys().hasOnly([
+          'role','username','fullName','email','phone','language','active','createdAt',
+          'institution','discipline','interests','county',
+          'organisation','investor_type','country'
+        ]);
       allow update: if signedIn()
         && uid() == id
         && request.resource.data.role == resource.data.role
         && request.resource.data.active == resource.data.active
-        && onlyChanges(['fullName','phone','language','institution','discipline','interests','county']);
+        && onlyChanges([
+          'fullName','phone','language','institution','discipline','interests','county',
+          'organisation','investor_type','country'
+        ]);
       allow update: if isAdmin() && onlyChanges(['active']);
       allow delete: if signedIn() && uid() == id && request.time < resource.data.createdAt + duration.value(5, 'm');
     }
@@ -285,13 +292,8 @@ service cloud.firestore {
     // 10. PUBLIC MAP POINTS
     // ==================================================
     match /map_points/{id} {
-      // ANY SIGNED-IN USER CAN READ (This makes the points visible to everyone)
       allow read: if signedIn();
-      
-      // Only admins can create (by approving a private point) or delete (when resolved).
       allow create, delete: if isAdmin();
-      
-      // Admins can update (e.g., change status).
       allow update: if isAdmin();
     }
 
@@ -299,10 +301,7 @@ service cloud.firestore {
     // 11. PRIVATE MAP POINTS
     // ==================================================
     match /map_points_private/{id} {
-      // Users see their own, Admins see all.
       allow read: if signedIn() && (resource.data.ownerId == uid() || isAdmin());
-
-      // Users can submit new points (status must be pending).
       allow create: if isMember()
         && request.resource.data.ownerId == uid()
         && request.resource.data.status == 'pending'
@@ -314,8 +313,6 @@ service cloud.firestore {
         && request.resource.data.lon <= 42.0
         && request.resource.data.createdAt == request.time
         && request.resource.data.keys().hasOnly(['ownerId','kind','title','description','lat','lon','status','createdAt']);
-
-      // ONLY ADMINS CAN APPROVE (update status to approved) or DELETE
       allow update: if isAdmin() && onlyChanges(['status']);
       allow delete: if isAdmin();
     }
@@ -348,7 +345,7 @@ service cloud.firestore {
     // ==================================================
     match /notifications/{id} {
       allow read: if signedIn() && resource.data.userId == uid();
-      allow create: if signedIn() 
+      allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['userId','text','read','createdAt'])
         && request.resource.data.read == false
         && request.resource.data.createdAt == request.time;
@@ -418,6 +415,23 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['rating','message','portal','userId','userName','autoReply','read','createdAt']);
       allow update: if isAdmin() && onlyChanges(['read']);
     }
+    // ==================================================
+// 21. INVESTMENTS (Investor-owned projects)
+// ==================================================
+   match /investments/{id} {
+  allow read: if signedIn() && (resource.data.ownerId == uid() || isAdmin());
+  allow create: if hasRole('investor')
+    && request.resource.data.ownerId == uid()
+    && request.resource.data.createdAt == request.time
+    && request.resource.data.keys().hasOnly([
+      'ownerId','projectName','mineral','location','lat','lon',
+      'stage','investedAmount','currency','createdAt','updatedAt'
+    ]);
+  allow update: if signedIn() && resource.data.ownerId == uid()
+    && onlyChanges(['projectName','mineral','location','lat','lon','stage','investedAmount','currency','updatedAt']);
+  allow update: if isAdmin();
+  allow delete: if isAdmin() || (signedIn() && resource.data.ownerId == uid());
+}
 
     // ==================================================
     // 20. APPROVED ADDITIONS FOR THE LIBRARY

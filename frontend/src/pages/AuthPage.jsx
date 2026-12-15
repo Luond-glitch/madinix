@@ -30,10 +30,13 @@ function PasswordField({ id, label, value, onChange, autoComplete }) {
   );
 }
 
+const GOOGLE_PORTS = ["researcher", "investor"];
+
 export default function AuthPage() {
   const { portal } = useParams();
   const cfg = PORTALS[portal];
-  const { user, login, register, sendEmailReset } = useAuth(); const { t } = useI18n(); const nav = useNavigate();
+  const { user, login, register, sendEmailReset, loginWithGoogle } = useAuth();
+  const { t } = useI18n(); const nav = useNavigate();
   const [mode, setMode] = useState("login"); const [f, setF] = useState({}); const [remember, setRemember] = useState(false);
   const [busy, setBusy] = useState(false); const [msg, setMsg] = useState({ type: "", text: "" });
   const [forgot, setForgot] = useState(false); const [ch, setCh] = useState(portal === "miner" ? "phone" : "email");
@@ -41,24 +44,27 @@ export default function AuthPage() {
   if (!cfg) return <Navigate to="/" replace />;
   if (user && user.role === portal) return <Navigate to={`/${portal}`} replace />;
   const isAdmin = portal === "admin";
+  const googleAllowed = GOOGLE_PORTS.includes(portal);
   const set = (k) => (v) => setF((s) => ({ ...s, [k]: v }));
   const run = async (fn) => { setBusy(true); setMsg({ type: "", text: "" }); try { await fn(); } catch (e) { setMsg({ type: "error", text: authMessage(e, portal) }); } finally { setBusy(false); } };
 
   const submit = (e) => {
     e.preventDefault();
     run(async () => {
-      if (forgot) {   // email reset (phone reset has its own form)
-        await sendEmailReset(f.rv).catch((e) => { if (e.code === "auth/network-request-failed") throw e; });   // same reply whether or not the account exists
+      if (forgot) {
+        await sendEmailReset(f.rv).catch((e) => { if (e.code === "auth/network-request-failed") throw e; });
         return setMsg({ type: "ok", text: "If an account matches, a reset link has been sent. Check your inbox and spam folder." });
       }
       if (mode === "login") { await login(portal, f.identifier || "", f.password || "", remember); return nav(`/${portal}`); }
       const bad = pwProblem(f.password || "", portal); if (bad) throw new Error(bad);
       if (f.password !== f.confirm_password) throw new Error("Passwords do not match.");
       if (portal === "miner" && !USERNAME_OK.test(f.username || "")) throw new Error("Username: 3 to 40 letters, numbers, dots or underscores.");
-      if ((portal !== "researcher" || f.phone) && !phoneOk(f.phone || "")) throw new Error("Enter a valid phone number, for example 0712345678.");
+      if ((portal !== "researcher" && portal !== "investor" || f.phone) && !phoneOk(f.phone || "")) throw new Error("Enter a valid phone number, for example 0712345678.");
       await register(portal, f); nav(`/${portal}`);
     });
   };
+
+  const googleLogin = () => run(async () => { await loginWithGoogle(portal); nav(`/${portal}`); });
 
   return (
     <Backdrop src={cfg.bg} tint={0.25}>
@@ -107,6 +113,30 @@ export default function AuthPage() {
             {!(forgot && ch === "phone") && <button className="btn btn-green w-full" disabled={busy}>{busy ? t("Please wait…") : forgot ? t("Send reset link") : mode === "login" ? t("Sign in") : t("Create account")}</button>}
             {forgot && <button type="button" onClick={() => { setForgot(false); setMsg({}); setF({}); }} className="glow w-full text-sm font-semibold text-goldhi">{t("Back to sign in")}</button>}
           </form>
+
+          {!forgot && googleAllowed && (
+            <>
+              <div className="my-4 flex items-center gap-3 text-xs text-white/60">
+                <span className="h-px flex-1 bg-white/20" />
+                {t("or")}
+                <span className="h-px flex-1 bg-white/20" />
+              </div>
+              <button
+                type="button"
+                onClick={googleLogin}
+                disabled={busy}
+                className="flex w-full items-center justify-center gap-3 rounded-lg border border-white/30 bg-white px-4 py-2.5 font-semibold text-gray-800 transition hover:bg-gray-100 disabled:opacity-60"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/>
+                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/>
+                  <path fill="#FBBC05" d="M5.84 14.1A6.6 6.6 0 0 1 5.5 12c0-.73.13-1.44.34-2.1V7.06H2.18A11 11 0 0 0 1 12c0 1.77.42 3.45 1.18 4.94l3.66-2.84z"/>
+                  <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/>
+                </svg>
+                {t("Continue with Google")}
+              </button>
+            </>
+          )}
         </section>
       </div></div>
     </Backdrop>

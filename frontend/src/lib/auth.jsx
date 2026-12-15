@@ -1,6 +1,9 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { browserLocalPersistence, browserSessionPersistence, createUserWithEmailAndPassword, deleteUser, onAuthStateChanged, sendPasswordResetEmail,
-  setPersistence, signInWithEmailAndPassword, signOut } from "firebase/auth";
+import {
+  browserLocalPersistence, browserSessionPersistence, createUserWithEmailAndPassword,
+  deleteUser, onAuthStateChanged, sendPasswordResetEmail, setPersistence,
+  signInWithEmailAndPassword, signOut, GoogleAuthProvider, signInWithPopup
+} from "firebase/auth";
 import { deleteDoc, doc, getDoc, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
 import { auth, db } from "./firebase.js";
 import { minerEmail, normalizePhone, toFirebasePw } from "./pw.js";
@@ -17,17 +20,19 @@ export function authMessage(e, portal) {
   if (c === "auth/user-disabled") return "This account has been deactivated. Contact support.";
   if (c === "auth/network-request-failed") return "Cannot reach the server. Check your internet connection.";
   if (c === "auth/operation-not-allowed") return "This sign-in method is not turned on in Firebase yet (Authentication > Sign-in method).";
+  if (c === "auth/popup-closed-by-user") return "Google sign-in was cancelled.";
+  if (c === "auth/popup-blocked") return "Your browser blocked the Google popup. Allow popups and try again.";
   if (c === "permission-denied") return "That was not allowed. Check your details and try again.";
   return e?.message || "Something went wrong. Try again.";
 }
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(undefined);   // undefined = still checking, null = signed out
+  const [user, setUser] = useState(undefined);
+
   useEffect(() => {
     let offUser = () => {}, offExpert = () => {}, timer;
     const offAuth = onAuthStateChanged(auth, (fb) => {
       offUser(); offExpert(); clearTimeout(timer);
-      // a temporary phone-verification user (used only for password reset by phone) is not a signed-in member
       if (!fb || fb.providerData.some((p) => p.providerId === "phone")) { setUser(null); return; }
       let u = null, ex = null, watching = false;
       const push = () => {
@@ -39,10 +44,13 @@ export function AuthProvider({ children }) {
         u = s.exists() ? s.data() : null;
         if (!u) return;
         clearTimeout(timer);
-        if (u.role === "expert" && !watching) { watching = true; offExpert = onSnapshot(doc(db, "experts", fb.uid), (x) => { ex = x.exists() ? x.data() : null; push(); }); }
+        if (u.role === "expert" && !watching) {
+          watching = true;
+          offExpert = onSnapshot(doc(db, "experts", fb.uid), (x) => { ex = x.exists() ? x.data() : null; push(); });
+        }
         push();
       }, () => setUser(null));
-      timer = setTimeout(() => { if (!u) { signOut(auth); setUser(null); } }, 8000);   // signed in but no profile document: do not hang
+      timer = setTimeout(() => { if (!u) { signOut(auth); setUser(null); } }, 8000);
     });
     return () => { offAuth(); offUser(); offExpert(); clearTimeout(timer); };
   }, []);
@@ -52,8 +60,41 @@ export function AuthProvider({ children }) {
     const email = portal === "miner" ? minerEmail(identifier) : identifier.trim();
     const cred = await signInWithEmailAndPassword(auth, email, toFirebasePw(password));
     const snap = await getDoc(doc(db, "users", cred.user.uid));
-    if (!snap.exists() || snap.data().role !== portal) { await signOut(auth); throw new Error(MISMATCH); }   // right password, wrong portal
+    if (!snap.exists() || snap.data().role !== portal) { await signOut(auth); throw new Error(MISMATCH); }
     if (snap.data().active === false) { await signOut(auth); throw new Error("This account has been deactivated. Contact support."); }
+  };
+
+  const loginWithGoogle = async (portal) => {
+    if (!["researcher", "investor"].includes(portal)) {
+      throw new Error("Google sign-in is only available for researcher and investor accounts.");
+    }
+    const provider = new GoogleAuthProvider();
+    provider.addScope("email");
+    provider.addScope("profile");
+    const cred = await signInWithPopup(auth, provider);
+    const uid = cred.user.uid;
+    const snap = await getDoc(doc(db, "users", uid));
+
+    if (!snap.exists()) {
+      await setDoc(doc(db, "users", uid), {
+        role: portal,
+        fullName: cred.user.displayName || "",
+        email: cred.user.email || "",
+        active: true,
+        language: "en",
+        createdAt: serverTimestamp(),
+      });
+    } else {
+      const data = snap.data();
+      if (data.role !== portal) {
+        await signOut(auth);
+        throw new Error("This Google account is registered for a different portal.");
+      }
+      if (data.active === false) {
+        await signOut(auth);
+        throw new Error("This account has been deactivated. Contact support.");
+      }
+    }
   };
 
   const register = async (portal, f) => {
@@ -68,18 +109,27 @@ export function AuthProvider({ children }) {
         const p = { institution: f.institution, discipline: f.discipline, interests: f.interests, county: f.county };
         await setDoc(doc(db, "users", uid), { ...base, role: "researcher", fullName: f.full_name.trim(), email, ...(phone ? { phone } : {}), ...Object.fromEntries(Object.entries(p).filter(([, v]) => v)) });
       }
+      if (portal === "investor") {
+        const p = { organisation: f.organisation, investor_type: f.investor_type, country: f.country };
+        await setDoc(doc(db, "users", uid), { ...base, role: "investor", fullName: f.full_name.trim(), email, ...(phone ? { phone } : {}), ...Object.fromEntries(Object.entries(p).filter(([, v]) => v)) });
+      }
       if (portal === "expert") {
         await setDoc(doc(db, "users", uid), { ...base, role: "expert", fullName: f.full_name.trim(), email, phone });
         try { await setDoc(doc(db, "licences", f.eia_licence_no.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-")), { uid, createdAt: serverTimestamp() }); }
         catch { await undo(); throw new Error("That EIA licence number is already registered."); }
         await setDoc(doc(db, "experts", uid), { name: f.full_name.trim(), firm: f.firm_name || "", location: f.location.trim(), county: f.county.trim(), licence: f.eia_licence_no.trim(),
           qualifications: f.qualifications || "", expertise: f.expertise || "", years: f.years_experience ? Number(f.years_experience) : null, bio: "", availability: "available",
-          services: [], whatsapp: false, verification: "pending", ratingSum: 0, ratingCount: 0, createdAt: serverTimestamp() });   // stays "pending" until an administrator verifies the licence
+          services: [], whatsapp: false, verification: "pending", ratingSum: 0, ratingCount: 0, createdAt: serverTimestamp() });
       }
     } catch (e) { if (portal !== "expert" || !String(e.message).includes("licence")) await undo(); throw e; }
   };
 
-  const sendEmailReset = (email) => sendPasswordResetEmail(auth, email.trim());   // Firebase sends the email; the reply is the same whether or not the account exists
+  const sendEmailReset = (email) => sendPasswordResetEmail(auth, email.trim());
   const logout = () => signOut(auth);
-  return <Ctx.Provider value={{ user, login, register, logout, sendEmailReset }}>{children}</Ctx.Provider>;
+
+  return (
+    <Ctx.Provider value={{ user, login, register, logout, sendEmailReset, loginWithGoogle }}>
+      {children}
+    </Ctx.Provider>
+  );
 }

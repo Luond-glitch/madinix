@@ -15,7 +15,61 @@ export default {
     "Mining Topics": "Ebiro bya Gwetimba", "Research Library": "Maktaba ya Gwetia", "Research Discussions": "Ebiro bya Gwetia",
     "Environmental Education": "Egetia kya Ebiũmba",
     "Responsible Mining": "Gwetimba kwa Obokuri", "Responsible  Mining": "Gwetimba kwa Obokuri",
-  
+    "My Investments": "Uwekezaji Bwane", "ESG & Compliance": "ESG n'Okhurumirira Chik",
+
+    // ---------------- NEW: Investor portal ----------------
+    "Investor": "Mwekezaji",
+    "Investor type (local or international)": "Aina ya mwekezaji (wa mu Kenya kana wa nje)",
+    "Organisation or company": "Shirika kana kampuni",
+    "Country or county": "Nchi kana kaunti",
+    "Track mining investments, compliance and ESG performance.": "Fuatilia uwekezaji wa madini, utiifu na utendaji wa ESG.",
+    "Track your mining investments, their compliance status and ESG performance.": "Fuatilia uwekezaji wako wa madini, hali yao ya utiifu na utendaji wa ESG.",
+    "Active projects": "Miradi inayoendelea",
+    "Total invested": "Jumla iliyowekezwa",
+    "Compliant": "Inayotii",
+    "No investments yet. Add your first project to begin tracking.": "Bado hakuna uwekezaji. Ongeza mradi wako wa kwanza ili kuanza kufuatilia.",
+    "Add investment": "Ongeza uwekezaji",
+    "Project name": "Jina la mradi",
+    "Mineral": "Madini",
+    "Location": "Eneo",
+    "Invested": "Iliyowekezwa",
+    "Invested amount": "Kiasi kilichowekezwa",
+    "Currency": "Sarafu",
+    "Latitude": "Latitudo",
+    "Longitude": "Longitudo",
+    "Coordinates": "Kuratibu",
+    "Stage": "Hatua",
+    "Preliminary": "Awali",
+    "In production": "Katika uzalishaji",
+    "Closed": "Imefungwa",
+    "Environmental, social and governance indicators for your mining investments.": "Viashiria vya mazingira, jamii na utawala kwa uwekezaji wako wa madini.",
+    "Project": "Mradi",
+    "EIA status": "Hali ya EIA",
+    "Reported incidents": "Matukio yaliyoripotiwa",
+    "Rehabilitation": "Urejeshaji",
+    "ESG score": "Alama ya ESG",
+    "How ESG is scored": "Jinsi ESG inavyopimwa",
+    "EIA licence status and renewal history.": "Hali ya leseni ya EIA na historia ya kuihuisha.",
+    "Community-reported environmental incidents within 5km on the MADINIX map.": "Matukio ya kimazingira yaliyoripotiwa na jamii katika eneo la kilomita 5 kwenye ramani ya MADINIX.",
+    "Rehabilitation records and restoration progress.": "Kumbukumbu za urejeshaji na maendeleo ya kurejesha.",
+    "Project stage (preliminary/suspended reduce score).": "Hatua ya mradi (awali/ilizimwa hupunguza alama).",
+    "No investments to evaluate yet.": "Bado hakuna uwekezaji wa kutathmini.",
+    "Valid": "Halali",
+    "Pending": "Inasubiri",
+    "Expired": "Imeisha muda",
+    "Not started": "Haijaanza",
+    "Community-reported environmental incidents on the MADINIX map.": "Matukio ya kimazingira yaliyoripotiwa na jamii kwenye ramani ya MADINIX.",
+    "Expert verification and compliance documentation.": "Uthibitisho wa wataalamu na nyaraka za utiifu.",
+
+    // ---------------- NEW: Google sign-in / AuthPage ----------------
+    "Continue with Google": "Endelea na Google",
+    "or": "kana",
+    "Google sign-in was cancelled.": "Kuingia na Google kumeghairiwa.",
+    "Your browser blocked the Google popup. Allow popups and try again.": "Kivinjari chako kimezuia kidirisha cha Google. Ruhusu vidirisha na ujaribu tena.",
+    "This Google account is registered for a different portal.": "Akaunti hii ya Google imesajiliwa kwa lango tofauti.",
+    "Google sign-in is only available for researcher and investor accounts.": "Kuingia na Google kunapatikana tu kwa akaunti za watafiti na wawekezaji.",
+    "That Google account is already in use.": "Akaunti hiyo ya Google tayari inatumika.",
+
     // ---------------- NEW: Offices & Maps ----------------
     "NEMA County Offices": "Ofisi cia Kaunti cia NEMA",
     "Mining Regional Offices": "Ofisi cia Mkoa cia Gwetimba",
@@ -175,7 +229,7 @@ export default {
     "Your account is Active and your profile is visible to miners.": "Akaunt yaku nĩ Eketũmĩka na profaili yaku yonekana kũrĩ abetimbi.",
     "Your EIA licence is awaiting review by the administrator. Your profile stays hidden from miners until you are approved.": "Leseni yaku ya EIA etĩtĩka kũrĩ omotavya. Profaili yaku ekala ehithĩtwe kũrĩ abetimbi mpa etĩkĩrĩka.",
     "Use the AI Research Assistant to explore mining and environmental topics. The library and discussions come next.": "Tũmĩra Omoteki wa AI wa Gwetia kũraria ebiro bya gwetimba na ebiũmba. Maktaba na ebiro bĩũka inyuma.",
-    
+
     // --- MISSING KEYS ADDED HERE (From the screenshot) ---
     "Your EIA licence from NEMA comes first, before your mining licence. Use the AI assistant for guidance and EIA Experts to find a verified professional.": "Leseni yaku ya EIA kuuma kũrĩ NEMA yĩũka mbee, mbee wa leseni yaku ya gwetimba. Tũmĩra omoteki wa AI kwa oboteki na Abamenyi ba EIA kwa kũrũa omomenyi otĩtĩkĩtwe.",
     "Know a law we're missing? Suggest it": "Omenyĩte e chik etatarĩ nayo? Tua",
@@ -185,7 +239,7 @@ export default {
 
     "Cannot reach the server. Check your internet connection.": "Etanyala kũfĩka server. Raria obotũngi bwaku bwa internet.",
     "Ask about mining, safety, EIA or the law": "Ria ebiro bya gwetimba, obokuri, EIA kana chik", "Listening… speak now": "Nĩũrĩkĩra… ria rĩu", "Voice language": "Ekiagera kya egetũmo",
-  
+
     // ---------------- Sign in / register / reset ----------------
     "Administrator sign in": "Ogotĩngĩ bwa omotavya", "Administrator": "Omotavya",
     "Mineral miner": "Omoetimbi wa Ebinyũ", "Mineral Miner": "Omoetimbi wa Ebinyũ",
@@ -210,14 +264,14 @@ export default {
     "Professional qualifications": "Egetia kya omomenyi", "Areas of expertise": "Ebivandũ by'egetia", "Years of experience": "Emiaka ya egetia",
     "Institution or university": "Sukulu kana yunivesiti", "Course or discipline": "Kosi kana ekiagera", "Research interests": "Ebinto bya gwetia",
     "County or location": "Kaunti kana ũvandũ", "Phone number (optional, for password reset)": "Namba ya simu (etĩtĩka, kwa kũgarũra egehitho)",
-  
+
     // ---------------- Landing page (old text kept; both with and without the final full stop) ----------------
     "Responsible Mineral Extraction and Environmental Protection Platform": "Jukwaa ya Gwetimba Ebinyũ kwa Obokuri na Gokurĩa Ebiũmba",
     "An intelligent platform connecting miners, environmental experts and researchers to promote safe, sustainable and responsible extraction of the earth's valuable minerals and materials": "Jukwaa ya egetia erĩtũnganĩtye abetimbi, abamenyi ba ebiũmba na abararia kwa kũteithia gwetimba kwa obokuri, kwa mbele na kwa obokuri ebinyũ na ebinto bya thĩ ebĩtĩtĩka",
     "An intelligent platform connecting miners, environmental experts and researchers to promote safe, sustainable and responsible extraction of the earth's valuable minerals and materials.": "Jukwaa ya egetia erĩtũnganĩtye abetimbi, abamenyi ba ebiũmba na abararia kwa kũteithia gwetimba kwa obokuri, kwa mbele na kwa obokuri ebinyũ na ebinto bya thĩ ebĩtĩtĩka.",
     "Consult before you mine. Protect lives. Protect the environment.": "Ria mbee wa gwetimba. Kurĩa obotũmĩku. Kurĩa ebiũmba.",
     "Get started": "Ũmba",
-  
+
     // ---------------- Landing page (new design) ----------------
     "How It Works": "Ũtendekya bwa Kĩtũmĩka", "Resources": "Ebinto", "About": "Kũria", "Contact": "Ebiro", "Menu": "Menyu",
     "Responsible mining platform for Kenya": "Jukwaa ya gwetimba kwa obokuri ya Kenya",
