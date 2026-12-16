@@ -49,5 +49,5 @@ export const MAP_KINDS = {
   active_mining: "Active mineral mining",
   conservation: "Community environment conservation",
   water_pollution: "Water pollution",
-  land_degradation: "Land degradation"
+  land_degradation:"Land degradation"
 };

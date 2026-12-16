@@ -8,24 +8,24 @@ export default function FloatingChat({ portal, setView }) {
 
   // A rich welcome message with feature highlights and internal action links
   const welcomeMessage = `
-Welcome to **MADINIX**! 
+Welcome to MADINIX 
 
 I am your AI Mining Assistant. Here is what you can do on this platform:
 
-** Learn & Research**
+Learn & Research
 • [Read Mining Laws & Regulations](view:regs)
 • [Explore the Research Library](view:library) and [Discussions](view:discuss)
 
-**Safety & Protection**
+Safety & Protection
 • [Access Mining Safety Guides](view:safety)
 • [View Environmental Protection](view:environment)
 
-** Community & Maps**
+Community & Maps
 • [View the Community Map](view:map) (report incidents)
 • [Find NEMA County Offices](view:nema) & [Mining Regional Offices](view:miningOffices)
 • [Read or Share Community Stories](view:stories)
 
-** Expert Services**
+Expert Services
 • [Find and consult verified EIA Experts](view:experts)
 • [Suggest a new Environmental Law](view:suggest)
 
