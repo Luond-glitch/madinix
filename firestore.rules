@@ -74,7 +74,7 @@ service cloud.firestore {
         && request.resource.data.active == true
         && request.resource.data.createdAt == request.time
         && request.resource.data.keys().hasOnly([
-          'role','username','fullName','email','phone','language','active','createdAt',
+          'role','username','fullName','email','phone','whatsapp','language','active','createdAt',
           'institution','discipline','interests','county',
           'organisation','investor_type','country'
         ]);
@@ -83,7 +83,7 @@ service cloud.firestore {
         && request.resource.data.role == resource.data.role
         && request.resource.data.active == resource.data.active
         && onlyChanges([
-          'fullName','phone','language','institution','discipline','interests','county',
+          'fullName','phone','whatsapp','language','institution','discipline','interests','county',
           'organisation','investor_type','country'
         ]);
       allow update: if isAdmin() && onlyChanges(['active']);
@@ -133,27 +133,36 @@ service cloud.firestore {
     // ==================================================
     match /requests/{rid} {
       allow read: if signedIn() && (isAdmin() || resource.data.minerId == uid() || resource.data.expertId == uid() || (isVerifiedExpert() && resource.data.status == 'open' && (resource.data.targetExpertId == null || resource.data.targetExpertId == uid())));
-      allow create: if hasRole('miner')
+
+      // ✅ Allow any active member (miner, researcher, investor) to request an EIA expert
+      //    Change `isMember()` back to `hasRole('miner')` if only miners should submit.
+      allow create: if isMember()
         && request.resource.data.minerId == uid()
         && request.resource.data.status == 'open'
         && request.resource.data.expertId == null
         && request.resource.data.createdAt == request.time
-        && request.resource.data.keys().hasOnly(['ref','minerId','targetExpertId','expertId','service','location','description','status','createdAt'])
+        && request.resource.data.keys().hasOnly(['ref','minerId','targetExpertId','expertId','service','location','description','whatsapp','status','createdAt'])
         && sized(request.resource.data['service'], 3, 80)
         && sized(request.resource.data['location'], 2, 160)
         && sized(request.resource.data['description'], 10, 2000)
+        && request.resource.data['whatsapp'] is string
+        && request.resource.data['whatsapp'].size() >= 8
+        && request.resource.data['whatsapp'].size() <= 20
         && (request.resource.data.targetExpertId == null || expertIsVerified(request.resource.data.targetExpertId));
+
       allow update: if isVerifiedExpert()
         && resource.data.status == 'open'
         && (resource.data.targetExpertId == null || resource.data.targetExpertId == uid())
         && request.resource.data.status == 'accepted'
         && request.resource.data.expertId == uid()
-        && onlyChanges(['status','expertId','expertName','expertFirm','waNumber','acceptedAt']);
+        && onlyChanges(['status','expertId','expertName','expertFirm','waNumber','clientWhatsapp','acceptedAt']);
+
       allow update: if hasRole('expert')
         && resource.data.targetExpertId == uid()
         && resource.data.status == 'open'
         && request.resource.data.status == 'declined'
         && onlyChanges(['status']);
+
       allow update: if signedIn()
         && (resource.data.minerId == uid() || resource.data.expertId == uid())
         && resource.data.status == 'accepted'
@@ -161,11 +170,13 @@ service cloud.firestore {
         && onlyChanges(['status','closedAt']);
 
       match /parties/{p} {
-        allow create: if hasRole('miner')
+        // ✅ Allow any active member to create the alias doc (researcher/investor too)
+        //    Change `isMember()` back to `hasRole('miner')` if only miners should.
+        allow create: if isMember()
           && p == 'miner'
           && getAfter(/databases/$(database)/documents/requests/$(rid)).data.minerId == uid()
           && request.resource.data.keys().hasOnly(['alias'])
-          && sized(request.resource.data.alias, 3, 40);
+          && sized(request.resource.data.alias, 1, 60);
         allow read: if isRequestParty(rid);
       }
       match /messages/{mid} {
@@ -415,23 +426,24 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['rating','message','portal','userId','userName','autoReply','read','createdAt']);
       allow update: if isAdmin() && onlyChanges(['read']);
     }
+
     // ==================================================
-// 21. INVESTMENTS (Investor-owned projects)
-// ==================================================
-   match /investments/{id} {
-  allow read: if signedIn() && (resource.data.ownerId == uid() || isAdmin());
-  allow create: if hasRole('investor')
-    && request.resource.data.ownerId == uid()
-    && request.resource.data.createdAt == request.time
-    && request.resource.data.keys().hasOnly([
-      'ownerId','projectName','mineral','location','lat','lon',
-      'stage','investedAmount','currency','createdAt','updatedAt'
-    ]);
-  allow update: if signedIn() && resource.data.ownerId == uid()
-    && onlyChanges(['projectName','mineral','location','lat','lon','stage','investedAmount','currency','updatedAt']);
-  allow update: if isAdmin();
-  allow delete: if isAdmin() || (signedIn() && resource.data.ownerId == uid());
-}
+    // 21. INVESTMENTS (Investor-owned projects)
+    // ==================================================
+    match /investments/{id} {
+      allow read: if signedIn() && (resource.data.ownerId == uid() || isAdmin());
+      allow create: if hasRole('investor')
+        && request.resource.data.ownerId == uid()
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasOnly([
+          'ownerId','projectName','mineral','location','lat','lon',
+          'stage','investedAmount','currency','createdAt','updatedAt'
+        ]);
+      allow update: if signedIn() && resource.data.ownerId == uid()
+        && onlyChanges(['projectName','mineral','location','lat','lon','stage','investedAmount','currency','updatedAt']);
+      allow update: if isAdmin();
+      allow delete: if isAdmin() || (signedIn() && resource.data.ownerId == uid());
+    }
 
     // ==================================================
     // 20. APPROVED ADDITIONS FOR THE LIBRARY

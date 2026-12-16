@@ -16,7 +16,7 @@ export default {
     "Environmental Education": "Egetia kya Ebiũmba",
     "Responsible Mining": "Gwetimba kwa Obokuri", "Responsible  Mining": "Gwetimba kwa Obokuri",
     "My Investments": "Uwekezaji Bwane", "ESG & Compliance": "ESG n'Okhurumirira Chik",
-
+  
     // ---------------- NEW: Investor portal ----------------
     "Investor": "Mwekezaji",
     "Investor type (local or international)": "Aina ya mwekezaji (wa mu Kenya kana wa nje)",
@@ -60,7 +60,7 @@ export default {
     "Not started": "Haijaanza",
     "Community-reported environmental incidents on the MADINIX map.": "Matukio ya kimazingira yaliyoripotiwa na jamii kwenye ramani ya MADINIX.",
     "Expert verification and compliance documentation.": "Uthibitisho wa wataalamu na nyaraka za utiifu.",
-
+  
     // ---------------- NEW: Google sign-in / AuthPage ----------------
     "Continue with Google": "Endelea na Google",
     "or": "kana",
@@ -69,7 +69,80 @@ export default {
     "This Google account is registered for a different portal.": "Akaunti hii ya Google imesajiliwa kwa lango tofauti.",
     "Google sign-in is only available for researcher and investor accounts.": "Kuingia na Google kunapatikana tu kwa akaunti za watafiti na wawekezaji.",
     "That Google account is already in use.": "Akaunti hiyo ya Google tayari inatumika.",
-
+  
+    // ---------------- NEW: Consultation & WhatsApp ----------------
+    "Request a consultation": "Ria ebiro",
+    "Sending to": "Etũmwa kũrĩ",
+    "Send to any verified expert instead": "Toma kũrĩ omomenyi oyonsi otĩtĩkĩtwe",
+    "Your request goes to all verified experts. The first to accept can message you. Your phone number is never shared.": "Ebiro byaku bitũmwa kũrĩ abamenyi bosĩ abatĩtĩkĩtwe. Owa mbee gwetĩkĩrĩka anyala gotũma ebirũ. Namba yaku ya simu sĩlangwa.",
+    "What do you need?": "Nĩ kĩ ogwetĩtĩka?",
+    "Choose a service": "Rũa oboteki",
+    "General location (village or ward, no exact coordinates)": "Handũ kwa jumla (ekoro kana wadi, ti kuratibu kamili)",
+    "Describe the help you need": "Tua oboteki ũla ogwetĩtĩka",
+    "Your WhatsApp number (with country code)": "Namba yaku ya WhatsApp (hamwe na kodi ya nchi)",
+    "The expert who accepts your request can contact you on this WhatsApp number. It is only shared with them.": "Omomenyi otĩkĩrĩka ebiro byaku anyala gokhũria kũrĩ namba ĩĩ ya WhatsApp. Ĩtũmĩk nĩye wiki.",
+    "Send request": "Toma ebiro",
+    "Sending…": "Etũmwa…",
+    "Request": "Ebiro",
+    "sent successfully. An expert will be in touch soon.": "etũmĩtwe kwa obokuri. Omomenyi akaokhũria ĩtina wa kahinda gakuhĩ.",
+    "Your request didn't send. Please try again later.": "Ebiro byaku sĩbitũmĩtwe. Tema rĩngĩ ĩtina.",
+    "Enter a valid WhatsApp number with country code, for example +254 7XX XXX XXX.": "Ĩtĩa namba ya WhatsApp etĩtĩkĩtwe hamwe na kodi ya nchi, ta +254 7XX XXX XXX.",
+    "Enter a valid WhatsApp number with country code.": "Ĩtĩa namba ya WhatsApp etĩtĩkĩtwe hamwe na kodi ya nchi.",
+    "My requests": "Ebireti biane",
+    "You have not sent any requests yet.": "Ndũtũmĩte ebiro nyaka rũu.",
+    "Waiting for an expert": "Etĩtĩka omomenyi",
+    "Accepted": "Yatĩkĩrĩkwe",
+    "Declined": "Yakanĩtwe",
+    "Completed": "Yamalĩtwe",
+    "Mark complete": "Weka ta yamala",
+    "Hide messages": "Hitha ebirũ",
+    "Message on platform": "Toma ebirũ kũrĩ jukwaa",
+    "Expert": "Omomenyi",
+    "Client": "Omohuri",
+    "sent to one expert": "etũmĩtwe kũrĩ omomenyi ũmwe",
+    "No messages yet. Say hello.": "Tĩ ebirũ nyaka rũu. Tua ebiro.",
+    "Write a message": "Yandĩka ebirũ",
+    "No files yet.": "Tĩ faili nyaka rũu.",
+    "Allowed files: PDF, PNG, JPG and DOCX.": "Faili chietĩkĩrĩkwe: PDF, PNG, JPG na DOCX.",
+    "The file is larger than 5 MB.": "Faili nĩ nene kũrĩ 5 MB.",
+    "Add a file (PDF, PNG, JPG or DOCX, up to 5 MB)": "Meda faili (PDF, PNG, JPG kana DOCX, nyaka 5 MB)",
+    "Files": "Faili",
+    "Meetings": "Ebiro",
+    "No meetings planned.": "Tĩ ebiro biapangwa.",
+    "Propose a time (East Africa Time)": "Tua thaa (Thaa cia Afrika Mashariki)",
+    "Where or how, for example a site visit or a phone call": "Kũrĩa kana nade, ta gokhwaria handũ kana simu",
+    "Propose": "Tua",
+    "Waiting for answer": "Etĩtĩka ebiro",
+    "Confirmed": "Yatĩkĩrĩkwe",
+    "Cancelled": "Yalekĩtwe",
+    "Accept": "Tĩkĩrĩka",
+    "Decline": "Ũraata",
+    "Choose a time in the future.": "Rũa thaa ĩrĩ mbele.",
+    "Rate this expert": "Pima omomenyi oyu",
+    "Comment (optional)": "Ebiro (ti ya bata)",
+    "Send rating": "Toma epimo",
+    "You rated": "Wapimĩte",
+    "Start WhatsApp chat": "Chaka WhatsApp",
+    "WhatsApp client": "WhatsApp omohuri",
+    "Open WhatsApp": "Yasa WhatsApp",
+    "Let clients reach you on WhatsApp": "Tĩkĩrĩka abahuri bakũhũre kũrĩ WhatsApp",
+    "Nobody else sees your number, and it applies only to requests you accept after turning this on.": "Tĩ omundu ũngĩ ona namba yaku, na ĩtũmĩka kũrĩ ebiro biotĩkĩrĩkwa ĩtina wa gokoyasa.",
+    "WhatsApp is ON": "WhatsApp yasa",
+    "WhatsApp is OFF": "WhatsApp yafungwa",
+    "accepted request(s) currently let the client open WhatsApp.": "ebiro biatĩkĩrĩkwe rũu bitĩkĩrĩka omohuri gokoyasa WhatsApp.",
+    "Your accepted clients": "Abahuri baku mbatĩkĩrĩkwe",
+    "No accepted requests yet. Once you accept a request under Available Clients, the client appears here so you can WhatsApp them (if they gave a number on the form) or message them on the platform.": "Tĩ ebiro biatĩkĩrĩkwe nyaka rũu. Otĩkĩrĩka ebiro kũrĩ Abasomi Bari Inyuma, omohuri onekana haha nĩguo omũtũme WhatsApp (kana ahe namba kũrĩ fomu) kana omũtũme ebirũ kũrĩ jukwaa.",
+    "Chat with your experts": "Ebirũ na abamenyi baku",
+    "Chat with platform support": "Ebirũ na oboteki bwa jukwaa",
+    "No experts yet. When an expert accepts your request (and has turned WhatsApp on), they appear here. You can always message them inside the platform regardless of WhatsApp.": "Tĩ abamenyi nyaka rũu. Omomenyi atĩkĩrĩka ebiro byaku (na ayasa WhatsApp), onekana haha. Ũtũmĩka gokotũma ebirũ kũrĩ jukwaa thaa ciothe.",
+    "You have two ways to reach an expert on each accepted request: open WhatsApp, or open the in-platform messages (safer and recorded here).": "Ũrĩ na njia igĩrĩ za gokofĩka omomenyi kũrĩ ebiro biatĩkĩrĩkwe: yasa WhatsApp, kana yasa ebirũ bia jukwaa (obokuri na byandĩkĩtwe haha).",
+    "Choose a topic. WhatsApp opens with the message ready to send.": "Rũa ebiro. WhatsApp yasa na ebirũ bĩrĩ tayari gotũmwa.",
+    "The platform's WhatsApp support number has not been added yet. The administrator sets it in": "Namba ya WhatsApp ya oboteki bwa jukwaa sĩyamedwa nyaka rũu. Omotavya ayiika kũrĩ",
+    "Stay safe on WhatsApp": "Kala na obokuri kũrĩ WhatsApp",
+    "Never send your password or a one-time code, even to someone who says they work for the platform.": "Ota toma password yaku kana kodi ya ĩmwe, ata kũrĩ omundu ũla wĩtĩka nĩ atĩa jukwaa.",
+    "WhatsApp chats happen outside this website. They are not moderated or recorded here.": "Ebirũ bia WhatsApp bitendekaga nje ya tovuti ĩĩ. Ndũtũmĩkĩtwe kana byandĩkĩtwe haha.",
+    "For an emergency such as a collapse or someone trapped, call 999 or 112. Do not wait for a WhatsApp reply.": "Kwa dharura ta gokogeng'a kana omundu gokohĩtĩka, ũka 999 kana 112. Ndũgatĩtya ebiro bia WhatsApp.",
+  
     // ---------------- NEW: Offices & Maps ----------------
     "NEMA County Offices": "Ofisi cia Kaunti cia NEMA",
     "Mining Regional Offices": "Ofisi cia Mkoa cia Gwetimba",
@@ -80,7 +153,7 @@ export default {
     "Search by town, county or jurisdiction…": "Raria kwa ekoro, kaunti kana obotavya…",
     "No office found.": "Tĩ ofisi erĩa yonekete.",
     "match": "tũnganĩ", "matches": "tũnganĩ",
-
+  
     // ---------------- NEW: Map Categories & Admin ----------------
     "Abandoned mining pit": "Irima erĩtĩĩwe",
     "Environmental incident": "Ebinto bya ebiũmba",
@@ -122,7 +195,7 @@ export default {
     "Location not found in Kenya. Try a different name.": "Handũ hatonekete Kenya. Tema rĩtwa rĩndĩ.",
     "Search failed. Check your internet.": "Okhurenja khulalũka. Ceka internet yaku.",
     "Search": "Raria",
-
+  
     // ---------------- NEW: Education & Guides ----------------
     "Mining education": "Egetia kya Gwetimba",
     "General learning material on responsible mining of any mineral, from small-scale miners to larger operators. It is not a substitute for a site assessment. It gives principles, not sizes or designs: those must come from a qualified mining engineer or a licensed EIA expert.": "Ebinto bya egetia kya gwetimba ebinyũ kwa obokuri, kuuma kũrĩ abetimbi bachache nyaka abakhongo. Ti eshindu ya kũgarũra handũ. Eha emĩtũa, ti ebikali kana emilimo: ebĩtĩtĩka kuuma kũrĩ injinia wa gwetimba kana omomenyi wa EIA olieseni.",
@@ -142,7 +215,7 @@ export default {
     "Quarries and construction minerals": "Handũ h'okhukũra n'ebinyũ by'okhuyaka",
     "Salts, fluorspar and gemstones": "Chumvi, fluorspar n'ebinyũ by'omurimu",
     "Mineral sands, rare earths and radioactive minerals": "Omusenyi w'ebinyũ, thĩ eyatĩka n'ebinyũ by'emwando",
-
+  
     // ---------------- NEW: Library ----------------
     "Environmental regulations and mining compliance in Kenya": "Chik ya ebiũmba n'okhurumirira gwetimba mu Kenya",
     "Official websites and authorities": "Tovuti cia obotavya n'abanyamwamu",
@@ -172,7 +245,7 @@ export default {
     "Access": "Okhwinjira",
     "Contact": "Ebiro",
     "Source": "Enyiyie",
-
+  
     // ---------------- NEW: Discussions & Search ----------------
     "Please remove phone numbers and other personal contact details.": "Khola omurandĩ namba cia simu n'ebindi bieshindu bia omundu.",
     "Discussion not found.": "Ebiro sĩyanyolekha.",
@@ -204,7 +277,7 @@ export default {
     "Nothing found. Try a different word, such as mercury, NEMA, permit or shaft.": "Tĩ eshindu eyanyolekha. Tema eshindu esindi, ta mercury, NEMA, leseni kana irima.",
     "EIA experts": "Abamenyi ba EIA",
     "Community stories": "Ebiro bya andũ",
-
+  
     // ---------------- NEW: RehabLog ----------------
     "Rehabilitation log": "Ebooki ya kũgarũra",
     "Record what you do to restore the land: refilling pits, fencing, replanting, erosion control. A written record helps you plan, and helps when you speak to NEMA or an EIA expert. Only you can see it.": "Yandika eshindu eshio tenda kũgarũra thĩ: kũhĩyisa ebirima, kũhĩnga, kũhandĩ emĩtĩ, kũgarũra thĩ. Ebooki eyandĩkĩtwe ĩkonya okhupanga, na ĩkonya nibaria NEMA kana omomenyi wa EIA. Ni eshie onyala okhulola.",
@@ -220,7 +293,7 @@ export default {
     "Delete": "Futa",
     "No records yet.": "Tĩ ebooki nyaka rũu.",
     "activities done": "emĩtendya yamala",
-
+  
     // ---------------- Dashboard ----------------
     "Logout": "Soka", "Language": "Ekiagera", "Search laws, experts, stories": "Raria chik, abamenyi, ebiro",
     "Welcome": "Nwakire", "Send": "Toma", "Save": "Ika", "Account status": "Obokuri bwa akaunt",
@@ -229,17 +302,15 @@ export default {
     "Your account is Active and your profile is visible to miners.": "Akaunt yaku nĩ Eketũmĩka na profaili yaku yonekana kũrĩ abetimbi.",
     "Your EIA licence is awaiting review by the administrator. Your profile stays hidden from miners until you are approved.": "Leseni yaku ya EIA etĩtĩka kũrĩ omotavya. Profaili yaku ekala ehithĩtwe kũrĩ abetimbi mpa etĩkĩrĩka.",
     "Use the AI Research Assistant to explore mining and environmental topics. The library and discussions come next.": "Tũmĩra Omoteki wa AI wa Gwetia kũraria ebiro bya gwetimba na ebiũmba. Maktaba na ebiro bĩũka inyuma.",
-
+  
     // --- MISSING KEYS ADDED HERE (From the screenshot) ---
     "Your EIA licence from NEMA comes first, before your mining licence. Use the AI assistant for guidance and EIA Experts to find a verified professional.": "Leseni yaku ya EIA kuuma kũrĩ NEMA yĩũka mbee, mbee wa leseni yaku ya gwetimba. Tũmĩra omoteki wa AI kwa oboteki na Abamenyi ba EIA kwa kũrũa omomenyi otĩtĩkĩtwe.",
     "Know a law we're missing? Suggest it": "Omenyĩte e chik etatarĩ nayo? Tua",
-    "Find a NEMA County Office": "Rũa Ofisi ya Kaunti ya NEMA",
-    "Find a Mining Regional Office": "Rũa Ofisi ya Mkoa ya Gwetimba",
     // ----------------------------------------------------
-
+  
     "Cannot reach the server. Check your internet connection.": "Etanyala kũfĩka server. Raria obotũngi bwaku bwa internet.",
     "Ask about mining, safety, EIA or the law": "Ria ebiro bya gwetimba, obokuri, EIA kana chik", "Listening… speak now": "Nĩũrĩkĩra… ria rĩu", "Voice language": "Ekiagera kya egetũmo",
-
+  
     // ---------------- Sign in / register / reset ----------------
     "Administrator sign in": "Ogotĩngĩ bwa omotavya", "Administrator": "Omotavya",
     "Mineral miner": "Omoetimbi wa Ebinyũ", "Mineral Miner": "Omoetimbi wa Ebinyũ",
@@ -264,14 +335,14 @@ export default {
     "Professional qualifications": "Egetia kya omomenyi", "Areas of expertise": "Ebivandũ by'egetia", "Years of experience": "Emiaka ya egetia",
     "Institution or university": "Sukulu kana yunivesiti", "Course or discipline": "Kosi kana ekiagera", "Research interests": "Ebinto bya gwetia",
     "County or location": "Kaunti kana ũvandũ", "Phone number (optional, for password reset)": "Namba ya simu (etĩtĩka, kwa kũgarũra egehitho)",
-
+  
     // ---------------- Landing page (old text kept; both with and without the final full stop) ----------------
     "Responsible Mineral Extraction and Environmental Protection Platform": "Jukwaa ya Gwetimba Ebinyũ kwa Obokuri na Gokurĩa Ebiũmba",
     "An intelligent platform connecting miners, environmental experts and researchers to promote safe, sustainable and responsible extraction of the earth's valuable minerals and materials": "Jukwaa ya egetia erĩtũnganĩtye abetimbi, abamenyi ba ebiũmba na abararia kwa kũteithia gwetimba kwa obokuri, kwa mbele na kwa obokuri ebinyũ na ebinto bya thĩ ebĩtĩtĩka",
     "An intelligent platform connecting miners, environmental experts and researchers to promote safe, sustainable and responsible extraction of the earth's valuable minerals and materials.": "Jukwaa ya egetia erĩtũnganĩtye abetimbi, abamenyi ba ebiũmba na abararia kwa kũteithia gwetimba kwa obokuri, kwa mbele na kwa obokuri ebinyũ na ebinto bya thĩ ebĩtĩtĩka.",
     "Consult before you mine. Protect lives. Protect the environment.": "Ria mbee wa gwetimba. Kurĩa obotũmĩku. Kurĩa ebiũmba.",
     "Get started": "Ũmba",
-
+  
     // ---------------- Landing page (new design) ----------------
     "How It Works": "Ũtendekya bwa Kĩtũmĩka", "Resources": "Ebinto", "About": "Kũria", "Contact": "Ebiro", "Menu": "Menyu",
     "Responsible mining platform for Kenya": "Jukwaa ya gwetimba kwa obokuri ya Kenya",
@@ -321,4 +392,4 @@ export default {
     "Responsible Mineral mining": "Gwetimba Ebinyũ kwa Obokuri",
     "Hello. Ask me anything about responsible  mining, safety, EIA or Kenyan environmental rules. You can type or tap the microphone.": "Ebiro. Ria ebinto biothe kũsu gwetimba kwa obokuri, obokuri, EIA kana chik ya ebiũmba ya Kenya. Ũtũmĩka kũyandĩka kana kũtĩa maikrofon.",
     "Hello. Ask me about mineral mining, environmental impacts, EIA or sustainable mining": "Ebiro. Ria kũsu gwetimba ebinyũ, ebinto bya ebiũmba, EIA kana gwetimba kwa mbele",
-};
+  };

@@ -2,7 +2,7 @@
 // IMPORTANT: a key must match the English text in the code EXACTLY (capitals, spaces, full stops).
 export default {
     // ---------------- Sidebar / portal menu (every item name used in portals.js and Dashboard.jsx) ----------------
-    "Home": "Ot", "Dashboard": "Dashbodi", "My Profile": "Profil Mar A", "Notifications": "Barua Nyiso", "Messages": "Kwena",
+    "Home": "Dala", "Dashboard": "Dashbodi", "My Profile": "Profil Mar A", "Notifications": "Barua Nyiso", "Messages": "Kwena",
     "AI Mining Assistant": "Jakony mar AI mar Yuto", "AI Research Assistant": "Jakony mar AI mar Nonro",
     "Suggest a Law": "Keto Chik", "suggest a law ": "Keto Chik",
     "Environmental Regulations": "Chike mar Aluora", "EIA Experts": "Jorieko mar EIA", "My Requests": "Kwayo Ma",
@@ -16,7 +16,7 @@ export default {
     "Environmental Education": "Puonj mar Aluora",
     "Responsible Mining": "Yuto mar Kwayo", "Responsible  Mining": "Yuto mar Kwayo",
     "My Investments": "Uwekezaji Mar A", "ESG & Compliance": "ESG gi Luwo Chik",
-
+  
     // ---------------- NEW: Investor portal ----------------
     "Investor": "Mwekezaji",
     "Investor type (local or international)": "Aina mar mwekezaji (mar piny kata mar pinje)",
@@ -60,7 +60,7 @@ export default {
     "Not started": "Pok ochak",
     "Community-reported environmental incidents on the MADINIX map.": "Gik matimore e Aluora ma oganda oripo e map mar MADINIX.",
     "Expert verification and compliance documentation.": "Nonro mar jorieko gi ndiko mar luwo chik.",
-
+  
     // ---------------- NEW: Google sign-in / AuthPage ----------------
     "Continue with Google": "Dhi nyime gi Google",
     "or": "kata",
@@ -70,7 +70,80 @@ export default {
     "Google sign-in is only available for researcher and investor accounts.": "Donjo gi Google ni mana ne akaunt mar jononro gi mwekezaji.",
     "That Google account is already in use.": "Akaunt mar Google osetiyo gi.",
     "Google": "Google",
-
+  
+    // ---------------- NEW: Consultation & WhatsApp ----------------
+    "Request a consultation": "Kway ng'ado wach",
+    "Sending to": "Or ne",
+    "Send to any verified expert instead": "Or ne jarieko moro amora mononore kar mano",
+    "Your request goes to all verified experts. The first to accept can message you. Your phone number is never shared.": "Kwayo mari dhi ne jorieko duto mononore. Makwongo yie nyalo kwonu. Namba simu mari ok nyis ng'ato ngang'.",
+    "What do you need?": "Ang'o ma idwaro?",
+    "Choose a service": "Yier tich",
+    "General location (village or ward, no exact coordinates)": "Kar kuom wuok (pach kata wadi, onge kuonde kare)",
+    "Describe the help you need": "Nyis kony ma idwaro",
+    "Your WhatsApp number (with country code)": "Namba mari mar WhatsApp (kaachiel gi kodi mar piny)",
+    "The expert who accepts your request can contact you on this WhatsApp number. It is only shared with them.": "Jarieko mayie kwayo mari nyalo nywolu e namba ni mar WhatsApp. Onyiso mana ne in.",
+    "Send request": "Or kwayo",
+    "Sending…": "Oro…",
+    "Request": "Kwayo",
+    "sent successfully. An expert will be in touch soon.": "oor ma ber. Jarieko biro nywolu makare.",
+    "Your request didn't send. Please try again later.": "Kwayo mari ok oor. Tem kendo bang'e.",
+    "Enter a valid WhatsApp number with country code, for example +254 7XX XXX XXX.": "Ket namba mar WhatsApp maber kaachiel gi kodi mar piny, kaka +254 7XX XXX XXX.",
+    "Enter a valid WhatsApp number with country code.": "Ket namba mar WhatsApp maber kaachiel gi kodi mar piny.",
+    "My requests": "Kwayo ma",
+    "You have not sent any requests yet.": "Pod ok ior kwayo moro amora.",
+    "Waiting for an expert": "Rito jarieko",
+    "Accepted": "Oyie",
+    "Declined": "Okwero",
+    "Completed": "Otiek",
+    "Mark complete": "Ket ka otiek",
+    "Hide messages": "Pand kwena",
+    "Message on platform": "Or kwena e jukwaa",
+    "Expert": "Jarieko",
+    "Client": "Jatij",
+    "sent to one expert": "oor ne jarieko achiel",
+    "No messages yet. Say hello.": "Pod onge kwena. Mos.",
+    "Write a message": "Ndik kwena",
+    "No files yet.": "Pod onge fail.",
+    "Allowed files: PDF, PNG, JPG and DOCX.": "Fail ma oyie: PDF, PNG, JPG gi DOCX.",
+    "The file is larger than 5 MB.": "Fail ng'eny moloyo 5 MB.",
+    "Add a file (PDF, PNG, JPG or DOCX, up to 5 MB)": "Med fail (PDF, PNG, JPG kata DOCX, nyaka 5 MB)",
+    "Files": "Fail",
+    "Meetings": "Rendezvous",
+    "No meetings planned.": "Onge rendezvous ma osechan.",
+    "Propose a time (East Africa Time)": "Ket saa (Saa mar Afrika Mashariki)",
+    "Where or how, for example a site visit or a phone call": "Kuma kata nade, kaka limo kar kata simu",
+    "Propose": "Ket",
+    "Waiting for answer": "Rito dwoko",
+    "Confirmed": "Oguro",
+    "Cancelled": "Owe",
+    "Accept": "Yie",
+    "Decline": "Kwero",
+    "Choose a time in the future.": "Yier saa mabiro.",
+    "Rate this expert": "Pim jarieko ni",
+    "Comment (optional)": "Wach (ok odwaro)",
+    "Send rating": "Or pimo",
+    "You rated": "Isepimo",
+    "Start WhatsApp chat": "Chak WhatsApp",
+    "WhatsApp client": "WhatsApp jatij",
+    "Open WhatsApp": "Yaw WhatsApp",
+    "Let clients reach you on WhatsApp": "Yie jachiech chopi iri e WhatsApp",
+    "Nobody else sees your number, and it applies only to requests you accept after turning this on.": "Onge ng'ato machielo ma neno namba mari, kendo tiyo mana gi kwayo ma iyie bang' yaw.",
+    "WhatsApp is ON": "WhatsApp oyaw",
+    "WhatsApp is OFF": "WhatsApp olor",
+    "accepted request(s) currently let the client open WhatsApp.": "kwayo moyie sani nyalo yaw WhatsApp ne jatij.",
+    "Your accepted clients": "Jatij mari moyie",
+    "No accepted requests yet. Once you accept a request under Available Clients, the client appears here so you can WhatsApp them (if they gave a number on the form) or message them on the platform.": "Pod onge kwayo moyie. Ka iyie kwayo e bwo Jotiyo Manie, jatij neno kae mondo inyalo oro WhatsApp (ka ochiwo namba e fom) kata kwena e jukwaa.",
+    "Chat with your experts": "Wuo gi jorieko mari",
+    "Chat with platform support": "Wuo gi kony mar jukwaa",
+    "No experts yet. When an expert accepts your request (and has turned WhatsApp on), they appear here. You can always message them inside the platform regardless of WhatsApp.": "Pod onge jorieko. Ka jarieko yie kwayo mari (kendo oyaw WhatsApp), oneno kae. Inyalo ndiko kwena e jukwaa kinde duto kata mana kaonge WhatsApp.",
+    "You have two ways to reach an expert on each accepted request: open WhatsApp, or open the in-platform messages (safer and recorded here).": "In gi yore ariyo mar chopo ir jarieko e kwayo moyie: yaw WhatsApp, kata yaw kwena mar jukwaa (maber moloyo kendo ndiki kae).",
+    "Choose a topic. WhatsApp opens with the message ready to send.": "Yier wach. WhatsApp yaw gi kwena ma oikore ne oro.",
+    "The platform's WhatsApp support number has not been added yet. The administrator sets it in": "Namba mar WhatsApp mar kony mar jukwaa pok omed. Jachung keto e",
+    "Stay safe on WhatsApp": "Bed maber e WhatsApp",
+    "Never send your password or a one-time code, even to someone who says they work for the platform.": "Kik ior password mari kata kodi achiel, kata ne ng'ato ma wacho ni otij ne jukwaa.",
+    "WhatsApp chats happen outside this website. They are not moderated or recorded here.": "Kwena mar WhatsApp timore oko mar website ni. Ok non kata ndik kae.",
+    "For an emergency such as a collapse or someone trapped, call 999 or 112. Do not wait for a WhatsApp reply.": "Ne dharura kaka bur kuot kata ng'ato otwe, ywag 999 kata 112. Kik iri dwoko mar WhatsApp.",
+  
     // ---------------- NEW: Offices & Maps ----------------
     "NEMA County Offices": "Ofis mar Kaunti mar NEMA",
     "Mining Regional Offices": "Ofis mar Gweng' mar Yuto",
@@ -81,7 +154,7 @@ export default {
     "Search by town, county or jurisdiction…": "Many gi dala, kaunti kata loch…",
     "No office found.": "Onge ofis ma onwang'e.",
     "match": "romo", "matches": "romo",
-
+  
     // ---------------- NEW: Map Categories & Admin ----------------
     "Abandoned mining pit": "Bur ma oweyo",
     "Environmental incident": "Gik matimore e Aluora",
@@ -123,7 +196,7 @@ export default {
     "Location not found in Kenya. Try a different name.": "Kar ok onwang'e e Kenya. Tem nying machielo.",
     "Search failed. Check your internet.": "Many ok otiyo. Non internet mari.",
     "Search": "Many",
-
+  
     // ---------------- NEW: Education & Guides ----------------
     "Mining education": "Puonj mar Yuto",
     "General learning material on responsible mining of any mineral, from small-scale miners to larger operators. It is not a substitute for a site assessment. It gives principles, not sizes or designs: those must come from a qualified mining engineer or a licensed EIA expert.": "Puonj mar yuto mar mopa kuom yuto mar kwayo, chakre jiyuto matindo nyaka jolweny. Ok en mbadala mar nonro kar. Chiwo kit, ok kido kata chenro: gigo nyaka wachok kuom injinia mar yuto kata jarieko EIA ma nigi leseni.",
@@ -143,12 +216,12 @@ export default {
     "Quarries and construction minerals": "Kuonde kado gi mopa mar gero",
     "Salts, fluorspar and gemstones": "Chumvi, fluorspar gi kite",
     "Mineral sands, rare earths and radioactive minerals": "Kido mar mopa, lowo mokalo gi mopa mar radie",
-
+  
     // ---------------- NEW: Library ----------------
     "Environmental regulations and mining compliance in Kenya": "Chike mar Aluora gi luwo chik mar yuto e Kenya",
     "Official websites and authorities": "Tovuti mar loch gi jolochni",
     "Mineral infrastructure and projects in Kenya": "Kido mar mopa gi chenro e Kenya",
-    "Open official source": "Yap oboke mar loch",
+    "Open official source": "Yaw oboke mar loch",
     "No link yet.": "Onge link pod.",
     "Summaries are general guidance, not legal advice. Always read the official text. Links were checked on": "Ripot maduong' en mwongozo, ok ng'ado wach mar chik. Ndik ndiko mar loch kinde duto. Link ne non e",
     "each card shows how far.": "kar kadi achiel nyiso kaka bor.",
@@ -173,7 +246,7 @@ export default {
     "Access": "Donjo",
     "Contact": "Nywol",
     "Source": "Oboke",
-
+  
     // ---------------- NEW: Discussions & Search ----------------
     "Please remove phone numbers and other personal contact details.": "Ikwayi gol namba simu gi lok mamoko mar ngima.",
     "Discussion not found.": "Wach ok onwang'e.",
@@ -195,7 +268,7 @@ export default {
     "replies": "jogik",
     "Research library": "Maktaba mar nonro",
     "Links to official and authoritative sources. Academic papers are added by administrators once checked; the AI assistant never invents references.": "Link ne oboke mar loch gi jolochni. Karatasi mar somo medo gi jachung ka ose非; jakony mar AI ok ochak ndiko gik mopong'ore.",
-    "Open source": "Yap oboke",
+    "Open source": "Yaw oboke",
     "added by administrator": "omed gi jachung",
     "Mining and environmental topics": "Wach mar yuto gi Aluora",
     "Choose a topic and the AI assistant will give an overview, key terms and where to read more. Topics cover every mineral, and some are about one mineral. For laws and official documents see the Research Library.": "Yier wach to jakony mar AI biro chiwo nonro, wach madongo gi kama inyalo somo kuom. Wach luo mopa duto, moko kuom mopa achiel. Ne chik gi ndiko mar loch ne Maktaba mar Nonro.",
@@ -205,7 +278,7 @@ export default {
     "Nothing found. Try a different word, such as mercury, NEMA, permit or shaft.": "Onge gima onwang'e. Tem wach machielo, kaka mercury, NEMA, rusa kata bur.",
     "EIA experts": "Jorieko mar EIA",
     "Community stories": "Somo mar oganda",
-
+  
     // ---------------- NEW: RehabLog ----------------
     "Rehabilitation log": "Kite mar dweyo",
     "Record what you do to restore the land: refilling pits, fencing, replanting, erosion control. A written record helps you plan, and helps when you speak to NEMA or an EIA expert. Only you can see it.": "Ndik gima itimo ne dweyo lowo: pong'o bur, oa, pidho yien, geng'o ketho lowo. Ndiko konyi ne chenro, kendo konyi ka iwuo gi NEMA kata jarieko EIA. In kende inyalo neno.",
@@ -221,7 +294,7 @@ export default {
     "Delete": "Gol",
     "No records yet.": "Onge ndiko pod.",
     "activities done": "tich otiek",
-
+  
     // ---------------- Dashboard ----------------
     "Logout": "Wuok", "Language": "Dhok", "Search laws, experts, stories": "Many chik, jorieko, somo",
     "Welcome": "Orwaki", "Send": "Or", "Save": "Kano", "Account status": "Kit mar akaunt",
@@ -230,17 +303,15 @@ export default {
     "Your account is Active and your profile is visible to miners.": "Akaunt mari ni Machielo kendo profil mari nyiso ne jiyuto.",
     "Your EIA licence is awaiting review by the administrator. Your profile stays hidden from miners until you are approved.": "Leseni mari mar EIA rito nonro mar jachung. Profil mari pod opandi ne jiyuto nyaka iyie.",
     "Use the AI Research Assistant to explore mining and environmental topics. The library and discussions come next.": "Tiy gi Jakony mar AI mar Nonro ne nono wach mar yuto gi Aluora. Maktaba gi wach biro bang'.",
-
+  
     // --- MISSING KEYS ADDED HERE (From the screenshot) ---
     "Your EIA licence from NEMA comes first, before your mining licence. Use the AI assistant for guidance and EIA Experts to find a verified professional.": "Leseni mari mar EIA modhi mang'eny kuom NEMA biro mokwongo, kapok leseni mari mar yuto. Tiy gi jakony mar AI ne mwongozo kendo Jorieko mar EIA ne manyo jarieko mononore.",
     "Know a law we're missing? Suggest it": "Ing'eyo chik ma wagori? Ket",
-    "Find a NEMA County Office": "Many Ofis mar Kaunti mar NEMA",
-    "Find a Mining Regional Office": "Many Ofis mar Gweng' mar Yuto",
     // ----------------------------------------------------
-
+  
     "Cannot reach the server. Check your internet connection.": "Ok nyal chopo server. Non internet mari.",
     "Ask about mining, safety, EIA or the law": "Penj kuom yuto, ler, EIA kata chik", "Listening… speak now": "Awinyo… wuo sani", "Voice language": "Dhok mar dwol",
-
+  
     // ---------------- Sign in / register / reset ----------------
     "Administrator sign in": "Donjo mar jachung", "Administrator": "Jachung",
     "Mineral miner": "Jiyuto mar mopa", "Mineral Miner": "Jiyuto mar Mopa",
@@ -249,7 +320,7 @@ export default {
     "Learn the rules, find an EIA expert and mine safely.": "Puonj chike, many jarieko mar EIA kendo ichim gi ler.",
     "Offer EIA and compliance services to mining communities.": "Chiwo tich EIA gi luwo chik ne oganda jiyuto.",
     "Study, discuss and share mining and environment research.": "Puonj, wuo kendo nyis nonro mar yuto gi Aluora.",
-    "Sign in": "Donj", "Sign In": "Donj", "Sign in or register": "Donj kata nondiki", "Create account": "Ywe akaunt", "Back to home": "Dog ot",
+    "Sign in": "Donj", "Sign In": "Donj", "Sign in or register": "Donj kata yaw akaunt", "Create account": "Yaw akaunt", "Back to home": "Dog dala",
     "Username": "Nying jatij", "Password": "Wach ma opandi", "Confirm password": "Guro wach ma opandi", "Phone number": "Namba simu",
     "Full name": "Nying duto", "Remember me": "Parna", "Forgot password?": "Iwi wach ma opandi?",
     "Show": "Nyis", "Hide": "Pand", "Please wait…": "In koro…", "(required)": "(odwaro)",
@@ -265,14 +336,14 @@ export default {
     "Professional qualifications": "Somo mar jarieko", "Areas of expertise": "Kuonde mar rieko", "Years of experience": "Higni mar ng'eyo",
     "Institution or university": "Sula kata mbalari", "Course or discipline": "Koso kata puonj", "Research interests": "Gik ma inyalo nonro",
     "County or location": "Kaunti kata kar", "Phone number (optional, for password reset)": "Namba simu (ok odwaro, ne loko wach ma opandi)",
-
+  
     // ---------------- Landing page (old text kept; both with and without the final full stop) ----------------
     "Responsible Mineral Extraction and Environmental Protection Platform": "Jukwaa mar Yuto mar Mopa gi Rito Aluora",
     "An intelligent platform connecting miners, environmental experts and researchers to promote safe, sustainable and responsible extraction of the earth's valuable minerals and materials": "Jukwaa mar rieko madwoyo jiyuto, jorieko mar Aluora gi jononro mondo gikwo yuto mar ler, mar nyaka kendo mar kwayo mopa gi gik moko manie piny",
     "An intelligent platform connecting miners, environmental experts and researchers to promote safe, sustainable and responsible extraction of the earth's valuable minerals and materials.": "Jukwaa mar rieko madwoyo jiyuto, jorieko mar Aluora gi jononro mondo gikwo yuto mar ler, mar nyaka kendo mar kwayo mopa gi gik moko manie piny.",
     "Consult before you mine. Protect lives. Protect the environment.": "Ng'ad wach kapok ichimo. Rito ngima. Rito Aluora.",
     "Get started": "Chak",
-
+  
     // ---------------- Landing page (new design) ----------------
     "How It Works": "Kaka Otimo Tich", "Resources": "Rasilimali", "About": "Kuom", "Contact": "Nywol", "Menu": "Menyu",
     "Responsible mining platform for Kenya": "Jukwaa mar yuto mar kwayo e Kenya",
@@ -317,9 +388,9 @@ export default {
     "Ready to mine responsibly?": "Iikri ne yuto mar kwayo?",
     "MADINIX promotes safe, sustainable and responsible extraction of minerals through guidance, expertise and community.": "MADINIX kwo yuto mar ler, mar nyaka kendo mar kwayo mopa kuom mwongozo, rieko gi oganda.",
     "About MADINIX": "Kuom MADINIX", "Trust and community": "Geno gi oganda", "Support": "Kony",
-    "Sign in and open Contact and Support from your dashboard.": "Donj kendo iyap Nywol gi Kony e dashbodi mari.",
+    "Sign in and open Contact and Support from your dashboard.": "Donj kendo iyaw Nywol gi Kony e dashbodi mari.",
     "Important resources": "Rasilimali muhimu", "All rights reserved.": "Haki duto okano.",
     "Responsible Mineral mining": "Yuto mar Mopa mar Kwayo",
     "Hello. Ask me anything about responsible  mining, safety, EIA or Kenyan environmental rules. You can type or tap the microphone.": "Misawa. Penja gimoro amora kuom yuto mar kwayo, ler, EIA kata chik mar Aluora mar Kenya. Inyalo ndiko kata muomo maikrofon.",
     "Hello. Ask me about mineral mining, environmental impacts, EIA or sustainable mining": "Misawa. Penja kuom yuto mar mopa, ketho Aluora, EIA kata yuto mar nyaka",
-};
+  };

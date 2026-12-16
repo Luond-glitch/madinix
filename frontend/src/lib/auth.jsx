@@ -4,7 +4,7 @@ import {
   deleteUser, onAuthStateChanged, sendPasswordResetEmail, setPersistence,
   signInWithEmailAndPassword, signOut, GoogleAuthProvider, signInWithPopup
 } from "firebase/auth";
-import { deleteDoc, doc, getDoc, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
+import { deleteDoc, doc, getDoc, onSnapshot, serverTimestamp, setDoc, updateDoc } from "firebase/firestore";
 import { auth, db } from "./firebase.js";
 import { minerEmail, normalizePhone, toFirebasePw } from "./pw.js";
 
@@ -26,6 +26,20 @@ export function authMessage(e, portal) {
   return e?.message || "Something went wrong. Try again.";
 }
 
+// ✅ Guaranteed non-empty alias for the miner/requester party document.
+//    Falls back through username -> fullName -> email local-part -> uid prefix.
+function safeAlias(u) {
+  const raw =
+    u?.username ||
+    u?.fullName ||
+    (u?.email ? String(u.email).split("@")[0] : "") ||
+    "";
+  const cleaned = String(raw).trim().replace(/\s+/g, " ");
+  if (cleaned.length >= 3) return cleaned.slice(0, 40);
+  const uid = String(u?.uid || "");
+  return `user-${uid ? uid.slice(0, 6) : "000000"}`;
+}
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(undefined);
 
@@ -38,7 +52,14 @@ export function AuthProvider({ children }) {
       const push = () => {
         if (!u) return;
         if (u.active === false) { signOut(auth); return; }
-        setUser({ uid: fb.uid, ...u, verification: u.role === "expert" ? (ex?.verification ?? "pending") : null, expert: ex });
+        setUser({
+          uid: fb.uid,
+          ...u,
+          alias: safeAlias({ ...u, uid: fb.uid }),   // ✅ never undefined
+          whatsapp: u.whatsapp || u.phone || null,   // ✅ unified WhatsApp number
+          verification: u.role === "expert" ? (ex?.verification ?? "pending") : null,
+          expert: ex,
+        });
       };
       offUser = onSnapshot(doc(db, "users", fb.uid), (s) => {
         u = s.exists() ? s.data() : null;
@@ -103,18 +124,19 @@ export function AuthProvider({ children }) {
     const uid = cred.user.uid; const base = { active: true, language: "en", createdAt: serverTimestamp() };
     const undo = async () => { await deleteDoc(doc(db, "users", uid)).catch(() => {}); await deleteUser(cred.user).catch(() => {}); };
     const phone = f.phone ? normalizePhone(f.phone) : null;
+    const whatsapp = f.whatsapp ? normalizePhone(f.whatsapp) : phone; // ✅ fall back to phone
     try {
-      if (portal === "miner") await setDoc(doc(db, "users", uid), { ...base, role: "miner", username: f.username.trim().toLowerCase(), phone });
+      if (portal === "miner") await setDoc(doc(db, "users", uid), { ...base, role: "miner", username: f.username.trim().toLowerCase(), phone, ...(whatsapp ? { whatsapp } : {}) });
       if (portal === "researcher") {
         const p = { institution: f.institution, discipline: f.discipline, interests: f.interests, county: f.county };
-        await setDoc(doc(db, "users", uid), { ...base, role: "researcher", fullName: f.full_name.trim(), email, ...(phone ? { phone } : {}), ...Object.fromEntries(Object.entries(p).filter(([, v]) => v)) });
+        await setDoc(doc(db, "users", uid), { ...base, role: "researcher", fullName: f.full_name.trim(), email, ...(phone ? { phone } : {}), ...(whatsapp ? { whatsapp } : {}), ...Object.fromEntries(Object.entries(p).filter(([, v]) => v)) });
       }
       if (portal === "investor") {
         const p = { organisation: f.organisation, investor_type: f.investor_type, country: f.country };
-        await setDoc(doc(db, "users", uid), { ...base, role: "investor", fullName: f.full_name.trim(), email, ...(phone ? { phone } : {}), ...Object.fromEntries(Object.entries(p).filter(([, v]) => v)) });
+        await setDoc(doc(db, "users", uid), { ...base, role: "investor", fullName: f.full_name.trim(), email, ...(phone ? { phone } : {}), ...(whatsapp ? { whatsapp } : {}), ...Object.fromEntries(Object.entries(p).filter(([, v]) => v)) });
       }
       if (portal === "expert") {
-        await setDoc(doc(db, "users", uid), { ...base, role: "expert", fullName: f.full_name.trim(), email, phone });
+        await setDoc(doc(db, "users", uid), { ...base, role: "expert", fullName: f.full_name.trim(), email, phone, ...(whatsapp ? { whatsapp } : {}) });
         try { await setDoc(doc(db, "licences", f.eia_licence_no.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-")), { uid, createdAt: serverTimestamp() }); }
         catch { await undo(); throw new Error("That EIA licence number is already registered."); }
         await setDoc(doc(db, "experts", uid), { name: f.full_name.trim(), firm: f.firm_name || "", location: f.location.trim(), county: f.county.trim(), licence: f.eia_licence_no.trim(),
@@ -124,11 +146,21 @@ export function AuthProvider({ children }) {
     } catch (e) { if (portal !== "expert" || !String(e.message).includes("licence")) await undo(); throw e; }
   };
 
+  // ✅ Let any signed-in user set/update their WhatsApp number (useful for Google sign-ins)
+  const updateWhatsApp = async (raw) => {
+    const uid = auth.currentUser?.uid;
+    if (!uid) throw new Error("You are not signed in.");
+    const wa = normalizePhone(raw);
+    if (!wa || wa.length < 8) throw new Error("Enter a valid WhatsApp number with country code.");
+    await updateDoc(doc(db, "users", uid), { whatsapp: wa });
+    return wa;
+  };
+
   const sendEmailReset = (email) => sendPasswordResetEmail(auth, email.trim());
   const logout = () => signOut(auth);
 
   return (
-    <Ctx.Provider value={{ user, login, register, logout, sendEmailReset, loginWithGoogle }}>
+    <Ctx.Provider value={{ user, login, register, logout, sendEmailReset, loginWithGoogle, updateWhatsApp }}>
       {children}
     </Ctx.Provider>
   );

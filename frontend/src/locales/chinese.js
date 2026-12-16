@@ -15,6 +15,133 @@ export default {
     "Mining Topics": "采矿主题", "Research Library": "研究图书馆", "Research Discussions": "研究讨论",
     "Environmental Education": "环境教育",
     "Responsible Mining": "负责任的采矿", "Responsible  Mining": "负责任的采矿",
+    "My Investments": "我的投资", "ESG & Compliance": "ESG 与合规",
+  
+    // ---------------- NEW: Investor portal ----------------
+    "Investor": "投资者",
+    "Investor type (local or international)": "投资者类型（本地或国际）",
+    "Organisation or company": "组织或公司",
+    "Country or county": "国家或县",
+    "Track mining investments, compliance and ESG performance.": "跟踪采矿投资、合规性和 ESG 表现。",
+    "Track your mining investments, their compliance status and ESG performance.": "跟踪您的采矿投资、其合规状态和 ESG 表现。",
+    "Active projects": "活跃项目",
+    "Total invested": "总投资",
+    "Compliant": "合规",
+    "No investments yet. Add your first project to begin tracking.": "尚无投资。添加您的第一个项目以开始跟踪。",
+    "Add investment": "添加投资",
+    "Project name": "项目名称",
+    "Mineral": "矿物",
+    "Location": "位置",
+    "Invested": "已投资",
+    "Invested amount": "投资金额",
+    "Currency": "货币",
+    "Latitude": "纬度",
+    "Longitude": "经度",
+    "Coordinates": "坐标",
+    "Stage": "阶段",
+    "Preliminary": "初步",
+    "In production": "生产中",
+    "Closed": "已关闭",
+    "Environmental, social and governance indicators for your mining investments.": "您的采矿投资的环境、社会和治理指标。",
+    "Project": "项目",
+    "EIA status": "EIA 状态",
+    "Reported incidents": "报告的事件",
+    "Rehabilitation": "恢复",
+    "ESG score": "ESG 得分",
+    "How ESG is scored": "ESG 如何评分",
+    "EIA licence status and renewal history.": "EIA 许可证状态和续期历史。",
+    "Community-reported environmental incidents within 5km on the MADINIX map.": "MADINIX 地图上 5 公里内社区报告的环境事件。",
+    "Rehabilitation records and restoration progress.": "恢复记录和恢复进展。",
+    "Project stage (preliminary/suspended reduce score).": "项目阶段（初步/暂停会降低得分）。",
+    "No investments to evaluate yet.": "尚无投资可评估。",
+    "Valid": "有效",
+    "Pending": "待定",
+    "Expired": "已过期",
+    "Not started": "未开始",
+    "Community-reported environmental incidents on the MADINIX map.": "MADINIX 地图上社区报告的环境事件。",
+    "Expert verification and compliance documentation.": "专家验证和合规文件。",
+  
+    // ---------------- NEW: Google sign-in / AuthPage ----------------
+    "Continue with Google": "使用 Google 继续",
+    "or": "或",
+    "Google sign-in was cancelled.": "Google 登录已取消。",
+    "Your browser blocked the Google popup. Allow popups and try again.": "您的浏览器阻止了 Google 弹窗。允许弹窗后重试。",
+    "This Google account is registered for a different portal.": "此 Google 账户已注册到其他门户。",
+    "Google sign-in is only available for researcher and investor accounts.": "Google 登录仅适用于研究员和投资者账户。",
+    "That Google account is already in use.": "该 Google 账户已被使用。",
+  
+    // ---------------- NEW: Consultation & WhatsApp ----------------
+    "Request a consultation": "请求咨询",
+    "Sending to": "发送至",
+    "Send to any verified expert instead": "改为发送给任何经过验证的专家",
+    "Your request goes to all verified experts. The first to accept can message you. Your phone number is never shared.": "您的请求会发送给所有经过验证的专家。第一个接受的人可以给您发消息。您的电话号码永远不会被分享。",
+    "What do you need?": "您需要什么？",
+    "Choose a service": "选择服务",
+    "General location (village or ward, no exact coordinates)": "大致位置（村庄或行政区，无精确坐标）",
+    "Describe the help you need": "描述您需要的帮助",
+    "Your WhatsApp number (with country code)": "您的 WhatsApp 号码（含国家代码）",
+    "The expert who accepts your request can contact you on this WhatsApp number. It is only shared with them.": "接受您请求的专家可以通过此 WhatsApp 号码联系您。该号码仅与他们共享。",
+    "Send request": "发送请求",
+    "Sending…": "发送中…",
+    "Request": "请求",
+    "sent successfully. An expert will be in touch soon.": "发送成功。专家将很快与您联系。",
+    "Your request didn't send. Please try again later.": "您的请求未发送成功。请稍后再试。",
+    "Enter a valid WhatsApp number with country code, for example +254 7XX XXX XXX.": "输入带有国家代码的有效 WhatsApp 号码，例如 +254 7XX XXX XXX。",
+    "Enter a valid WhatsApp number with country code.": "输入带有国家代码的有效 WhatsApp 号码。",
+    "My requests": "我的请求",
+    "You have not sent any requests yet.": "您尚未发送任何请求。",
+    "Waiting for an expert": "等待专家",
+    "Accepted": "已接受",
+    "Declined": "已拒绝",
+    "Completed": "已完成",
+    "Mark complete": "标记为完成",
+    "Hide messages": "隐藏消息",
+    "Message on platform": "在平台上发消息",
+    "Expert": "专家",
+    "Client": "客户",
+    "sent to one expert": "已发送给一位专家",
+    "No messages yet. Say hello.": "尚无消息。打个招呼吧。",
+    "Write a message": "写消息",
+    "No files yet.": "尚无文件。",
+    "Allowed files: PDF, PNG, JPG and DOCX.": "允许的文件：PDF、PNG、JPG 和 DOCX。",
+    "The file is larger than 5 MB.": "文件大于 5 MB。",
+    "Add a file (PDF, PNG, JPG or DOCX, up to 5 MB)": "添加文件（PDF、PNG、JPG 或 DOCX，最大 5 MB）",
+    "Files": "文件",
+    "Meetings": "会议",
+    "No meetings planned.": "未计划会议。",
+    "Propose a time (East Africa Time)": "提议时间（东非时间）",
+    "Where or how, for example a site visit or a phone call": "地点或方式，例如实地考察或电话",
+    "Propose": "提议",
+    "Waiting for answer": "等待回答",
+    "Confirmed": "已确认",
+    "Cancelled": "已取消",
+    "Accept": "接受",
+    "Decline": "拒绝",
+    "Choose a time in the future.": "选择未来的时间。",
+    "Rate this expert": "评价这位专家",
+    "Comment (optional)": "评论（可选）",
+    "Send rating": "发送评分",
+    "You rated": "您已评分",
+    "Start WhatsApp chat": "开始 WhatsApp 聊天",
+    "WhatsApp client": "WhatsApp 客户",
+    "Open WhatsApp": "打开 WhatsApp",
+    "Let clients reach you on WhatsApp": "让客户通过 WhatsApp 联系您",
+    "Nobody else sees your number, and it applies only to requests you accept after turning this on.": "没有其他人看到您的号码，且仅适用于开启后您接受的请求。",
+    "WhatsApp is ON": "WhatsApp 已开启",
+    "WhatsApp is OFF": "WhatsApp 已关闭",
+    "accepted request(s) currently let the client open WhatsApp.": "个已接受的请求目前允许客户打开 WhatsApp。",
+    "Your accepted clients": "您已接受的客户",
+    "No accepted requests yet. Once you accept a request under Available Clients, the client appears here so you can WhatsApp them (if they gave a number on the form) or message them on the platform.": "尚无已接受的请求。一旦您在“可用客户”下接受请求，客户会出现在这里，以便您通过 WhatsApp 联系他们（如果他们在表单中提供了号码）或在平台上给他们发消息。",
+    "Chat with your experts": "与您的专家聊天",
+    "Chat with platform support": "与平台支持聊天",
+    "No experts yet. When an expert accepts your request (and has turned WhatsApp on), they appear here. You can always message them inside the platform regardless of WhatsApp.": "尚无专家。当专家接受您的请求（并开启 WhatsApp）时，他们会出现在这里。无论是否使用 WhatsApp，您都可以在平台内给他们发消息。",
+    "You have two ways to reach an expert on each accepted request: open WhatsApp, or open the in-platform messages (safer and recorded here).": "对于每个已接受的请求，您有两种方式联系专家：打开 WhatsApp，或打开平台内消息（更安全并在此记录）。",
+    "Choose a topic. WhatsApp opens with the message ready to send.": "选择主题。WhatsApp 将打开并准备好要发送的消息。",
+    "The platform's WhatsApp support number has not been added yet. The administrator sets it in": "平台的 WhatsApp 支持号码尚未添加。管理员将其设置在",
+    "Stay safe on WhatsApp": "在 WhatsApp 上保持安全",
+    "Never send your password or a one-time code, even to someone who says they work for the platform.": "切勿发送您的密码或一次性验证码，即使对方声称在平台工作。",
+    "WhatsApp chats happen outside this website. They are not moderated or recorded here.": "WhatsApp 聊天发生在本网站之外。它们不在此处被审核或记录。",
+    "For an emergency such as a collapse or someone trapped, call 999 or 112. Do not wait for a WhatsApp reply.": "如遇坍塌或有人被困等紧急情况，请拨打 999 或 112。不要等待 WhatsApp 回复。",
   
     // ---------------- NEW: Offices & Maps ----------------
     "NEMA County Offices": "NEMA 县办事处",
@@ -26,7 +153,7 @@ export default {
     "Search by town, county or jurisdiction…": "按镇、县或管辖区搜索…",
     "No office found.": "未找到办事处。",
     "match": "匹配", "matches": "匹配",
-
+  
     // ---------------- NEW: Map Categories & Admin ----------------
     "Abandoned mining pit": "废弃矿坑",
     "Environmental incident": "环境事件",
@@ -68,7 +195,7 @@ export default {
     "Location not found in Kenya. Try a different name.": "在肯尼亚未找到位置。尝试其他名称。",
     "Search failed. Check your internet.": "搜索失败。检查您的互联网。",
     "Search": "搜索",
-
+  
     // ---------------- NEW: Education & Guides ----------------
     "Mining education": "采矿教育",
     "General learning material on responsible mining of any mineral, from small-scale miners to larger operators. It is not a substitute for a site assessment. It gives principles, not sizes or designs: those must come from a qualified mining engineer or a licensed EIA expert.": "关于任何矿物负责任开采的一般学习材料，从小型矿工到大型运营商。它不是现场评估的替代品。它提供原则，而不是尺寸或设计：这些必须来自合格的采矿工程师或持牌 EIA 专家。",
@@ -88,7 +215,7 @@ export default {
     "Quarries and construction minerals": "采石场和建筑矿物",
     "Salts, fluorspar and gemstones": "盐、萤石和宝石",
     "Mineral sands, rare earths and radioactive minerals": "矿物砂、稀土和放射性矿物",
-
+  
     // ---------------- NEW: Library ----------------
     "Environmental regulations and mining compliance in Kenya": "肯尼亚的环境法规和采矿合规",
     "Official websites and authorities": "官方网站和当局",
@@ -118,7 +245,7 @@ export default {
     "Access": "访问",
     "Contact": "联系",
     "Source": "来源",
-
+  
     // ---------------- NEW: Discussions & Search ----------------
     "Please remove phone numbers and other personal contact details.": "请移除电话号码和其他个人联系方式。",
     "Discussion not found.": "未找到讨论。",
@@ -150,7 +277,7 @@ export default {
     "Nothing found. Try a different word, such as mercury, NEMA, permit or shaft.": "未找到任何内容。尝试不同的词，例如汞、NEMA、许可证或竖井。",
     "EIA experts": "EIA 专家",
     "Community stories": "社区故事",
-
+  
     // ---------------- NEW: RehabLog ----------------
     "Rehabilitation log": "恢复日志",
     "Record what you do to restore the land: refilling pits, fencing, replanting, erosion control. A written record helps you plan, and helps when you speak to NEMA or an EIA expert. Only you can see it.": "记录您为恢复土地所做的工作：填坑、围栏、重新种植、侵蚀控制。书面记录有助于您计划，并在您与 NEMA 或 EIA 专家交谈时有所帮助。只有您能看到它。",
@@ -166,7 +293,7 @@ export default {
     "Delete": "删除",
     "No records yet.": "尚无记录。",
     "activities done": "活动已完成",
-
+  
     // ---------------- Dashboard ----------------
     "Logout": "退出", "Language": "语言", "Search laws, experts, stories": "搜索法律、专家、故事",
     "Welcome": "欢迎", "Send": "发送", "Save": "保存", "Account status": "账户状态",
@@ -175,14 +302,12 @@ export default {
     "Your account is Active and your profile is visible to miners.": "您的账户处于活跃状态，您的个人资料对矿工可见。",
     "Your EIA licence is awaiting review by the administrator. Your profile stays hidden from miners until you are approved.": "您的 EIA 许可证正在等待管理员审查。在您获得批准之前，您的个人资料对矿工保持隐藏。",
     "Use the AI Research Assistant to explore mining and environmental topics. The library and discussions come next.": "使用 AI 研究助手探索采矿和环境主题。图书馆和讨论紧随其后。",
-    
+  
     // --- MISSING KEYS ADDED HERE (From the screenshot) ---
     "Your EIA licence from NEMA comes first, before your mining licence. Use the AI assistant for guidance and EIA Experts to find a verified professional.": "来自 NEMA 的 EIA 许可证优先于您的采矿许可证。使用 AI 助手获取指导，并使用 EIA 专家寻找经过验证的专业人员。",
     "Know a law we're missing? Suggest it": "知道我们遗漏的法律吗？建议它",
-    "Find a NEMA County Office": "查找 NEMA 县办事处",
-    "Find a Mining Regional Office": "查找采矿区域办事处",
     // ----------------------------------------------------
-
+  
     "Cannot reach the server. Check your internet connection.": "无法访问服务器。检查您的互联网连接。",
     "Ask about mining, safety, EIA or the law": "询问采矿、安全、EIA 或法律", "Listening… speak now": "正在听… 现在说话", "Voice language": "语音语言",
   
@@ -267,4 +392,4 @@ export default {
     "Responsible Mineral mining": "负责任的矿物开采",
     "Hello. Ask me anything about responsible  mining, safety, EIA or Kenyan environmental rules. You can type or tap the microphone.": "你好。问我任何关于负责任采矿、安全、EIA 或肯尼亚环境规则的问题。您可以输入或点击麦克风。",
     "Hello. Ask me about mineral mining, environmental impacts, EIA or sustainable mining": "你好。问我关于矿物开采、环境影响、EIA 或可持续采矿的问题",
-};
+  };

@@ -15,6 +15,133 @@ export default {
     "Mining Topics": "Ũvoo wa Kũimba", "Research Library": "Maktaba ya Kũsya", "Research Discussions": "Ũvoo wa Kũsya",
     "Environmental Education": "Ũmanyi wa Mũmanyĩko",
     "Responsible Mining": "Kũimba kwa Ũlũngu", "Responsible  Mining": "Kũimba kwa Ũlũngu",
+    "My Investments": "Uwekezaji Wakwa", "ESG & Compliance": "ESG na Kũtũmĩka Mĩtheto",
+  
+    // ---------------- NEW: Investor portal ----------------
+    "Investor": "Mwekezaji",
+    "Investor type (local or international)": "Aina ya mwekezaji (wa mu Kenya kana wa nje)",
+    "Organisation or company": "Shirika kana kampuni",
+    "Country or county": "Nchi kana kaunti",
+    "Track mining investments, compliance and ESG performance.": "Fuatilia uwekezaji wa madini, utiifu na utendaji wa ESG.",
+    "Track your mining investments, their compliance status and ESG performance.": "Fuatilia uwekezaji wako wa madini, hali yao ya utiifu na utendaji wa ESG.",
+    "Active projects": "Miradi inayoendelea",
+    "Total invested": "Jumla iliyowekezwa",
+    "Compliant": "Inayotii",
+    "No investments yet. Add your first project to begin tracking.": "Bado hakuna uwekezaji. Ongeza mradi wako wa kwanza ili kuanza kufuatilia.",
+    "Add investment": "Ongeza uwekezaji",
+    "Project name": "Jina la mradi",
+    "Mineral": "Madini",
+    "Location": "Eneo",
+    "Invested": "Iliyowekezwa",
+    "Invested amount": "Kiasi kilichowekezwa",
+    "Currency": "Sarafu",
+    "Latitude": "Latitudo",
+    "Longitude": "Longitudo",
+    "Coordinates": "Kuratibu",
+    "Stage": "Hatua",
+    "Preliminary": "Awali",
+    "In production": "Katika uzalishaji",
+    "Closed": "Imefungwa",
+    "Environmental, social and governance indicators for your mining investments.": "Viashiria vya mazingira, jamii na utawala kwa uwekezaji wako wa madini.",
+    "Project": "Mradi",
+    "EIA status": "Hali ya EIA",
+    "Reported incidents": "Matukio yaliyoripotiwa",
+    "Rehabilitation": "Kũtũnga",
+    "ESG score": "Alama ya ESG",
+    "How ESG is scored": "Jinsi ESG inavyopimwa",
+    "EIA licence status and renewal history.": "Hali ya leseni ya EIA na historia ya kuihuisha.",
+    "Community-reported environmental incidents within 5km on the MADINIX map.": "Matukio ya kimazingira yaliyoripotiwa na jamii katika eneo la kilomita 5 kwenye ramani ya MADINIX.",
+    "Rehabilitation records and restoration progress.": "Ivatĩlo ya kũtũnga na maendeleo ya kurejesha.",
+    "Project stage (preliminary/suspended reduce score).": "Hatua ya mradi (awali/ilizimwa hupunguza alama).",
+    "No investments to evaluate yet.": "Bado hakuna uwekezaji wa kutathmini.",
+    "Valid": "Halali",
+    "Pending": "Ĩtetheka",
+    "Expired": "Imeisha muda",
+    "Not started": "Haijaanza",
+    "Community-reported environmental incidents on the MADINIX map.": "Matukio ya kimazingira yaliyoripotiwa na jamii kwenye ramani ya MADINIX.",
+    "Expert verification and compliance documentation.": "Ũtethekĩtwe wa atyaũ na nyaraka za kũtũmĩka mĩtheto.",
+  
+    // ---------------- NEW: Google sign-in / AuthPage ----------------
+    "Continue with Google": "Endelea na Google",
+    "or": "kana",
+    "Google sign-in was cancelled.": "Kũtĩngĩa na Google kũlekĩtwe.",
+    "Your browser blocked the Google popup. Allow popups and try again.": "Kivinjari chaku kĩzuĩte kidirisha cha Google. Ruhusu vidirisha na ũtĩe.",
+    "This Google account is registered for a different portal.": "Akaunt ĩĩ ya Google ĩyandĩkĩtwe kwa lango ĩngĩ.",
+    "Google sign-in is only available for researcher and investor accounts.": "Kũtĩngĩa na Google nĩ kwa akaunt sya asyi na awekezaji.",
+    "That Google account is already in use.": "Akaunt ĩyo ya Google ĩtũmĩkĩtwe.",
+  
+    // ---------------- NEW: Consultation & WhatsApp ----------------
+    "Request a consultation": "Ũlũngĩtu ũsyaũ",
+    "Sending to": "Ĩtũmwa kwa",
+    "Send to any verified expert instead": "Tũma kwa mũtyaũ wesi mũtethekĩtwe karano",
+    "Your request goes to all verified experts. The first to accept can message you. Your phone number is never shared.": "Ũlũngĩtu waku wĩtũmwa kwa atyaũ osi matethekĩtwe. Ũla wa mbee kũtĩkĩlĩka anyala ũtũma ũtumo. Namba yaku ya simu sĩlangwa.",
+    "What do you need?": "Nĩ kĩ ũtetheka?",
+    "Choose a service": "Ũrũa ũtethyo",
+    "General location (village or ward, no exact coordinates)": "Vandũ kwa jumla (mũsyĩ kana wadi, ti kuratibu kamili)",
+    "Describe the help you need": "Ũka ũtethyo ũla ũtetheka",
+    "Your WhatsApp number (with country code)": "Namba yaku ya WhatsApp (hamwe na kodi ya nchi)",
+    "The expert who accepts your request can contact you on this WhatsApp number. It is only shared with them.": "Mũtyaũ ũla ũtĩkĩlĩka ũlũngĩtu waku anyala ũsya kwa namba ĩĩ ya WhatsApp. Ĩtũmĩk nĩwe wiki.",
+    "Send request": "Tũma ũlũngĩtu",
+    "Sending…": "Ĩtũmwa…",
+    "Request": "Ũlũngĩtu",
+    "sent successfully. An expert will be in touch soon.": "ĩtũmĩtwe kwa ũlũngu. Mũtyaũ akaũsya ĩtina wa kahinda gakuhĩ.",
+    "Your request didn't send. Please try again later.": "Ũlũngĩtu waku ndũtũmĩkĩte. Tema ĩngĩ ĩtina.",
+    "Enter a valid WhatsApp number with country code, for example +254 7XX XXX XXX.": "Ĩtĩa namba ya WhatsApp ĩtethekĩtwe hamwe na kodi ya nchi, ta +254 7XX XXX XXX.",
+    "Enter a valid WhatsApp number with country code.": "Ĩtĩa namba ya WhatsApp ĩtethekĩtwe hamwe na kodi ya nchi.",
+    "My requests": "Maũlũngĩtu makwa",
+    "You have not sent any requests yet.": "Ndũtũmĩte ũlũngĩtu wosi nyaka ĩu.",
+    "Waiting for an expert": "Ĩtetheka mũtyaũ",
+    "Accepted": "Yatĩkĩlĩlwe",
+    "Declined": "Yakanĩtwe",
+    "Completed": "Yamalĩtwe",
+    "Mark complete": "Ũka ta yamala",
+    "Hide messages": "Sũvĩa ũtumo",
+    "Message on platform": "Tũma ũtumo kwa jukwaa",
+    "Expert": "Mũtyaũ",
+    "Client": "Mũhũri",
+    "sent to one expert": "ĩtũmĩtwe kwa mũtyaũ ũmwe",
+    "No messages yet. Say hello.": "Tĩ ũtumo nyaka ĩu. Ũka ũvoo.",
+    "Write a message": "Yandĩka ũtumo",
+    "No files yet.": "Tĩ faili nyaka ĩu.",
+    "Allowed files: PDF, PNG, JPG and DOCX.": "Faili sya ĩtĩkĩlĩlwe: PDF, PNG, JPG na DOCX.",
+    "The file is larger than 5 MB.": "Faili nĩ nene kũlĩ 5 MB.",
+    "Add a file (PDF, PNG, JPG or DOCX, up to 5 MB)": "Meda faili (PDF, PNG, JPG kana DOCX, nyaka 5 MB)",
+    "Files": "Faili",
+    "Meetings": "Mĩvoo",
+    "No meetings planned.": "Tĩ mĩvoo ĩpangĩtwe.",
+    "Propose a time (East Africa Time)": "Ũka saa (Saa sya Afrika Mashariki)",
+    "Where or how, for example a site visit or a phone call": "Kũlĩa kana ata, ta kũsya vandũ kana simu",
+    "Propose": "Ũka",
+    "Waiting for answer": "Ĩtetheka ũvoo",
+    "Confirmed": "Yatĩkĩlĩlwe",
+    "Cancelled": "Yalekĩtwe",
+    "Accept": "Tĩkĩlĩka",
+    "Decline": "Ũraata",
+    "Choose a time in the future.": "Ũrũa saa ĩlĩ mbele.",
+    "Rate this expert": "Pima mũtyaũ ũyũ",
+    "Comment (optional)": "Ũvoo (ti ya bata)",
+    "Send rating": "Tũma epimo",
+    "You rated": "Wapimĩte",
+    "Start WhatsApp chat": "Chaka WhatsApp",
+    "WhatsApp client": "WhatsApp mũhũri",
+    "Open WhatsApp": "Yasa WhatsApp",
+    "Let clients reach you on WhatsApp": "Tĩkĩlĩka ahũri makũsya kwa WhatsApp",
+    "Nobody else sees your number, and it applies only to requests you accept after turning this on.": "Tĩ mũndũ ũngĩ ona namba yaku, na ĩtũmĩka kwa maũlũngĩtu ũla ũtĩkĩlĩka ĩtina wa kũyasa.",
+    "WhatsApp is ON": "WhatsApp yasa",
+    "WhatsApp is OFF": "WhatsApp yafungwa",
+    "accepted request(s) currently let the client open WhatsApp.": "maũlũngĩtu matĩkĩlĩlwe rĩu matĩkĩlĩka ahũri kũyasa WhatsApp.",
+    "Your accepted clients": "Ahũri aku matĩkĩlĩlwe",
+    "No accepted requests yet. Once you accept a request under Available Clients, the client appears here so you can WhatsApp them (if they gave a number on the form) or message them on the platform.": "Tĩ maũlũngĩtu matĩkĩlĩlwe nyaka ĩu. Ũtĩkĩlĩka ũlũngĩtu kwa Asyaiwa Aliko, mũhũri onekana haha nĩguo ũtũme WhatsApp (kana ahe namba kwa fomu) kana ũtũme ũtumo kwa jukwaa.",
+    "Chat with your experts": "Ũtumo na atyaũ aku",
+    "Chat with platform support": "Ũtumo na mũtethyo wa jukwaa",
+    "No experts yet. When an expert accepts your request (and has turned WhatsApp on), they appear here. You can always message them inside the platform regardless of WhatsApp.": "Tĩ atyaũ nyaka ĩu. Mũtyaũ atĩkĩlĩka ũlũngĩtu waku (na ayasa WhatsApp), onekana haha. Ũtũmĩka kũtũma ũtumo kwa jukwaa saa syonthe.",
+    "You have two ways to reach an expert on each accepted request: open WhatsApp, or open the in-platform messages (safer and recorded here).": "Ũlĩ na njia ithĩ sya kũfĩka mũtyaũ kwa ũlũngĩtu ũtĩkĩlĩlwe: yasa WhatsApp, kana yasa ũtumo wa jukwaa (ũlũngu na wandĩkĩtwe haha).",
+    "Choose a topic. WhatsApp opens with the message ready to send.": "Ũrũa mũvoo. WhatsApp yasa na ũtumo ũlĩ tayari kũtũmwa.",
+    "The platform's WhatsApp support number has not been added yet. The administrator sets it in": "Namba ya WhatsApp ya mũtethyo wa jukwaa ndĩmedĩtwe nyaka ĩu. Mũtavya aĩka kwa",
+    "Stay safe on WhatsApp": "Kala na ũlũngu kwa WhatsApp",
+    "Never send your password or a one-time code, even to someone who says they work for the platform.": "Ndũgatũma password yaku kana kodi ya ĩmwe, ata kwa mũndũ ũla wĩtĩka nĩ atĩa jukwaa.",
+    "WhatsApp chats happen outside this website. They are not moderated or recorded here.": "Ũtumo wa WhatsApp ũtendekaga nje ya tovuti ĩĩ. Ndũtũmĩkĩtwe kana wandĩkĩtwe haha.",
+    "For an emergency such as a collapse or someone trapped, call 999 or 112. Do not wait for a WhatsApp reply.": "Kwa dharura ta kũgeng'a kana mũndũ kũhĩtĩka, ũka 999 kana 112. Ndũgatĩtya mũvoo wa WhatsApp.",
   
     // ---------------- NEW: Offices & Maps ----------------
     "NEMA County Offices": "Ofisi sya Kaunti sya NEMA",
@@ -26,7 +153,7 @@ export default {
     "Search by town, county or jurisdiction…": "Sya kwa mũsyĩ, kaunti kana ũtavya…",
     "No office found.": "Tĩ ofisi ĩla yonekete.",
     "match": "tũnganĩ", "matches": "tũnganĩ",
-
+  
     // ---------------- NEW: Map Categories & Admin ----------------
     "Abandoned mining pit": "Ĩlĩma ya kũimba ĩtĩĩwe",
     "Environmental incident": "Ĩndũ sya mũmanyĩko",
@@ -68,7 +195,7 @@ export default {
     "Location not found in Kenya. Try a different name.": "Vandũ vatonekete Kenya. Tema ĩtĩwa ingĩ.",
     "Search failed. Check your internet.": "Ũsyaũ watanyĩtĩkĩte. Sya internet yaku.",
     "Search": "Sya",
-
+  
     // ---------------- NEW: Education & Guides ----------------
     "Mining education": "Ũmanyi wa Kũimba",
     "General learning material on responsible mining of any mineral, from small-scale miners to larger operators. It is not a substitute for a site assessment. It gives principles, not sizes or designs: those must come from a qualified mining engineer or a licensed EIA expert.": "Ĩndũ sya ũmanyi wa kũimba mĩvya kwa ũlũngu, kuuma kwa aimbi acio na nini nyaka akũũ. Ti kĩndũ kĩa kũtũnga vandũ. Ĩheana mĩtũa, ti ĩndũ sya gũtũma kana mĩvango: isio nĩ sya kuuma kwa injinia wa kũimba kana mũtyaũ wa EIA mũlĩ na leseni.",
@@ -88,7 +215,7 @@ export default {
     "Quarries and construction minerals": "Vandũ va gũkũra na mĩvya ya gũaka",
     "Salts, fluorspar and gemstones": "Chumvi, fluorspar na mĩvya ya ũlĩmu",
     "Mineral sands, rare earths and radioactive minerals": "Mũsenyi wa mĩvya, thĩ ĩtetheka na mĩvya ya mwando",
-
+  
     // ---------------- NEW: Library ----------------
     "Environmental regulations and mining compliance in Kenya": "Mĩtheto ya mũmanyĩko na kũtũmĩka kũimba Kenya",
     "Official websites and authorities": "Tovuti sya ũtavya na ataũ",
@@ -118,7 +245,7 @@ export default {
     "Access": "Ũingĩli",
     "Contact": "Ũsyaũ",
     "Source": "Enyiyie",
-
+  
     // ---------------- NEW: Discussions & Search ----------------
     "Please remove phone numbers and other personal contact details.": "Khola ũlũngĩtu namba sya simu na ĩndũ ingĩ sya mũndũ.",
     "Discussion not found.": "Ũvoo ũtanyolekete.",
@@ -150,7 +277,7 @@ export default {
     "Nothing found. Try a different word, such as mercury, NEMA, permit or shaft.": "Tĩ kĩndũ kĩnyonekete. Tema kĩndũ kĩngĩ, ta mercury, NEMA, leseni kana ĩlĩma.",
     "EIA experts": "Atyaũ wa EIA",
     "Community stories": "Mĩsango ya andũ",
-
+  
     // ---------------- NEW: RehabLog ----------------
     "Rehabilitation log": "Ivatĩlo ya kũtũnga",
     "Record what you do to restore the land: refilling pits, fencing, replanting, erosion control. A written record helps you plan, and helps when you speak to NEMA or an EIA expert. Only you can see it.": "Yandĩka kĩndũ kĩla ũtenda kũtũnga thĩ: kũhĩyisa mĩlĩma, kũhĩnga, kũhandĩ mĩtĩ, kũtũnga thĩ. Ivatĩlo ĩyandĩkĩtwe ĩkonya gũpanga, na ĩkonya ĩlĩa ũlĩa NEMA kana mũtyaũ wa EIA. Nĩ wega gũona.",
@@ -166,7 +293,7 @@ export default {
     "Delete": "Futa",
     "No records yet.": "Tĩ ivatĩlo nyaka ĩu.",
     "activities done": "mĩtendya yamala",
-
+  
     // ---------------- Dashboard ----------------
     "Logout": "Ũka", "Language": "Mũtheto", "Search laws, experts, stories": "Sya mĩtheto, atyaũ, mĩsango",
     "Welcome": "Wĩkala", "Send": "Tũma", "Save": "Ika", "Account status": "Ũlũngu wa akaunt",
@@ -175,14 +302,12 @@ export default {
     "Your account is Active and your profile is visible to miners.": "Akaunt yaku nĩ Ĩtũmĩka na profaili yaku yonekana kwa aimbi.",
     "Your EIA licence is awaiting review by the administrator. Your profile stays hidden from miners until you are approved.": "Leseni yaku ya EIA ĩtetheka kwa mũtavya. Profaili yaku ĩkala ĩsũvĩtwe kwa aimbi mpa ĩtũmĩka.",
     "Use the AI Research Assistant to explore mining and environmental topics. The library and discussions come next.": "Tũmĩa Mũtethya wa AI wa Kũsya kũsya ũvoo wa kũimba na mũmanyĩko. Maktaba na mĩvoo ĩũka ĩtina.",
-    
+  
     // --- MISSING KEYS ADDED HERE (From the screenshot) ---
     "Your EIA licence from NEMA comes first, before your mining licence. Use the AI assistant for guidance and EIA Experts to find a verified professional.": "Leseni yaku ya EIA kuuma kwa NEMA yĩũka mbee, mbee wa leseni yaku ya kũimba. Tũmĩa mũtethya wa AI kwa ũtongo na Atyaũ wa EIA kwa kũlũka mũtyaũ mũtethekĩtwe.",
     "Know a law we're missing? Suggest it": "Ũmanyĩ mũtheto tũtakwatĩte? Ũka",
-    "Find a NEMA County Office": "Lũka Ofisi ya Kaunti ya NEMA",
-    "Find a Mining Regional Office": "Lũka Ofisi ya Mkoa ya Kũimba",
     // ----------------------------------------------------
-
+  
     "Cannot reach the server. Check your internet connection.": "Ĩtanyala kũfĩka server. Sya ũtũngi waku wa internet.",
     "Ask about mining, safety, EIA or the law": "Ũlya kũsu ũvoo wa kũimba, ũlũngu, EIA kana mũtheto", "Listening… speak now": "Nũsya… ũka sasa", "Voice language": "Mũtheto wa ĩtũmo",
   
@@ -267,4 +392,4 @@ export default {
     "Responsible Mineral mining": "Kũimba Mĩvya kwa Ũlũngu",
     "Hello. Ask me anything about responsible  mining, safety, EIA or Kenyan environmental rules. You can type or tap the microphone.": "Ũvoo. Ũlya ĩndũ yonthe kũsu kũimba kwa ũlũngu, ũlũngu, EIA kana mĩtheto ya mũmanyĩko ya Kenya. Ũtũmĩka kũyandĩka kana kũtĩa maikrofon.",
     "Hello. Ask me about mineral mining, environmental impacts, EIA or sustainable mining": "Ũvoo. Ũlya kũsu kũimba mĩvya, ũtũa wa mũmanyĩko, EIA kana kũimba kwa mbele",
-};
+  };

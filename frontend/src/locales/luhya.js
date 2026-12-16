@@ -16,7 +16,7 @@ export default {
     "Environmental Education": "Enyanja y'Eshialo",
     "Responsible Mining": "Okhupala kwa Obukani", "Responsible  Mining": "Okhupala kwa Obukani",
     "My Investments": "Uwekezaji Bwane", "ESG & Compliance": "ESG n'Okhurumirira Emilawu",
-
+  
     // ---------------- NEW: Investor portal ----------------
     "Investor": "Mwekezaji",
     "Investor type (local or international)": "Aina ya mwekezaji (wa mu Kenya kana wa nje)",
@@ -60,7 +60,7 @@ export default {
     "Not started": "Haijaanza",
     "Community-reported environmental incidents on the MADINIX map.": "Matukio ya kimazingira yaliyoripotiwa na jamii kwenye ramani ya MADINIX.",
     "Expert verification and compliance documentation.": "Uthibitisho wa wataalamu na nyaraka za utiifu.",
-
+  
     // ---------------- NEW: Google sign-in / AuthPage ----------------
     "Continue with Google": "Endelea na Google",
     "or": "kana",
@@ -69,7 +69,80 @@ export default {
     "This Google account is registered for a different portal.": "Akaunti hii ya Google imesajiliwa kwa lango tofauti.",
     "Google sign-in is only available for researcher and investor accounts.": "Kuingia na Google kunapatikana tu kwa akaunti za watafiti na wawekezaji.",
     "That Google account is already in use.": "Akaunti hiyo ya Google tayari inatumika.",
-
+  
+    // ---------------- NEW: Consultation & WhatsApp ----------------
+    "Request a consultation": "Ranga obukwa",
+    "Sending to": "Etũmwa khu",
+    "Send to any verified expert instead": "Tuma khu omumanyi wesi wetĩtĩkibwe karano",
+    "Your request goes to all verified experts. The first to accept can message you. Your phone number is never shared.": "Obusabi bwako bwitsa khu abamanyi bosi abatĩtĩkibwe. Owa mbeli okhutĩkĩrĩkha anyala okhuranga obukwa. Namba yako ya simu silangwa tawe.",
+    "What do you need?": "Ni shina usabire?",
+    "Choose a service": "Rũa obukonyi",
+    "General location (village or ward, no exact coordinates)": "Ahantu habarasa (musalaba kana wadi, si kuratibu kamili)",
+    "Describe the help you need": "Ranga obukonyi bwokhutĩtĩka",
+    "Your WhatsApp number (with country code)": "Namba yako ya WhatsApp (hamwe na kodi ya nchi)",
+    "The expert who accepts your request can contact you on this WhatsApp number. It is only shared with them.": "Omumanyi wetĩkĩrĩkha obusabi bwako anyala okhukhwolola khu namba iyi ya WhatsApp. Elangwa khũ ye wiki.",
+    "Send request": "Tuma obusabi",
+    "Sending…": "Etũmwa…",
+    "Request": "Obusabi",
+    "sent successfully. An expert will be in touch soon.": "etũmĩtwe bulayi. Omumanyi alakhulolola hĩhaba.",
+    "Your request didn't send. Please try again later.": "Obusabi bwako sĩbwatũmwa. Khola otheme rindi khale.",
+    "Enter a valid WhatsApp number with country code, for example +254 7XX XXX XXX.": "ĩtĩa namba ya WhatsApp iyi bulayi hamwe na kodi ya nchi, ta +254 7XX XXX XXX.",
+    "Enter a valid WhatsApp number with country code.": "ĩtĩa namba ya WhatsApp iyi bulayi hamwe na kodi ya nchi.",
+    "My requests": "Obusabi bwane",
+    "You have not sent any requests yet.": "Sĩwatũma obusabi bwosi nyaka rũu.",
+    "Waiting for an expert": "Hĩtĩka omumanyi",
+    "Accepted": "Yatĩkĩrĩkha",
+    "Declined": "Yakanwa",
+    "Completed": "Yamalĩkha",
+    "Mark complete": "Ket khu yamala",
+    "Hide messages": "Hitha obukwa",
+    "Message on platform": "Tuma obukwa khu jukwaa",
+    "Expert": "Omumanyi",
+    "Client": "Omuhuri",
+    "sent to one expert": "etũmĩtwe khu omumanyi umwe",
+    "No messages yet. Say hello.": "Tĩ obukwa nyaka rũu. Ranga obukwa.",
+    "Write a message": "Yandika obukwa",
+    "No files yet.": "Tĩ faili nyaka rũu.",
+    "Allowed files: PDF, PNG, JPG and DOCX.": "Faili chitĩkĩrĩkha: PDF, PNG, JPG na DOCX.",
+    "The file is larger than 5 MB.": "Faili ni khongo okhushila 5 MB.",
+    "Add a file (PDF, PNG, JPG or DOCX, up to 5 MB)": "Meda faili (PDF, PNG, JPG kana DOCX, nyaka 5 MB)",
+    "Files": "Faili",
+    "Meetings": "Embiro",
+    "No meetings planned.": "Tĩ embiro chapangwa.",
+    "Propose a time (East Africa Time)": "Ranga thaa (Thaa cha Afrika Mashariki)",
+    "Where or how, for example a site visit or a phone call": "Hena kana nade, ta okhurenja eshialo kana simu",
+    "Propose": "Ranga",
+    "Waiting for answer": "Hĩtĩka obukwa",
+    "Confirmed": "Yatĩkĩrĩkha",
+    "Cancelled": "Yalekwa",
+    "Accept": "Tĩkĩrĩkha",
+    "Decline": "Kana",
+    "Choose a time in the future.": "Rũa thaa ili mbeli.",
+    "Rate this expert": "Pima omumanyi uyu",
+    "Comment (optional)": "Obukwa (si lirũhi)",
+    "Send rating": "Tuma epimo",
+    "You rated": "Wapimire",
+    "Start WhatsApp chat": "Chaka WhatsApp",
+    "WhatsApp client": "WhatsApp omuhuri",
+    "Open WhatsApp": "Yasa WhatsApp",
+    "Let clients reach you on WhatsApp": "Tĩkĩrĩkha abalayi bakhufikile khu WhatsApp",
+    "Nobody else sees your number, and it applies only to requests you accept after turning this on.": "Tĩ omundu undi alola namba yako, na etũmĩka mana khu busabi bwokhutĩkĩrĩkha thutha wa okhuyasa.",
+    "WhatsApp is ON": "WhatsApp yasa",
+    "WhatsApp is OFF": "WhatsApp yafungwa",
+    "accepted request(s) currently let the client open WhatsApp.": "obusabi bwatĩkĩrĩkhwa buliho rũu bwitĩkĩrĩkha omuhuri okhuyasa WhatsApp.",
+    "Your accepted clients": "Abalayi bako abatĩkĩrĩkhwa",
+    "No accepted requests yet. Once you accept a request under Available Clients, the client appears here so you can WhatsApp them (if they gave a number on the form) or message them on the platform.": "Tĩ busabi bwatĩkĩrĩkhwa nyaka rũu. Watĩkĩrĩkha obusabi khũ Abalayi Bali Mbeli, omuhuri alangwa hano kho omutume WhatsApp (kana ahere namba khu fomu) kana omurange obukwa khu jukwaa.",
+    "Chat with your experts": "Obukwa n'abamanyi bako",
+    "Chat with platform support": "Obukwa n'obukonyi bwa jukwaa",
+    "No experts yet. When an expert accepts your request (and has turned WhatsApp on), they appear here. You can always message them inside the platform regardless of WhatsApp.": "Tĩ abamanyi nyaka rũu. Omumanyi atĩkĩrĩkha obusabi bwako (na ayasa WhatsApp), alangwa hano. Watĩkĩrĩkha okhumuranga obukwa khu jukwaa thaa chiosi.",
+    "You have two ways to reach an expert on each accepted request: open WhatsApp, or open the in-platform messages (safer and recorded here).": "Ori na njia chigiri chokhufikila omumanyi khu busabi bwatĩkĩrĩkhwa: yasa WhatsApp, kana yasa obukwa bwa jukwaa (bwobukani ne bwayandikwa hano).",
+    "Choose a topic. WhatsApp opens with the message ready to send.": "Rũa omukowa. WhatsApp yasa n'obukwa bwali tayari okhutũmwa.",
+    "The platform's WhatsApp support number has not been added yet. The administrator sets it in": "Namba ya WhatsApp ya obukonyi bwa jukwaa sĩyamedwa nyaka rũu. Omutavya ayiika khu",
+    "Stay safe on WhatsApp": "Khala nobukani khu WhatsApp",
+    "Never send your password or a one-time code, even to someone who says they work for the platform.": "Ota tama password yako kana kodi ya lũmwe, ata khu omundu uri okhutĩkĩra ni atĩra jukwaa.",
+    "WhatsApp chats happen outside this website. They are not moderated or recorded here.": "Obukwa bwa WhatsApp butendekha inyuma ya tovuti iyi. Sĩbuhunjwa kana okhuyandikwa hano.",
+    "For an emergency such as a collapse or someone trapped, call 999 or 112. Do not wait for a WhatsApp reply.": "Khu dharura ta okhukalukha kana omundu okhuhĩtĩka, khwolola 999 kana 112. Ota hĩtĩka obukwa bwa WhatsApp.",
+  
     // ---------------- NEW: Offices & Maps ----------------
     "NEMA County Offices": "Ofisi cha Kaunti cha NEMA",
     "Mining Regional Offices": "Ofisi cha Mkoa cha Okhupala",
@@ -80,7 +153,7 @@ export default {
     "Search by town, county or jurisdiction…": "Renja kwa dala, kaunti kana obukhulundu…",
     "No office found.": "Tĩ ofisi eyanyolekha.",
     "match": "tũnganĩ", "matches": "tũnganĩ",
-
+  
     // ---------------- NEW: Map Categories & Admin ----------------
     "Abandoned mining pit": "Irĩma ly'okhupala lyatigwa",
     "Environmental incident": "Ebintu bibiwa mu eshialo",
@@ -122,7 +195,7 @@ export default {
     "Location not found in Kenya. Try a different name.": "Ahantu halanyolekha mu Kenya. Tema ritwa lindi.",
     "Search failed. Check your internet.": "Okhurenja khulalũka. Renja internet yacho.",
     "Search": "Renja",
-
+  
     // ---------------- NEW: Education & Guides ----------------
     "Mining education": "Enyanja y'Okhupala",
     "General learning material on responsible mining of any mineral, from small-scale miners to larger operators. It is not a substitute for a site assessment. It gives principles, not sizes or designs: those must come from a qualified mining engineer or a licensed EIA expert.": "Enyanja y'okhupala ebinyũ kwa obukani, okhurula khu abapali bachache nyaka abakhongo. Si eshindu ya okhukalukha eshialo. Iha emĩtũa, si ebikali kana emilimo: ebĩtĩtĩka okhurula khu injinia w'okhupala kana omumanyi wa EIA olieseni.",
@@ -142,7 +215,7 @@ export default {
     "Quarries and construction minerals": "Ahantu h'okhukũra n'ebinyũ by'okhuyaka",
     "Salts, fluorspar and gemstones": "Chumvi, fluorspar n'ebinyũ by'omurimu",
     "Mineral sands, rare earths and radioactive minerals": "Omusenyi w'ebinyũ, thĩ eyatĩka n'ebinyũ by'emwando",
-
+  
     // ---------------- NEW: Library ----------------
     "Environmental regulations and mining compliance in Kenya": "Emilawu cha eshialo n'okhurumirira okhupala mu Kenya",
     "Official websites and authorities": "Tovuti cha obutavya n'abakhulundu",
@@ -172,7 +245,7 @@ export default {
     "Access": "Okhwinjira",
     "Contact": "Obukwa",
     "Source": "Enyiyie",
-
+  
     // ---------------- NEW: Discussions & Search ----------------
     "Please remove phone numbers and other personal contact details.": "Khola omurandĩ namba cha simu n'ebindi bieshindu bia omundu.",
     "Discussion not found.": "Embiro sĩyanyolekha.",
@@ -204,7 +277,7 @@ export default {
     "Nothing found. Try a different word, such as mercury, NEMA, permit or shaft.": "Tĩ eshindu eyanyolekha. Tema eshindu esindi, ta mercury, NEMA, leseni kana irima.",
     "EIA experts": "Abamanyi ba EIA",
     "Community stories": "Embiro cha abandu",
-
+  
     // ---------------- NEW: RehabLog ----------------
     "Rehabilitation log": "Ebooki y'okhukalukha",
     "Record what you do to restore the land: refilling pits, fencing, replanting, erosion control. A written record helps you plan, and helps when you speak to NEMA or an EIA expert. Only you can see it.": "Yandika eshindu eshio tenda okhukalukha eshialo: okhwĩyisa ebirima, okhukinga, okhupanda emĩtĩ, okhukalukha eshialo. Ebooki eyandĩkĩtwe ĩkonya okhupanga, na ĩkonya nibaria NEMA kana omumanyi wa EIA. Ni eshie onyala okhulola.",
@@ -220,7 +293,7 @@ export default {
     "Delete": "Futa",
     "No records yet.": "Tĩ ebooki nyaka rũu.",
     "activities done": "emilimo yamala",
-
+  
     // ---------------- Dashboard ----------------
     "Logout": "Rula", "Language": "Olulimi", "Search laws, experts, stories": "Renja emilawu, abamanyi, embiro",
     "Welcome": "Wikhala", "Send": "Tuma", "Save": "Ika", "Account status": "Obukani bw'akaunti",
@@ -229,17 +302,15 @@ export default {
     "Your account is Active and your profile is visible to miners.": "Akaunti yacho nĩ Eketũmĩka na profaili yacho yonekana khũ abapali.",
     "Your EIA licence is awaiting review by the administrator. Your profile stays hidden from miners until you are approved.": "Leseni yacho ya EIA etĩtĩka khũ omutavya. Profaili yacho ekala ehithibwe khũ abapali mpa etĩkĩrĩkha.",
     "Use the AI Research Assistant to explore mining and environmental topics. The library and discussions come next.": "Tũmĩra Omukonyi wa AI wa Okhurenja okhurenja embiro ch'okhupala n'eshialo. Maktaba n'embiro chĩkha inyuma.",
-
+  
     // --- MISSING KEYS ADDED HERE (From the screenshot) ---
     "Your EIA licence from NEMA comes first, before your mining licence. Use the AI assistant for guidance and EIA Experts to find a verified professional.": "Leseni yacho ya EIA okhurula khu NEMA yitsa mbeli, mbeli wa leseni yacho y'okhupala. Tũmĩra omukonyi wa AI kwa obukonyi n'Abamanyi ba EIA kwa okhurenja omumanyi wetĩtĩkibwe.",
     "Know a law we're missing? Suggest it": "Omanyĩte omulawu kwatakhwa nako? Ranga",
-    "Find a NEMA County Office": "Renja Ofisi ya Kaunti ya NEMA",
-    "Find a Mining Regional Office": "Renja Ofisi ya Mkoa ya Okhupala",
     // ----------------------------------------------------
-
+  
     "Cannot reach the server. Check your internet connection.": "Etanyala okhufika server. Renja obutũngi bwako bwa internet.",
     "Ask about mining, safety, EIA or the law": "Ria embiro ch'okhupala, obukani, EIA kana omulawu", "Listening… speak now": "Nĩwurikĩra… ria rũu", "Voice language": "Olulimi lw'ebitũmo",
-
+  
     // ---------------- Sign in / register / reset ----------------
     "Administrator sign in": "Okhutĩngĩa khwa omutavya", "Administrator": "Omutavya",
     "Mineral miner": "Omupali wa Ebinyũ", "Mineral Miner": "Omupali wa Ebinyũ",
@@ -264,14 +335,14 @@ export default {
     "Professional qualifications": "Enyanja ya omumanyi", "Areas of expertise": "Ebivandũ by'enyanya", "Years of experience": "Emiaka ya enyanya",
     "Institution or university": "Sukulu kana yunivesiti", "Course or discipline": "Kosi kana olulimi", "Research interests": "Ebindũ by'okhurenja",
     "County or location": "Kaunti kana ũvandũ", "Phone number (optional, for password reset)": "Namba ya simu (etĩtĩka, kwa okhukalukha egehitho)",
-
+  
     // ---------------- Landing page (old text kept; both with and without the final full stop) ----------------
     "Responsible Mineral Extraction and Environmental Protection Platform": "Jukwaa ya Okhupala Ebinyũ kwa Obukani n'Okhulinda Eshialo",
     "An intelligent platform connecting miners, environmental experts and researchers to promote safe, sustainable and responsible extraction of the earth's valuable minerals and materials": "Jukwaa ya enyanya erĩtũnganĩtye abapali, abamanyi ba eshialo n'abarerenji kwa okhukonya okhupala kwa obukani, kwa mbeli na kwa obukani ebinyũ n'ebindũ bya thĩ ebĩtĩtĩka",
     "An intelligent platform connecting miners, environmental experts and researchers to promote safe, sustainable and responsible extraction of the earth's valuable minerals and materials.": "Jukwaa ya enyanya erĩtũnganĩtye abapali, abamanyi ba eshialo n'abarerenji kwa okhukonya okhupala kwa obukani, kwa mbeli na kwa obukani ebinyũ n'ebindũ bya thĩ ebĩtĩtĩka.",
     "Consult before you mine. Protect lives. Protect the environment.": "Ria mbeli wa okhupala. Linda obutũmĩku. Linda eshialo.",
     "Get started": "Umba",
-
+  
     // ---------------- Landing page (new design) ----------------
     "How It Works": "Ũtendekya bwa Kĩtũmĩka", "Resources": "Ebindũ", "About": "Khũria", "Contact": "Obukwa", "Menu": "Menyu",
     "Responsible mining platform for Kenya": "Jukwaa ya okhupala kwa obukani ya Kenya",
@@ -321,4 +392,4 @@ export default {
     "Responsible Mineral mining": "Okhupala Ebinyũ kwa Obukani",
     "Hello. Ask me anything about responsible  mining, safety, EIA or Kenyan environmental rules. You can type or tap the microphone.": "Obukwa. Ria ebindũ biothe kũsu okhupala kwa obukani, obukani, EIA kana emilawu cha eshialo cha Kenya. Ũtũmĩka okhuyandika kana okhutĩa maikrofon.",
     "Hello. Ask me about mineral mining, environmental impacts, EIA or sustainable mining": "Obukwa. Ria kũsu okhupala ebinyũ, ebindũ bya eshialo, EIA kana okhupala kwa mbeli",
-};
+  };

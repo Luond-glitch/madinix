@@ -4,30 +4,32 @@ import { getDownloadURL, ref as sref, uploadBytes } from "firebase/storage";
 import { db, storage } from "../lib/firebase.js";
 import { useAuth } from "../lib/auth.jsx";
 import { SERVICES, friendly, fmtDate, newest, toDate, useDocLive, useQ } from "../lib/data.js";
-import { sendNotification } from "../lib/notify.js"; // ✅ IMPORT HELPER
+import { sendNotification } from "../lib/notify.js";
 
 const STATUS = { open: ["Waiting for an expert", "bg-white/20 text-goldhi"], accepted: ["Accepted", "bg-gradient-to-b from-goldhi to-gold text-canopy"],
                  declined: ["Declined", "bg-red-200 text-red-900"], closed: ["Completed", "bg-white/20 text-white"] };
 const FILE_TYPES = { "application/pdf": 1, "image/png": 1, "image/jpeg": 1, "application/vnd.openxmlformats-officedocument.wordprocessingml.document": 1 };
+
+// Normalize a phone/WhatsApp input to digits only
+const digitsOnly = (s) => String(s || "").replace(/\D/g, "");
 
 // ✅ MSGS NOW RECEIVES THE REQUEST OBJECT
 function Msgs({ id, open, request }) {
   const { user } = useAuth(); const [text, setText] = useState(""); const [err, setErr] = useState(""); const end = useRef(null);
   const { data: msgs, error } = useQ(() => query(collection(db, "requests", id, "messages"), orderBy("createdAt")), [id]);
   useEffect(() => { end.current?.scrollIntoView({ behavior: "smooth" }); }, [msgs?.length]);
-  
+
   const send = async (e) => {
     e.preventDefault(); const body = text.trim(); if (!body) return;
-    try { 
-      await addDoc(collection(db, "requests", id, "messages"), { senderId: user.uid, body, createdAt: serverTimestamp() }); 
-      
-      // ✅ NOTIFY OTHER PARTY
+    try {
+      await addDoc(collection(db, "requests", id, "messages"), { senderId: user.uid, body, createdAt: serverTimestamp() });
+
       if (request) {
         const otherId = request.minerId === user.uid ? request.expertId : request.minerId;
-        await sendNotification(otherId, `New message on ${request.ref}`);
+        if (otherId) await sendNotification(otherId, `New message on ${request.ref}`);
       }
-      
-      setText(""); setErr(""); 
+
+      setText(""); setErr("");
     } catch (x) { setErr(friendly(x)); }
   };
 
@@ -51,7 +53,7 @@ function Files({ id, open, request }) {
   const { user } = useAuth(); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
   const { data } = useQ(() => collection(db, "requests", id, "files"), [id]);
   const files = [...(data || [])].sort(newest);
-  
+
   const upload = async (e) => {
     const file = e.target.files[0]; e.target.value = ""; if (!file) return;
     if (!FILE_TYPES[file.type]) return setErr("Allowed files: PDF, PNG, JPG and DOCX.");
@@ -61,18 +63,17 @@ function Files({ id, open, request }) {
       const name = file.name.replace(/[^A-Za-z0-9._ -]/g, "_").slice(0, 100); const path = `requests/${id}/${Date.now()}-${name}`;
       await uploadBytes(sref(storage, path), file, { contentType: file.type });
       await addDoc(collection(db, "requests", id, "files"), { name, size: file.size, path, contentType: file.type, uploaderId: user.uid, createdAt: serverTimestamp() });
-      
-      // ✅ NOTIFY OTHER PARTY
+
       if (request) {
         const otherId = request.minerId === user.uid ? request.expertId : request.minerId;
-        await sendNotification(otherId, `New file on ${request.ref}: ${name}`);
+        if (otherId) await sendNotification(otherId, `New file on ${request.ref}: ${name}`);
       }
-      
+
     } catch (x) { setErr(friendly(x)); } finally { setBusy(false); }
   };
-  
+
   const download = async (f) => { try { window.open(await getDownloadURL(sref(storage, f.path)), "_blank", "noopener,noreferrer"); } catch (x) { setErr(friendly(x)); } };
-  
+
   return (
     <div>{data && !files.length && <p className="text-sm text-white/70">No files yet.</p>}
       <ul className="space-y-1 text-sm">{files.map((f) => <li key={f.id}><button onClick={() => download(f)} className="glow font-semibold text-goldhi underline">{f.name}</button> <span className="text-moss">· {f.uploaderId === user.uid ? "you" : "other person"} · {Math.max(1, Math.round(f.size / 1024))} KB</span></li>)}</ul>
@@ -87,34 +88,32 @@ function Meetings({ id, open, request }) {
   const { user } = useAuth(); const [err, setErr] = useState(""); const [when, setWhen] = useState(""); const [note, setNote] = useState("");
   const { data } = useQ(() => collection(db, "requests", id, "appointments"), [id]);
   const list = [...(data || [])].sort((a, b) => String(a.startsAt).localeCompare(String(b.startsAt)));
-  
+
   const propose = async (e) => {
     e.preventDefault(); if (new Date(when) < new Date(Date.now() - 86400000)) return setErr("Choose a time in the future.");
-    try { 
-      await addDoc(collection(db, "requests", id, "appointments"), { startsAt: when, note: note || null, proposedBy: user.uid, status: "proposed", createdAt: serverTimestamp() }); 
-      
-      // ✅ NOTIFY OTHER PARTY
+    try {
+      await addDoc(collection(db, "requests", id, "appointments"), { startsAt: when, note: note || null, proposedBy: user.uid, status: "proposed", createdAt: serverTimestamp() });
+
       if (request) {
         const otherId = request.minerId === user.uid ? request.expertId : request.minerId;
-        await sendNotification(otherId, `A meeting time was proposed on ${request.ref}`);
+        if (otherId) await sendNotification(otherId, `A meeting time was proposed on ${request.ref}`);
       }
 
       setWhen(""); setNote(""); setErr(""); }
     catch (x) { setErr(friendly(x)); }
   };
-  
-  const act = async (aid, status) => { 
-    try { 
-      await updateDoc(doc(db, "requests", id, "appointments", aid), { status }); 
-      
-      // ✅ NOTIFY OTHER PARTY
+
+  const act = async (aid, status) => {
+    try {
+      await updateDoc(doc(db, "requests", id, "appointments", aid), { status });
+
       if (request) {
         const otherId = request.minerId === user.uid ? request.expertId : request.minerId;
-        await sendNotification(otherId, `Meeting on ${request.ref} was ${status}.`);
+        if (otherId) await sendNotification(otherId, `Meeting on ${request.ref} was ${status}.`);
       }
-    } catch (x) { setErr(friendly(x)); } 
+    } catch (x) { setErr(friendly(x)); }
   };
-  
+
   const S = { proposed: "Waiting for answer", confirmed: "Confirmed", declined: "Declined", cancelled: "Cancelled" };
   return (
     <div>{data && !list.length && <p className="text-sm text-white/70">No meetings planned.</p>}
@@ -131,8 +130,8 @@ function Meetings({ id, open, request }) {
   );
 }
 
-// ✅ THREAD NOW PASSES THE REQUEST OBJECT
-function Thread({ id, open, request }) {
+// ✅ FIXED: Added `export` so WhatsApp.jsx can import Thread
+export function Thread({ id, open, request }) {
   const [tab, setTab] = useState("msg");
   return (
     <div className="mt-3 rounded-xl border border-gold/30 bg-black/20 p-3">
@@ -157,10 +156,20 @@ function RatingBox({ r }) {
   );
 }
 
-function WhatsApp({ r }) {   
-  const digits = String(r.waNumber || "").replace(/\D/g, "");
+// WhatsApp button — guarded so it only renders when there's a valid number
+function WhatsApp({ r }) {
+  const digits = digitsOnly(r.waNumber);
+  if (digits.length < 8) return null;
   const url = `https://wa.me/${digits}?text=${encodeURIComponent(`Hello, this is about request ${r.ref} on the Responsible Gold Mining Platform.`)}`;
   return <a href={url} target="_blank" rel="noopener noreferrer" className="btn btn-gold">Start WhatsApp chat</a>;
+}
+
+// Expert-side WhatsApp to the client (uses clientWhatsapp stored on accept)
+function WhatsAppClient({ r }) {
+  const digits = digitsOnly(r.clientWhatsapp);
+  if (digits.length < 8) return null;
+  const url = `https://wa.me/${digits}?text=${encodeURIComponent(`Hello, this is about request ${r.ref} on the Responsible Gold Mining Platform.`)}`;
+  return <a href={url} target="_blank" rel="noopener noreferrer" className="btn btn-gold">WhatsApp client</a>;
 }
 
 function MinerAlias({ id }) {
@@ -188,51 +197,117 @@ function RequestCard({ r, children, who }) {
 
 const closeRequest = (id) => updateDoc(doc(db, "requests", id), { status: "closed", closedAt: serverTimestamp() });
 
-// ✅ MINER REQUESTS NOTIFIES EXPERT WHEN REQUEST CREATED
+// ✅ MINER / RESEARCHER / INVESTOR REQUESTS
 export function MinerRequests({ target, clearTarget }) {
-  const { user } = useAuth(); const [f, setF] = useState({ service: "", location: "", description: "" }); const [busy, setBusy] = useState(false); const [err, setErr] = useState("");
+  const { user } = useAuth();
+  const [f, setF] = useState({ service: "", location: "", description: "", whatsapp: "" });
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const [ok, setOk] = useState("");              // ✅ success message state
   const { data, error } = useQ(() => query(collection(db, "requests"), where("minerId", "==", user.uid)), [user.uid]);
   const items = [...(data || [])].sort(newest);
-  
+
+  // Prefill WhatsApp from the profile if available (helps miners; Google users must type it)
+  useEffect(() => {
+    const existing = user?.whatsapp || user?.phone || "";
+    if (existing) setF((prev) => (prev.whatsapp ? prev : { ...prev, whatsapp: existing }));
+  }, [user]); // eslint-disable-line
+
+  // Auto-hide the success banner after a while
+  useEffect(() => {
+    if (!ok) return;
+    const t = setTimeout(() => setOk(""), 8000);
+    return () => clearTimeout(t);
+  }, [ok]);
+
   const submit = async (e) => {
-    e.preventDefault(); setBusy(true); setErr("");
+    e.preventDefault();
+    setBusy(true); setErr(""); setOk("");        // ✅ clear previous messages
     try {
+      const wa = digitsOnly(f.whatsapp);
+      if (wa.length < 8) throw new Error("Enter a valid WhatsApp number with country code, for example +254 7XX XXX XXX.");
+
       const r = doc(collection(db, "requests")); const b = writeBatch(db);
       const refStr = `REQ-${r.id.slice(0, 5).toUpperCase()}`;
-      b.set(r, { ref: refStr, minerId: user.uid, targetExpertId: target?.id ?? null, expertId: null, service: f.service, location: f.location.trim(), description: f.description.trim(), status: "open", createdAt: serverTimestamp() });
-      b.set(doc(r, "parties", "miner"), { alias: user.username });
-      await b.commit(); 
-      
-      // ✅ NOTIFY EXPERT (if targeted)
+      b.set(r, {
+        ref: refStr,
+        minerId: user.uid,
+        targetExpertId: target?.id ?? null,
+        expertId: null,
+        service: f.service,
+        location: f.location.trim(),
+        description: f.description.trim(),
+        whatsapp: wa,
+        status: "open",
+        createdAt: serverTimestamp(),
+      });
+      // ✅ safe alias: never undefined (falls back to fullName / email / uid)
+      const alias = (user.alias || user.username || user.fullName || (user.email ? String(user.email).split("@")[0] : "") || "client").trim().slice(0, 40);
+      b.set(doc(r, "parties", "miner"), { alias: alias.length >= 3 ? alias : `user-${String(user.uid).slice(0, 6)}` });
+      await b.commit();
+
       if (target?.id) {
         await sendNotification(target.id, `New consultation request ${refStr}: ${f.service}`);
       }
 
-      setF({ service: "", location: "", description: "" }); clearTarget();
-    } catch (x) { setErr(friendly(x)); } finally { setBusy(false); }
+      setF({ service: "", location: "", description: "", whatsapp: wa });
+      // ✅ success: show confirmation with the request reference
+      setOk(`Request ${refStr} sent successfully. An expert will be in touch soon.`);
+      clearTarget();
+    } catch (x) {
+      // ✅ failure: clear, human-friendly message
+      setErr("Your request didn't send. Please try again later.");
+    } finally { setBusy(false); }
   };
-  
+
   return (
     <section className="pop space-y-6">
       <form onSubmit={submit} className="panel space-y-4">
         <h1 className="font-display text-3xl font-extrabold text-goldhi shadow-text">Request a consultation</h1>
         {target ? <p className="rounded-lg bg-white/10 p-3">Sending to <b className="text-goldhi">{target.name}</b>. <button type="button" onClick={clearTarget} className="glow underline">Send to any verified expert instead</button></p>
                 : <p className="text-sm text-moss">Your request goes to all verified experts. The first to accept can message you. Your phone number is never shared.</p>}
+
+        {/* ✅ success banner */}
+        {ok && (
+          <p role="status" className="rounded-lg bg-green-100 p-3 font-semibold text-green-900">✅ {ok}</p>
+        )}
+
         <div><label htmlFor="svc" className="label">What do you need?</label>
           <select id="svc" required className="field" value={f.service} onChange={(e) => setF({ ...f, service: e.target.value })}><option value="">Choose a service</option>{SERVICES.map((s) => <option key={s}>{s}</option>)}</select></div>
         <div><label htmlFor="loc" className="label">General location (village or ward, no exact coordinates)</label>
           <input id="loc" required minLength={2} className="field" maxLength={160} value={f.location} onChange={(e) => setF({ ...f, location: e.target.value })} /></div>
         <div><label htmlFor="desc" className="label">Describe the help you need</label>
           <textarea id="desc" required minLength={10} rows={4} maxLength={2000} className="field" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></div>
+
+        {/* ✅ WhatsApp number field — lets Google-signed-in users connect */}
+        <div>
+          <label htmlFor="wa" className="label">Your WhatsApp number (with country code)</label>
+          <input
+            id="wa"
+            required
+            type="tel"
+            inputMode="tel"
+            className="field"
+            placeholder="+254 7XX XXX XXX"
+            maxLength={20}
+            value={f.whatsapp}
+            onChange={(e) => setF({ ...f, whatsapp: e.target.value })}
+          />
+          <p className="mt-1 text-xs text-moss">The expert who accepts your request can contact you on this WhatsApp number. It is only shared with them.</p>
+        </div>
+
         <button className="btn btn-gold" disabled={busy}>{busy ? "Sending…" : "Send request"}</button>
       </form>
+
+      {/* ✅ failure / query error banner (below the form) */}
       {(err || error) && <p role="alert" className="rounded-lg bg-red-100 p-3 text-red-800">{err || error}</p>}
+
       <div><h2 className="mb-3 font-display text-2xl font-semibold text-goldhi shadow-text">My requests</h2>
         {data && !items.length && <p className="panel">You have not sent any requests yet.</p>}
         <div className="space-y-4">{items.map((r) => (
           <RequestCard key={r.id} r={r} who={r.expertId && { label: "Expert", text: `${r.expertName || "Expert"}${r.expertFirm ? `, ${r.expertFirm}` : ""}` }}>
             {r.status === "accepted" && <button onClick={() => closeRequest(r.id).catch((x) => setErr(friendly(x)))} className="btn bg-white/15 glow">Mark complete</button>}
-            {r.status === "accepted" && r.waNumber && <WhatsApp r={r} />}
+            {r.status === "accepted" && <WhatsApp r={r} />}
             {r.status === "closed" && r.expertId && <RatingBox r={r} />}
           </RequestCard>))}</div></div>
     </section>
@@ -245,28 +320,41 @@ export function ExpertOpen() {
   const a = useQ(() => query(collection(db, "requests"), where("status", "==", "open"), where("targetExpertId", "==", null)), []);
   const b = useQ(() => query(collection(db, "requests"), where("status", "==", "open"), where("targetExpertId", "==", user.uid)), [user.uid]);
   const items = [...(a.data || []), ...(b.data || [])].sort(newest);
-  
+
   const accept = async (r) => {
     try {
-      await runTransaction(db, async (tx) => {   
+      await runTransaction(db, async (tx) => {
         const ref = doc(db, "requests", r.id); const s = await tx.get(ref);
-        if (s.data().status !== "open") throw new Error("This request is no longer open.");
-        const wa = user.expert?.whatsapp && user.phone ? { waNumber: user.phone.replace(/\D/g, "") } : {};
-        tx.update(ref, { status: "accepted", expertId: user.uid, expertName: user.fullName, expertFirm: user.expert?.firm || "", acceptedAt: serverTimestamp(), ...wa });
+        const d = s.data();
+        if (d.status !== "open") throw new Error("This request is no longer open.");
+
+        const patch = {
+          status: "accepted",
+          expertId: user.uid,
+          expertName: user.fullName,
+          expertFirm: user.expert?.firm || "",
+          acceptedAt: serverTimestamp(),
+        };
+        // ✅ requester's WhatsApp (from the form) — expert uses this to contact the client
+        if (d.whatsapp) patch.clientWhatsapp = d.whatsapp;
+        // ✅ expert's WhatsApp (if enabled) — miner uses this to contact the expert
+        const expertWa = user.whatsapp || user.phone;
+        if (user.expert?.whatsapp && expertWa) patch.waNumber = digitsOnly(expertWa);
+
+        tx.update(ref, patch);
       });
-      
-      // ✅ NOTIFY MINER
+
       await sendNotification(r.minerId, `${user.fullName || "An expert"} accepted your request ${r.ref}. You can now message them.`);
-      
+
     } catch (x) { setErr(friendly(x)); }
   };
-  
+
   const decline = (r) => {
     updateDoc(doc(db, "requests", r.id), { status: "declined" })
       .then(() => sendNotification(r.minerId, `Your request ${r.ref} was declined. You can send it to another expert.`))
       .catch((x) => setErr(friendly(x)));
   };
-  
+
   return (
     <section className="pop">
       <h1 className="font-display text-3xl font-extrabold text-goldhi shadow-text">Available clients</h1>
@@ -294,6 +382,7 @@ export function ExpertMine() {
       <div className="mt-4 space-y-4">{items.map((r) => (
         <RequestCard key={r.id} r={r} who={{ label: "Client", text: <MinerAlias id={r.id} /> }}>
           {r.status === "accepted" && <button onClick={() => closeRequest(r.id).catch((x) => setErr(friendly(x)))} className="btn btn-gold">Mark complete</button>}
+          {r.status === "accepted" && <WhatsAppClient r={r} />}
         </RequestCard>))}</div>
     </section>
   );
@@ -305,13 +394,13 @@ export function Notifications() {
   const { data } = useQ(() => query(collection(db, "notifications"), where("userId", "==", user.uid)), [user.uid]);
   const items = [...(data || [])].sort(newest);
   const [shown, setShown] = useState(null);
-  useEffect(() => {   
+  useEffect(() => {
     if (!data || shown) return;
     setShown(new Set(data.filter((n) => !n.read).map((n) => n.id)));
     const unread = data.filter((n) => !n.read); if (!unread.length) return;
     const b = writeBatch(db); unread.forEach((n) => b.update(doc(db, "notifications", n.id), { read: true })); b.commit().catch(() => {});
   }, [data]); // eslint-disable-line
-  
+
   return (
     <section className="pop">
       <h1 className="font-display text-3xl font-extrabold text-goldhi shadow-text">Notifications</h1>

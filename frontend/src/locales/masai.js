@@ -16,7 +16,7 @@ export default {
     "Environmental Education": "∆êny…îrr…îta …î…î ∆ênk…îp…în",
     "Responsible Mining": "∆ênkutuk …î…î ∆ênkit…î", "Responsible  Mining": "∆ênkutuk …î…î ∆ênkit…î",
     "My Investments": "Uwekezaji Wangu", "ESG & Compliance": "ESG na Utiifu",
-
+  
     // ---------------- NEW: Investor portal ----------------
     "Investor": "Mwekezaji",
     "Investor type (local or international)": "Aina ya mwekezaji (wa ndani au wa kimataifa)",
@@ -60,7 +60,7 @@ export default {
     "Not started": "Haijaanza",
     "Community-reported environmental incidents on the MADINIX map.": "Matukio ya kimazingira yaliyoripotiwa na jamii kwenye ramani ya MADINIX.",
     "Expert verification and compliance documentation.": "Uthibitisho wa wataalamu na nyaraka za utiifu.",
-
+  
     // ---------------- NEW: Google sign-in / AuthPage ----------------
     "Continue with Google": "Endelea na Google",
     "or": "au",
@@ -69,7 +69,80 @@ export default {
     "This Google account is registered for a different portal.": "Akaunti hii ya Google imesajiliwa kwa lango tofauti.",
     "Google sign-in is only available for researcher and investor accounts.": "Kuingia na Google kunapatikana tu kwa akaunti za watafiti na wawekezaji.",
     "That Google account is already in use.": "Akaunti hiyo ya Google tayari inatumika.",
-
+  
+    // ---------------- NEW: Consultation & WhatsApp ----------------
+    "Request a consultation": "∆êny…îrr…îta ∆ênkolomi",
+    "Sending to": "∆êsh…îm…î k…îr…õ",
+    "Send to any verified expert instead": "∆êsh…îm…î k…îr…õ ∆êl…î…ît…îl…îkani …î…î EIA ∆êny…îrr…îta",
+    "Your request goes to all verified experts. The first to accept can message you. Your phone number is never shared.": "∆ênt…îr…îk yaku ∆êny…îrr…îta k…îr…õ ∆êl…î…ît…îl…îkani ciothe ∆êny…îrr…îta. ∆êny…îrr…îta wa mbee ∆êny…îrr…îta ∆êny…îrr…îta ∆ênkutuk. Namba yaku ya simu ∆êny…îrr…îta.",
+    "What do you need?": "∆êny…îrr…îta ∆ênkaji?",
+    "Choose a service": "∆êny…îrr…îta ∆ênkaji",
+    "General location (village or ward, no exact coordinates)": "∆ênkaji …î…î ∆êny…îrr…îta (∆ênkaji kana wadi, ti ∆ênkaji …î…î kuratibu)",
+    "Describe the help you need": "∆êny…îrr…îta ∆êny…îrr…îta iria ∆êny…îrr…îta",
+    "Your WhatsApp number (with country code)": "Namba yaku ya WhatsApp (hamwe na kodi ya nchi)",
+    "The expert who accepts your request can contact you on this WhatsApp number. It is only shared with them.": "∆êl…î…ît…îl…îkani …î…î EIA ∆êny…îrr…îta ∆ênt…îr…îk yaku ∆êny…îrr…îta k…îr…õ namba yaku ya WhatsApp. ∆êny…îrr…îta k…îr…õ n…înye.", 
+    "Send request": "∆êsh…îm…î ∆ênt…îr…îk",
+    "Sending…": "∆êsh…îm…î…",
+    "Request": "∆ênt…îr…îk",
+    "sent successfully. An expert will be in touch soon.": "∆êny…îrr…îta kwa ∆ênkit…î. ∆êl…î…ît…îl…îkani …î…î EIA ∆êny…îrr…îta ∆êny…îrr…îta.",
+    "Your request didn't send. Please try again later.": "∆ênt…îr…îk yaku ∆êny…îrr…îta. ∆êny…îrr…îta ∆êny…îrr…îta.",
+    "Enter a valid WhatsApp number with country code, for example +254 7XX XXX XXX.": "∆êny…îrr…îta namba ya WhatsApp hamwe na kodi ya nchi, kwa mfano +254 7XX XXX XXX.",
+    "Enter a valid WhatsApp number with country code.": "∆êny…îrr…îta namba ya WhatsApp hamwe na kodi ya nchi.",
+    "My requests": "∆ênt…îr…îk …î…î ∆ênkaji",
+    "You have not sent any requests yet.": "∆êny…îrr…îta ∆ênt…îr…îk.",
+    "Waiting for an expert": "∆êny…îrr…îta ∆êl…î…ît…îl…îkani",
+    "Accepted": "∆êny…îrr…îta",
+    "Declined": "∆êny…îrr…îta",
+    "Completed": "∆êny…îrr…îta",
+    "Mark complete": "∆êny…îrr…îta",
+    "Hide messages": "∆êny…îrr…îta ∆ênkutuk",
+    "Message on platform": "∆êsh…îm…î ∆ênkutuk ∆ênkaji",
+    "Expert": "∆êl…î…ît…îl…îkani",
+    "Client": "∆êl…î…ît…îl…îkani",
+    "sent to one expert": "∆êsh…îm…î k…îr…õ ∆êl…î…ît…îl…îkani …õmwe",
+    "No messages yet. Say hello.": "∆ênkutuk ∆êny…îrr…îta. ∆êny…îrr…îta.",
+    "Write a message": "∆êny…îrr…îta ∆ênkutuk",
+    "No files yet.": "Faili ∆êny…îrr…îta.",
+    "Allowed files: PDF, PNG, JPG and DOCX.": "Faili ∆êny…îrr…îta: PDF, PNG, JPG na DOCX.",
+    "The file is larger than 5 MB.": "Faili n…õ ∆êny…îrr…îta 5 MB.",
+    "Add a file (PDF, PNG, JPG or DOCX, up to 5 MB)": "∆êny…îrr…îta faili (PDF, PNG, JPG kana DOCX, mpa 5 MB)",
+    "Files": "Faili",
+    "Meetings": "∆ênkolomi",
+    "No meetings planned.": "∆ênkolomi ∆êny…îrr…îta.",
+    "Propose a time (East Africa Time)": "∆êny…îrr…îta thaa (Thaa cia Afrika Mashariki)",
+    "Where or how, for example a site visit or a phone call": "∆ênkaji kana ∆êny…îrr…îta, kwa mfano ∆êny…îrr…îta tovuti kana simu",
+    "Propose": "∆êny…îrr…îta",
+    "Waiting for answer": "∆êny…îrr…îta ∆êny…îrr…îta",
+    "Confirmed": "∆êny…îrr…îta",
+    "Cancelled": "∆êny…îrr…îta",
+    "Accept": "∆êny…îrr…îta",
+    "Decline": "∆êny…îrr…îta",
+    "Choose a time in the future.": "∆êny…îrr…îta thaa …î…î mbele.",
+    "Rate this expert": "∆êny…îrr…îta ∆êl…î…ît…îl…îkani …î…î EIA",
+    "Comment (optional)": "∆ênkolomi (ti ya bata)",
+    "Send rating": "∆êsh…îm…î ∆êny…îrr…îta",
+    "You rated": "∆êny…îrr…îta",
+    "Start WhatsApp chat": "∆êny…îrr…îta WhatsApp",
+    "WhatsApp client": "WhatsApp ∆êl…î…ît…îl…îkani",
+    "Open WhatsApp": "∆êny…îrr…îta WhatsApp",
+    "Let clients reach you on WhatsApp": "∆êny…îrr…îta ∆êl…î…ît…îl…îkani k…îr…õ WhatsApp",
+    "Nobody else sees your number, and it applies only to requests you accept after turning this on.": "∆êny…îrr…îta namba yaku, na ∆êny…îrr…îta k…îr…õ ∆ênt…îr…îk iria ∆êny…îrr…îta.",
+    "WhatsApp is ON": "WhatsApp ∆êny…îrr…îta",
+    "WhatsApp is OFF": "WhatsApp ∆êny…îrr…îta",
+    "accepted request(s) currently let the client open WhatsApp.": "∆ênt…îr…îk ∆êny…îrr…îta ∆êny…îrr…îta k…îr…õ ∆êl…î…ît…îl…îkani ∆êny…îrr…îta WhatsApp.",
+    "Your accepted clients": "∆êl…î…ît…îl…îkani ∆êny…îrr…îta",
+    "No accepted requests yet. Once you accept a request under Available Clients, the client appears here so you can WhatsApp them (if they gave a number on the form) or message them on the platform.": "∆ênt…îr…îk ∆êny…îrr…îta. ∆êny…îrr…îta ∆ênt…îr…îk ∆êl…î…ît…îl…îkani …î…î ∆ênkaji, ∆êl…î…ît…îl…îkani ∆êny…îrr…îta hapa k…îr…õ WhatsApp (kana ∆êny…îrr…îta namba) kana ∆ênkutuk ∆ênkaji.",
+    "Chat with your experts": "∆ênkutuk na ∆êl…î…ît…îl…îkani …î…î EIA",
+    "Chat with platform support": "∆ênkutuk na ∆êny…îrr…îta ∆ênkaji",
+    "No experts yet. When an expert accepts your request (and has turned WhatsApp on), they appear here. You can always message them inside the platform regardless of WhatsApp.": "∆êl…î…ît…îl…îkani ∆êny…îrr…îta. ∆êl…î…ît…îl…îkani …î…î EIA ∆êny…îrr…îta ∆ênt…îr…îk yaku (na ∆êny…îrr…îta WhatsApp), ∆êny…îrr…îta hapa. ∆êny…îrr…îta ∆ênkutuk ∆ênkaji.",
+    "You have two ways to reach an expert on each accepted request: open WhatsApp, or open the in-platform messages (safer and recorded here).": "∆êny…îrr…îta njia …î…î ∆êl…î…ît…îl…îkani …î…î EIA ∆ênt…îr…îk ∆êny…îrr…îta: ∆êny…îrr…îta WhatsApp, kana ∆êny…îrr…îta ∆ênkutuk ∆ênkaji (∆êny…îrr…îta na ∆êny…îrr…îta hapa).",
+    "Choose a topic. WhatsApp opens with the message ready to send.": "∆êny…îrr…îta mada. WhatsApp ∆êny…îrr…îta na ∆ênkutuk ∆êny…îrr…îta.",
+    "The platform's WhatsApp support number has not been added yet. The administrator sets it in": "Namba ya WhatsApp ya ∆êny…îrr…îta ∆êny…îrr…îta. ∆êl…î…ît…îl…îkani ∆êny…îrr…îta k…îr…õ",
+    "Stay safe on WhatsApp": "∆êny…îrr…îta kwa ∆ênkit…î WhatsApp",
+    "Never send your password or a one-time code, even to someone who says they work for the platform.": "∆êt…î…îsh…îm…î password yaku kana kodi ya ∆êny…îrr…îta, hata k…îr…õ ∆êny…îrr…îta ∆êny…îrr…îta.",
+    "WhatsApp chats happen outside this website. They are not moderated or recorded here.": "∆ênkutuk cia WhatsApp ∆êny…îrr…îta nje ya tovuti hii. ∆êny…îrr…îta hapa.",
+    "For an emergency such as a collapse or someone trapped, call 999 or 112. Do not wait for a WhatsApp reply.": "Kwa dharura kama ∆êny…îrr…îta kana ∆êny…îrr…îta, piga 999 kana 112. ∆êt…î…îny…îrr…îta jibu la WhatsApp.",
+  
     // ---------------- NEW: Offices & Maps ----------------
     "NEMA County Offices": "∆ênkaji …î…î Kaunti …î…î NEMA",
     "Mining Regional Offices": "∆ênkaji …î…î Mkoa …î…î ∆ênkutuk",
@@ -80,7 +153,7 @@ export default {
     "Search by town, county or jurisdiction…": "∆êny…îrr…îta kwa ∆ênkaji, kaunti kana ∆ênkit…î…",
     "No office found.": "M…õ…õn ∆ênkaji …î…î ∆êny…îrr…îta.",
     "match": "t…î…îngan…õ", "matches": "t…î…îngan…õ",
-
+  
     // ---------------- NEW: Map Categories & Admin ----------------
     "Abandoned mining pit": "∆ênkaji …î…î ∆ênkutuk …î…î ∆êt…îl…îkani",
     "Environmental incident": "∆ênkolomi …î…î ∆ênk…îp…în",
@@ -122,7 +195,7 @@ export default {
     "Location not found in Kenya. Try a different name.": "∆ênkaji …î…î ∆êny…îrr…îta Kenya. ∆êny…îrr…îta ∆ênkaji ing…õ.",
     "Search failed. Check your internet.": "∆êny…îrr…îta …î…î ∆êny…îrr…îta. ∆êny…îrr…îta internet yaku.",
     "Search": "∆êny…îrr…îta",
-
+  
     // ---------------- NEW: Education & Guides ----------------
     "Mining education": "∆êny…îrr…îta …î…î ∆ênkutuk",
     "General learning material on responsible mining of any mineral, from small-scale miners to larger operators. It is not a substitute for a site assessment. It gives principles, not sizes or designs: those must come from a qualified mining engineer or a licensed EIA expert.": "∆êny…îrr…îta …î…î ∆ênkutuk …î…î ∆ênkaji, kwa ∆êl…î…ît…îl…îkani …î…î ∆ênkutuk. ∆êt…î…î≈ã…îr…î ∆êny…îrr…îta …î…î ∆ênkaji. ∆êny…îrr…îta …î…î ∆ênkaji, ti …î…î ∆ênkaji. ∆êny…îrr…îta …î…î ∆ênkaji …î…î ∆êl…î…ît…îl…îkani …î…î EIA.",
@@ -142,7 +215,7 @@ export default {
     "Quarries and construction minerals": "Machimbuko na madini ya ujenzi",
     "Salts, fluorspar and gemstones": "Chumvi, fluorspar na vito",
     "Mineral sands, rare earths and radioactive minerals": "Mchanga wa madini, ardhi adimu na madini ya mionzi",
-
+  
     // ---------------- NEW: Library ----------------
     "Environmental regulations and mining compliance in Kenya": "∆ênkit…î …î…î ∆ênk…îp…în na utiifu wa uchimbaji nchini Kenya",
     "Official websites and authorities": "Tovuti rasmi na mamlaka",
@@ -172,7 +245,7 @@ export default {
     "Access": "Ufikiaji",
     "Contact": "Mawasiliano",
     "Source": "Chanzo",
-
+  
     // ---------------- NEW: Discussions & Search ----------------
     "Please remove phone numbers and other personal contact details.": "Tafadhali ondoa namba za simu na maelezo mengine ya mawasiliano ya kibinafsi.",
     "Discussion not found.": "Mjadala haujapatikana.",
@@ -204,7 +277,7 @@ export default {
     "Nothing found. Try a different word, such as mercury, NEMA, permit or shaft.": "Hakuna kilichopatikana. Jaribu neno lingine, kama zebaki, NEMA, kibali au shimo.",
     "EIA experts": "Wataalamu wa EIA",
     "Community stories": "Hadithi za jamii",
-
+  
     // ---------------- NEW: RehabLog ----------------
     "Rehabilitation log": "Kumbukumbu za Urejeshaji",
     "Record what you do to restore the land: refilling pits, fencing, replanting, erosion control. A written record helps you plan, and helps when you speak to NEMA or an EIA expert. Only you can see it.": "Rekodi unachofanya kurejesha ardhi: kujaza mashimo, ua, kupanda miti, kudhibiti mmomonyoko. Rekodi iliyoandikwa hukusaidia kupanga, na hukusaidia unapozungumza na NEMA au mtaalamu wa EIA. Ni wewe tu unayeweza kuiona.",
@@ -220,7 +293,7 @@ export default {
     "Delete": "Futa",
     "No records yet.": "Hakuna kumbukumbu bado.",
     "activities done": "shughuli zimekamilika",
-
+  
     // ---------------- Dashboard ----------------
     "Logout": "∆êny…îrr…îta", "Language": "∆ênkutuk", "Search laws, experts, stories": "∆êny…îrr…îta ∆ênkit…î, ∆êl…î…ît…îl…îkani, ∆ênkolomi",
     "Welcome": "∆êny…îrr…îta", "Send": "∆êsh…îm…î", "Save": "∆ênkaji", "Account status": "∆ênkaji …î…î akaunt",
@@ -229,17 +302,15 @@ export default {
     "Your account is Active and your profile is visible to miners.": "Akaunt yaku n…õ ∆êny…îrr…îta na profaili yaku ∆êny…îrr…îta k…îr…õ ∆êl…î…ît…îl…îkani.",
     "Your EIA licence is awaiting review by the administrator. Your profile stays hidden from miners until you are approved.": "Leseni yaku ya EIA ∆êny…îrr…îta k…îr…õ ∆êl…î…ît…îl…îkani. Profaili yaku ∆êny…îrr…îta k…îr…õ ∆êl…î…ît…îl…îkani mpa ∆êny…îrr…îta.",
     "Use the AI Research Assistant to explore mining and environmental topics. The library and discussions come next.": "∆êny…îrr…îta ∆Ül…ît…õr…õb…õni …î…î AI …î…î ∆êny…îrr…îta ∆êny…îrr…îta ∆ênkolomi …î…î ∆ênkutuk na ∆ênk…îp…în. Maktaba na ∆ênkolomi ∆êny…îrr…îta.",
-
+  
     // --- MISSING KEYS ADDED HERE (From the screenshot) ---
     "Your EIA licence from NEMA comes first, before your mining licence. Use the AI assistant for guidance and EIA Experts to find a verified professional.": "Leseni yaku ya EIA kutoka NEMA inakuja kwanza, kabla ya leseni yaku ya uchimbaji. Tumia msaidizi wa AI kupata mwongozo na Wataalamu wa EIA kupata mtaalamu aliyethibitishwa.",
     "Know a law we're missing? Suggest it": "∆êny…îrr…îta ∆ênkit…î t…îtar…õ nao? ∆êsh…îm…î",
-    "Find a NEMA County Office": "∆êny…îrr…îta ∆ênkaji …î…î Kaunti …î…î NEMA",
-    "Find a Mining Regional Office": "∆êny…îrr…îta ∆ênkaji …î…î Mkoa …î…î ∆ênkutuk",
     // ----------------------------------------------------
-
+  
     "Cannot reach the server. Check your internet connection.": "∆êny…îrr…îta k…îf…õka server. ∆êny…îrr…îta internet yaku.",
     "Ask about mining, safety, EIA or the law": "∆êny…îrr…îta ∆ênkolomi …î…î ∆ênkutuk, ∆ênkit…î, EIA kana ∆ênkit…î", "Listening… speak now": "∆êny…îrr…îta… ∆êny…îrr…îta", "Voice language": "∆ênkutuk …î…î ∆êny…îrr…îta",
-
+  
     // ---------------- Sign in / register / reset ----------------
     "Administrator sign in": "∆êny…îrr…îta …î…î ∆êl…î…ît…îl…îkani", "Administrator": "∆êl…î…ît…îl…îkani",
     "Mineral miner": "∆êl…î…ît…îl…îkani …î…î ∆ênkaji", "Mineral Miner": "∆êl…î…ît…îl…îkani …î…î ∆ênkaji",
@@ -264,14 +335,14 @@ export default {
     "Professional qualifications": "∆êny…îrr…îta …î…î ∆êl…î…ît…îl…îkani", "Areas of expertise": "∆ênkaji …î…î ∆êny…îrr…îta", "Years of experience": "∆êny…îrr…îta …î…î ∆êny…îrr…îta",
     "Institution or university": "Sukulu kana yunivesiti", "Course or discipline": "Kosi kana ∆ênkutuk", "Research interests": "∆ênkaji …î…î ∆êny…îrr…îta",
     "County or location": "Kaunti kana ∆ênkaji", "Phone number (optional, for password reset)": "Namba ya simu (∆êny…îrr…îta, kwa ∆êny…îrr…îta ∆êny…îrr…îta)",
-
+  
     // ---------------- Landing page (old text kept; both with and without the final full stop) ----------------
     "Responsible Mineral Extraction and Environmental Protection Platform": "Jukwaa ya ∆ênkutuk ∆ênkaji kwa ∆ênkit…î na ∆ênk…îp…în ∆ênk…îp…în",
     "An intelligent platform connecting miners, environmental experts and researchers to promote safe, sustainable and responsible extraction of the earth's valuable minerals and materials": "Jukwaa ya ∆êny…îrr…îta ∆êny…îrr…îta ∆êl…î…ît…îl…îkani, ∆êl…î…ît…îl…îkani …î…î ∆ênk…îp…în na ∆êny…îrr…îta kwa ∆êny…îrr…îta ∆ênkutuk kwa ∆ênkit…î, kwa mbele na kwa ∆ênkit…î ∆ênkaji na ∆ênkaji …î…î th…õ ∆êny…îrr…îta",
     "An intelligent platform connecting miners, environmental experts and researchers to promote safe, sustainable and responsible extraction of the earth's valuable minerals and materials.": "Jukwaa ya ∆êny…îrr…îta ∆êny…îrr…îta ∆êl…î…ît…îl…îkani, ∆êl…î…ît…îl…îkani …î…î ∆ênk…îp…în na ∆êny…îrr…îta kwa ∆êny…îrr…îta ∆ênkutuk kwa ∆ênkit…î, kwa mbele na kwa ∆ênkit…î ∆ênkaji na ∆ênkaji …î…î th…õ ∆êny…îrr…îta.",
     "Consult before you mine. Protect lives. Protect the environment.": "∆êny…îrr…îta mbee wa ∆ênkutuk. ∆ênkaji ∆êny…îrr…îta. ∆ênkaji ∆ênk…îp…în.",
     "Get started": "∆êny…îrr…îta",
-
+  
     // ---------------- Landing page (new design) ----------------
     "How It Works": "∆êny…îrr…îta …î…î ∆êny…îrr…îta", "Resources": "∆ênkaji", "About": "∆êny…îrr…îta", "Contact": "∆ênk…îp…în", "Menu": "Menyu",
     "Responsible mining platform for Kenya": "Jukwaa ya ∆ênkutuk kwa ∆ênkit…î ya Kenya",
@@ -306,7 +377,7 @@ export default {
     "Verified environmental professionals": "∆êl…î…ît…îl…îkani …î…î ∆ênk…îp…în ∆êny…îrr…îta",
     "Administrators check each EIA licence before an expert appears to miners.": "∆êl…î…ît…îl…îkani ceka leseni ciothe cia EIA mbee wa ∆êl…î…ît…îl…îkani kuonekana k…îr…õ ∆êl…î…ît…îl…îkani.",
     "Official resources": "∆ênkaji cia ∆êny…îrr…îta",
-    "Kenyan mining and environmental laws and authorities, gathered in one place.": "∆ênkit…î na ∆êl…î…ît…îl…îkani …î…î ∆ênkutuk na ∆ênk…îp…în …î…î Kenya, ∆êny…îrr…îta hand…î hamwe.",
+    "Kenyan mining and environmental laws and authorities, gathered in one place.": "∆ênkit…î na ∆êl…î…ît…îl…îkani …î…î ∆ênkutuk na ∆ênk…îp…în …îî Kenya, ∆êny…îrr…îta hand…î hamwe.",
     "Community participation": "∆êny…îrr…îta …î…î ∆êl…î…ît…îl…îkani",
     "Share stories, join discussions and report pits, incidents and restoration on the map.": "∆êsh…îm…î ∆ênkolomi, ∆êny…îrr…îta ∆ênkolomi na ∆êsh…îm…î irima, ∆ênkaji na ∆êny…îrr…îta …õla map.",
     "Privacy protection": "∆ênkaji ∆êny…îrr…îta",
@@ -321,4 +392,4 @@ export default {
     "Responsible Mineral mining": "∆ênkutuk ∆ênkaji kwa ∆ênkit…î",
     "Hello. Ask me anything about responsible  mining, safety, EIA or Kenyan environmental rules. You can type or tap the microphone.": "∆ênkolomi. ∆êny…îrr…îta ∆ênkaji ciothe k…îsu ∆ênkutuk kwa ∆ênkit…î, ∆ênkit…î, EIA kana ∆ênkit…î ya ∆ênk…îp…în ya Kenya. ∆êny…îrr…îta ∆êny…îrr…îta kana ∆êny…îrr…îta maikrofon.",
     "Hello. Ask me about mineral mining, environmental impacts, EIA or sustainable mining": "∆ênkolomi. ∆êny…îrr…îta k…îsu ∆ênkutuk ∆ênkaji, ∆ênkaji cia ∆ênk…îp…în, EIA kana ∆ênkutuk kwa mbele",
-};
+  };

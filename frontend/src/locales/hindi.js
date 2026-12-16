@@ -15,6 +15,133 @@ export default {
     "Mining Topics": "खनन विषय", "Research Library": "अनुसंधान पुस्तकालय", "Research Discussions": "अनुसंधान चर्चाएं",
     "Environmental Education": "पर्यावरण शिक्षा",
     "Responsible Mining": "जिम्मेदार खनन", "Responsible  Mining": "जिम्मेदार खनन",
+    "My Investments": "मेरे निवेश", "ESG & Compliance": "ESG और अनुपालन",
+  
+    // ---------------- NEW: Investor portal ----------------
+    "Investor": "निवेशक",
+    "Investor type (local or international)": "निवेशक प्रकार (घरेलू या अंतरराष्ट्रीय)",
+    "Organisation or company": "संगठन या कंपनी",
+    "Country or county": "देश या काउंटी",
+    "Track mining investments, compliance and ESG performance.": "खनन निवेश, अनुपालन और ESG प्रदर्शन को ट्रैक करें।",
+    "Track your mining investments, their compliance status and ESG performance.": "अपने खनन निवेश, उनकी अनुपालन स्थिति और ESG प्रदर्शन को ट्रैक करें।",
+    "Active projects": "सक्रिय परियोजनाएं",
+    "Total invested": "कुल निवेश",
+    "Compliant": "अनुपालन",
+    "No investments yet. Add your first project to begin tracking.": "अभी कोई निवेश नहीं। ट्रैकिंग शुरू करने के लिए अपनी पहली परियोजना जोड़ें।",
+    "Add investment": "निवेश जोड़ें",
+    "Project name": "परियोजना का नाम",
+    "Mineral": "खनिज",
+    "Location": "स्थान",
+    "Invested": "निवेशित",
+    "Invested amount": "निवेशित राशि",
+    "Currency": "मुद्रा",
+    "Latitude": "अक्षांश",
+    "Longitude": "देशांतर",
+    "Coordinates": "निर्देशांक",
+    "Stage": "चरण",
+    "Preliminary": "प्रारंभिक",
+    "In production": "उत्पादन में",
+    "Closed": "बंद",
+    "Environmental, social and governance indicators for your mining investments.": "आपके खनन निवेश के लिए पर्यावरणीय, सामाजिक और शासन संकेतक।",
+    "Project": "परियोजना",
+    "EIA status": "EIA स्थिति",
+    "Reported incidents": "रिपोर्ट की गई घटनाएं",
+    "Rehabilitation": "पुनर्वास",
+    "ESG score": "ESG स्कोर",
+    "How ESG is scored": "ESG कैसे स्कोर किया जाता है",
+    "EIA licence status and renewal history.": "EIA लाइसेंस स्थिति और नवीनीकरण इतिहास।",
+    "Community-reported environmental incidents within 5km on the MADINIX map.": "MADINIX नक्शे पर 5 किमी के भीतर समुदाय द्वारा रिपोर्ट की गई पर्यावरणीय घटनाएं।",
+    "Rehabilitation records and restoration progress.": "पुनर्वास रिकॉर्ड और बहाली की प्रगति।",
+    "Project stage (preliminary/suspended reduce score).": "परियोजना चरण (प्रारंभिक/निलंबित स्कोर कम करते हैं)।",
+    "No investments to evaluate yet.": "अभी मूल्यांकन के लिए कोई निवेश नहीं।",
+    "Valid": "वैध",
+    "Pending": "लंबित",
+    "Expired": "समाप्त",
+    "Not started": "शुरू नहीं हुआ",
+    "Community-reported environmental incidents on the MADINIX map.": "MADINIX नक्शे पर समुदाय द्वारा रिपोर्ट की गई पर्यावरणीय घटनाएं।",
+    "Expert verification and compliance documentation.": "विशेषज्ञ सत्यापन और अनुपालन दस्तावेज़ीकरण।",
+  
+    // ---------------- NEW: Google sign-in / AuthPage ----------------
+    "Continue with Google": "Google के साथ जारी रखें",
+    "or": "या",
+    "Google sign-in was cancelled.": "Google साइन-इन रद्द कर दिया गया।",
+    "Your browser blocked the Google popup. Allow popups and try again.": "आपके ब्राउज़र ने Google पॉपअप को अवरुद्ध कर दिया। पॉपअप की अनुमति दें और पुनः प्रयास करें।",
+    "This Google account is registered for a different portal.": "यह Google खाता किसी अन्य पोर्टल के लिए पंजीकृत है।",
+    "Google sign-in is only available for researcher and investor accounts.": "Google साइन-इन केवल शोधकर्ता और निवेशक खातों के लिए उपलब्ध है।",
+    "That Google account is already in use.": "वह Google खाता पहले से उपयोग में है।",
+  
+    // ---------------- NEW: Consultation & WhatsApp ----------------
+    "Request a consultation": "परामर्श का अनुरोध करें",
+    "Sending to": "भेजा जा रहा है",
+    "Send to any verified expert instead": "इसके बजाय किसी भी सत्यापित विशेषज्ञ को भेजें",
+    "Your request goes to all verified experts. The first to accept can message you. Your phone number is never shared.": "आपका अनुरोध सभी सत्यापित विशेषज्ञों को जाता है। जो पहले स्वीकार करता है वह आपको संदेश भेज सकता है। आपका फोन नंबर कभी साझा नहीं किया जाता।",
+    "What do you need?": "आपको क्या चाहिए?",
+    "Choose a service": "एक सेवा चुनें",
+    "General location (village or ward, no exact coordinates)": "सामान्य स्थान (गाँव या वार्ड, सटीक निर्देशांक नहीं)",
+    "Describe the help you need": "आपको जिस मदद की ज़रूरत है उसका वर्णन करें",
+    "Your WhatsApp number (with country code)": "आपका WhatsApp नंबर (देश कोड के साथ)",
+    "The expert who accepts your request can contact you on this WhatsApp number. It is only shared with them.": "आपके अनुरोध को स्वीकार करने वाला विशेषज्ञ आपसे इस WhatsApp नंबर पर संपर्क कर सकता है। यह केवल उनके साथ साझा किया जाता है।",
+    "Send request": "अनुरोध भेजें",
+    "Sending…": "भेजा जा रहा है…",
+    "Request": "अनुरोध",
+    "sent successfully. An expert will be in touch soon.": "सफलतापूर्वक भेजा गया। एक विशेषज्ञ जल्द ही संपर्क करेगा।",
+    "Your request didn't send. Please try again later.": "आपका अनुरोध नहीं भेजा गया। कृपया बाद में पुनः प्रयास करें।",
+    "Enter a valid WhatsApp number with country code, for example +254 7XX XXX XXX.": "देश कोड के साथ एक वैध WhatsApp नंबर दर्ज करें, उदाहरण के लिए +254 7XX XXX XXX।",
+    "Enter a valid WhatsApp number with country code.": "देश कोड के साथ एक वैध WhatsApp नंबर दर्ज करें।",
+    "My requests": "मेरे अनुरोध",
+    "You have not sent any requests yet.": "आपने अभी तक कोई अनुरोध नहीं भेजा है।",
+    "Waiting for an expert": "विशेषज्ञ की प्रतीक्षा में",
+    "Accepted": "स्वीकृत",
+    "Declined": "अस्वीकृत",
+    "Completed": "पूर्ण",
+    "Mark complete": "पूर्ण के रूप में चिह्नित करें",
+    "Hide messages": "संदेश छिपाएं",
+    "Message on platform": "प्लेटफ़ॉर्म पर संदेश भेजें",
+    "Expert": "विशेषज्ञ",
+    "Client": "ग्राहक",
+    "sent to one expert": "एक विशेषज्ञ को भेजा गया",
+    "No messages yet. Say hello.": "अभी कोई संदेश नहीं। नमस्ते कहें।",
+    "Write a message": "संदेश लिखें",
+    "No files yet.": "अभी कोई फ़ाइल नहीं।",
+    "Allowed files: PDF, PNG, JPG and DOCX.": "अनुमत फ़ाइलें: PDF, PNG, JPG और DOCX।",
+    "The file is larger than 5 MB.": "फ़ाइल 5 MB से बड़ी है।",
+    "Add a file (PDF, PNG, JPG or DOCX, up to 5 MB)": "फ़ाइल जोड़ें (PDF, PNG, JPG या DOCX, 5 MB तक)",
+    "Files": "फ़ाइलें",
+    "Meetings": "बैठकें",
+    "No meetings planned.": "कोई बैठक नियोजित नहीं।",
+    "Propose a time (East Africa Time)": "समय प्रस्तावित करें (पूर्वी अफ्रीका समय)",
+    "Where or how, for example a site visit or a phone call": "कहाँ या कैसे, उदाहरण के लिए साइट विज़िट या फ़ोन कॉल",
+    "Propose": "प्रस्तावित करें",
+    "Waiting for answer": "उत्तर की प्रतीक्षा में",
+    "Confirmed": "पुष्टि की गई",
+    "Cancelled": "रद्द",
+    "Accept": "स्वीकार करें",
+    "Decline": "अस्वीकार करें",
+    "Choose a time in the future.": "भविष्य में एक समय चुनें।",
+    "Rate this expert": "इस विशेषज्ञ को रेटिंग दें",
+    "Comment (optional)": "टिप्पणी (वैकल्पिक)",
+    "Send rating": "रेटिंग भेजें",
+    "You rated": "आपने रेटिंग दी",
+    "Start WhatsApp chat": "WhatsApp चैट शुरू करें",
+    "WhatsApp client": "WhatsApp ग्राहक",
+    "Open WhatsApp": "WhatsApp खोलें",
+    "Let clients reach you on WhatsApp": "ग्राहकों को WhatsApp पर आपसे संपर्क करने दें",
+    "Nobody else sees your number, and it applies only to requests you accept after turning this on.": "कोई अन्य आपका नंबर नहीं देखता, और यह केवल इसे चालू करने के बाद आपके द्वारा स्वीकार किए गए अनुरोधों पर लागू होता है।",
+    "WhatsApp is ON": "WhatsApp चालू है",
+    "WhatsApp is OFF": "WhatsApp बंद है",
+    "accepted request(s) currently let the client open WhatsApp.": "स्वीकृत अनुरोध वर्तमान में ग्राहक को WhatsApp खोलने देते हैं।",
+    "Your accepted clients": "आपके स्वीकृत ग्राहक",
+    "No accepted requests yet. Once you accept a request under Available Clients, the client appears here so you can WhatsApp them (if they gave a number on the form) or message them on the platform.": "अभी कोई स्वीकृत अनुरोध नहीं। एक बार जब आप 'उपलब्ध ग्राहक' के तहत किसी अनुरोध को स्वीकार करते हैं, तो ग्राहक यहाँ दिखाई देता है ताकि आप उन्हें WhatsApp कर सकें (यदि उन्होंने फ़ॉर्म पर नंबर दिया है) या प्लेटफ़ॉर्म पर संदेश भेज सकें।",
+    "Chat with your experts": "अपने विशेषज्ञों के साथ चैट करें",
+    "Chat with platform support": "प्लेटफ़ॉर्म सहायता के साथ चैट करें",
+    "No experts yet. When an expert accepts your request (and has turned WhatsApp on), they appear here. You can always message them inside the platform regardless of WhatsApp.": "अभी कोई विशेषज्ञ नहीं। जब कोई विशेषज्ञ आपका अनुरोध स्वीकार करता है (और WhatsApp चालू करता है), तो वे यहाँ दिखाई देते हैं। आप WhatsApp की परवाह किए बिना हमेशा प्लेटफ़ॉर्म के अंदर उन्हें संदेश भेज सकते हैं।",
+    "You have two ways to reach an expert on each accepted request: open WhatsApp, or open the in-platform messages (safer and recorded here).": "प्रत्येक स्वीकृत अनुरोध पर विशेषज्ञ तक पहुँचने के आपके पास दो तरीके हैं: WhatsApp खोलें, या प्लेटफ़ॉर्म के संदेश खोलें (अधिक सुरक्षित और यहाँ रिकॉर्ड किए गए)।",
+    "Choose a topic. WhatsApp opens with the message ready to send.": "एक विषय चुनें। WhatsApp भेजने के लिए तैयार संदेश के साथ खुलता है।",
+    "The platform's WhatsApp support number has not been added yet. The administrator sets it in": "प्लेटफ़ॉर्म का WhatsApp सहायता नंबर अभी तक नहीं जोड़ा गया है। व्यवस्थापक इसे यहाँ सेट करता है",
+    "Stay safe on WhatsApp": "WhatsApp पर सुरक्षित रहें",
+    "Never send your password or a one-time code, even to someone who says they work for the platform.": "अपना पासवर्ड या वन-टाइम कोड कभी न भेजें, भले ही कोई कहे कि वह प्लेटफ़ॉर्म के लिए काम करता है।",
+    "WhatsApp chats happen outside this website. They are not moderated or recorded here.": "WhatsApp चैट इस वेबसाइट के बाहर होती हैं। उन्हें यहाँ मॉडरेट या रिकॉर्ड नहीं किया जाता है।",
+    "For an emergency such as a collapse or someone trapped, call 999 or 112. Do not wait for a WhatsApp reply.": "ढहने या किसी के फंसने जैसी आपात स्थिति के लिए, 999 या 112 पर कॉल करें। WhatsApp उत्तर की प्रतीक्षा न करें।",
   
     // ---------------- NEW: Offices & Maps ----------------
     "NEMA County Offices": "NEMA काउंटी कार्यालय",
@@ -26,7 +153,7 @@ export default {
     "Search by town, county or jurisdiction…": "शहर, काउंटी या क्षेत्राधिकार द्वारा खोजें…",
     "No office found.": "कोई कार्यालय नहीं मिला।",
     "match": "मेल", "matches": "मेल",
-
+  
     // ---------------- NEW: Map Categories & Admin ----------------
     "Abandoned mining pit": "परित्यक्त खनन गड्ढा",
     "Environmental incident": "पर्यावरणीय घटना",
@@ -68,7 +195,7 @@ export default {
     "Location not found in Kenya. Try a different name.": "केन्या में स्थान नहीं मिला। कोई दूसरा नाम आज़माएं।",
     "Search failed. Check your internet.": "खोज विफल रही। अपना इंटरनेट जांचें।",
     "Search": "खोजें",
-
+  
     // ---------------- NEW: Education & Guides ----------------
     "Mining education": "खनन शिक्षा",
     "General learning material on responsible mining of any mineral, from small-scale miners to larger operators. It is not a substitute for a site assessment. It gives principles, not sizes or designs: those must come from a qualified mining engineer or a licensed EIA expert.": "छोटे पैमाने के खनिकों से लेकर बड़े ऑपरेटरों तक, किसी भी खनिज के जिम्मेदार खनन पर सामान्य शिक्षण सामग्री। यह साइट मूल्यांकन का विकल्प नहीं है। यह सिद्धांत देता है, आकार या डिजाइन नहीं: वे एक योग्य खनन इंजीनियर या लाइसेंस प्राप्त ईआईए विशेषज्ञ से आने चाहिए।",
@@ -88,7 +215,7 @@ export default {
     "Quarries and construction minerals": "खदानें और निर्माण खनिज",
     "Salts, fluorspar and gemstones": "नमक, फ्लोरस्पर और रत्न",
     "Mineral sands, rare earths and radioactive minerals": "खनिज रेत, दुर्लभ मृदा और रेडियोधर्मी खनिज",
-
+  
     // ---------------- NEW: Library ----------------
     "Environmental regulations and mining compliance in Kenya": "केन्या में पर्यावरण नियम और खनन अनुपालन",
     "Official websites and authorities": "आधिकारिक वेबसाइटें और अधिकारी",
@@ -118,7 +245,7 @@ export default {
     "Access": "पहुंच",
     "Contact": "संपर्क",
     "Source": "स्रोत",
-
+  
     // ---------------- NEW: Discussions & Search ----------------
     "Please remove phone numbers and other personal contact details.": "कृपया फोन नंबर और अन्य व्यक्तिगत संपर्क विवरण हटाएं।",
     "Discussion not found.": "चर्चा नहीं मिली।",
@@ -150,7 +277,7 @@ export default {
     "Nothing found. Try a different word, such as mercury, NEMA, permit or shaft.": "कुछ नहीं मिला। कोई दूसरा शब्द आज़माएं, जैसे पारा, NEMA, परमिट या शाफ्ट।",
     "EIA experts": "ईआईए विशेषज्ञ",
     "Community stories": "समुदाय की कहानियां",
-
+  
     // ---------------- NEW: RehabLog ----------------
     "Rehabilitation log": "पुनर्वास लॉग",
     "Record what you do to restore the land: refilling pits, fencing, replanting, erosion control. A written record helps you plan, and helps when you speak to NEMA or an EIA expert. Only you can see it.": "भूमि को बहाल करने के लिए आप जो करते हैं उसे रिकॉर्ड करें: गड्ढों को भरना, बाड़ लगाना, पुन: रोपण, कटाव नियंत्रण। एक लिखित रिकॉर्ड आपको योजना बनाने में मदद करता है, और जब आप NEMA या ईआईए विशेषज्ञ से बात करते हैं तो मदद करता है। केवल आप ही इसे देख सकते हैं।",
@@ -166,7 +293,7 @@ export default {
     "Delete": "हटाएं",
     "No records yet.": "अभी कोई रिकॉर्ड नहीं।",
     "activities done": "गतिविधियाँ पूरी हुईं",
-
+  
     // ---------------- Dashboard ----------------
     "Logout": "लॉग आउट", "Language": "भाषा", "Search laws, experts, stories": "कानून, विशेषज्ञ, कहानियां खोजें",
     "Welcome": "स्वागत है", "Send": "भेजें", "Save": "सहेजें", "Account status": "खाता स्थिति",
@@ -175,14 +302,12 @@ export default {
     "Your account is Active and your profile is visible to miners.": "आपका खाता सक्रिय है और आपकी प्रोफ़ाइल खनिकों को दिखाई दे रही है।",
     "Your EIA licence is awaiting review by the administrator. Your profile stays hidden from miners until you are approved.": "आपका ईआईए लाइसेंस व्यवस्थापक द्वारा समीक्षा की प्रतीक्षा कर रहा है। जब तक आप स्वीकृत नहीं होते तब तक आपकी प्रोफ़ाइल खनिकों से छिपी रहती है।",
     "Use the AI Research Assistant to explore mining and environmental topics. The library and discussions come next.": "खनन और पर्यावरण विषयों का पता लगाने के लिए एआई अनुसंधान सहायक का उपयोग करें। पुस्तकालय और चर्चाएं अगले आते हैं।",
-    
+  
     // --- MISSING KEYS ADDED HERE (From the screenshot) ---
     "Your EIA licence from NEMA comes first, before your mining licence. Use the AI assistant for guidance and EIA Experts to find a verified professional.": "NEMA से आपका ईआईए लाइसेंस आपके खनन लाइसेंस से पहले आता है। मार्गदर्शन के लिए एआई सहायक का उपयोग करें और सत्यापित पेशेवर खोजने के लिए ईआईए विशेषज्ञों का उपयोग करें।",
     "Know a law we're missing? Suggest it": "कोई कानून जानते हैं जो हमसे छूट गया है? सुझाव दें",
-    "Find a NEMA County Office": "NEMA काउंटी कार्यालय खोजें",
-    "Find a Mining Regional Office": "खनन क्षेत्रीय कार्यालय खोजें",
     // ----------------------------------------------------
-
+  
     "Cannot reach the server. Check your internet connection.": "सर्वर तक नहीं पहुंच सकते। अपना इंटरनेट कनेक्शन जांचें।",
     "Ask about mining, safety, EIA or the law": "खनन, सुरक्षा, ईआईए या कानून के बारे में पूछें", "Listening… speak now": "सुन रहा हूँ… अब बोलें", "Voice language": "आवाज की भाषा",
   
@@ -267,4 +392,4 @@ export default {
     "Responsible Mineral mining": "जिम्मेदार खनिज खनन",
     "Hello. Ask me anything about responsible  mining, safety, EIA or Kenyan environmental rules. You can type or tap the microphone.": "नमस्ते। मुझसे जिम्मेदार खनन, सुरक्षा, ईआईए या केन्याई पर्यावरण नियमों के बारे में कुछ भी पूछें। आप टाइप कर सकते हैं या माइक्रोफ़ोन टैप कर सकते हैं।",
     "Hello. Ask me about mineral mining, environmental impacts, EIA or sustainable mining": "नमस्ते। मुझसे खनिज खनन, पर्यावरणीय प्रभाव, ईआईए या सतत खनन के बारे में पूछें",
-};
+  };
