@@ -1,9 +1,10 @@
-// Three AI providers with failover. Each question goes to ONE provider first (round-robin); if it errors, times out or answers
-// UNSURE, the next provider takes over. Greetings and thanks are answered instantly without calling any model.
+// Providers with failover. Manual library answers first; then ONE provider (round-robin); if it errors, times out or says UNSURE,
+// the next one takes over; if all fail, the answer is built from the platform library.
 import { contextBlock, retrieve } from "./rag.js";
 import { isSwahili, libraryAnswer, manualReply, manualTopic, quickReply } from "./manual.js";
 
-const TIMEOUT = 25000;
+const TIMEOUT = 20000;
+const DEADLINE = 75000;   // stop trying providers after this many ms (the function limit is 90 s)
 const MODELS = {
   Gemini: [process.env.GEMINI_MODEL, "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-2.0-flash"],
   ChatGPT: [process.env.OPENAI_MODEL, "gpt-4o-mini", "gpt-4.1-mini"],
@@ -29,6 +30,8 @@ const LANGLINE = { en: "", sw: "\nThe user chose Kiswahili: reply in clear Kiswa
   luo: "\nThe user chose Dholuo: reply in Dholuo only if you are confident of correct Dholuo, otherwise reply in simple English and say briefly that Dholuo support is limited." };
 const OFF = { en: "I can only help with environment, mining and quarrying topics: minerals and earth materials, safety, environmental protection, EIA and Kenyan regulations. Try asking about one of those.",
   sw: "Ninaweza kusaidia tu kuhusu mazingira na uchimbaji: madini, mawe na mchanga, usalama, ulinzi wa mazingira, EIA na sheria za Kenya. Jaribu kuuliza kuhusu mojawapo." };
+const NONE = { en: "The AI assistant is not available right now and I do not have a ready answer for that. Try asking about EIA, EMCA, NEMA, permits, shaft safety or mercury, open the Environmental Regulations or Authorities pages, or send a request to a verified EIA expert.",
+  sw: "Msaidizi wa AI hapatikani sasa na sina jibu tayari kwa swali hilo. Jaribu kuuliza kuhusu EIA, EMCA, NEMA, vibali, usalama wa mashimo au zebaki, fungua kurasa za Sheria na Mamlaka, au tuma ombi kwa mtaalamu wa EIA aliyethibitishwa." };
 const IN_SCOPE = /gold|dhahabu|mining|\bmine\b|miner|\bore\b|mineral|madini|nugget|alluvial|quartz|\brock|metal|copper|\biron\b|\bgem(s|stones?)?\b|limestone|soda ash|\bstones?\b|\bmawe\b|\bsand\b|mchanga|gravel|kokoto|murram|\bclay\b|quarr|excavat|\bpit\b|shaft|environment|mazingira|water|soil|nema|\beia\b|emca|permit|kibali|uchimbaji|machimbo/;
 
 class ProviderError extends Error { constructor(code, msg) { super(msg); this.code = code; } }
@@ -48,7 +51,8 @@ async function post(url, headers, payload) {
 
 const callers = (keys) => ({
   async Gemini(system, msgs, model) {
-    const body = { systemInstruction: { parts: [{ text: system }] }, contents: msgs.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })) };
+    const body = { systemInstruction: { parts: [{ text: system }] }, generationConfig: { maxOutputTokens: 2048 },
+      contents: msgs.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })) };
     const urls = [`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,      // AI Studio keys (AIza...)
                   `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent`]; // Vertex express keys (AQ....)
     if (keys.gemini.startsWith("AQ.")) urls.reverse();
@@ -56,17 +60,18 @@ const callers = (keys) => ({
     for (const u of urls) {
       try {
         const j = await post(u, { "x-goog-api-key": keys.gemini }, body);
-        const t = j?.candidates?.[0]?.content?.parts?.[0]?.text; if (!t) throw new ProviderError("empty", "no content returned"); return t;
+        const t = (j?.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("");
+        if (!t) throw new ProviderError("empty", "no content returned"); return t;
       } catch (e) { last = e; if (![400, 401, 403, 404].includes(e.code)) throw e; }   // wrong endpoint or key type: try the other one
     }
     throw last;
   },
   async ChatGPT(system, msgs, model) {
-    const j = await post("https://api.openai.com/v1/chat/completions", { Authorization: `Bearer ${keys.openai}` }, { model, messages: [{ role: "system", content: system }, ...msgs] });
+    const j = await post("https://api.openai.com/v1/chat/completions", { Authorization: `Bearer ${keys.openai}` }, { model, max_tokens: 1500, messages: [{ role: "system", content: system }, ...msgs] });
     return j.choices[0].message.content;
   },
   async Cohere(system, msgs, model) {
-    const j = await post("https://api.cohere.com/v2/chat", { Authorization: `Bearer ${keys.cohere}` }, { model, messages: [{ role: "system", content: system }, ...msgs] });
+    const j = await post("https://api.cohere.com/v2/chat", { Authorization: `Bearer ${keys.cohere}` }, { model, max_tokens: 1500, messages: [{ role: "system", content: system }, ...msgs] });
     return j.message.content[0].text;
   },
 });
@@ -80,7 +85,7 @@ async function runModels(name, fn, system, msgs) {
   throw new ProviderError(last.code, `${last.message} [models tried: ${tried.join(", ")}]`);
 }
 
-const usable = (k) => typeof k === "string" && k.length > 10;
+const usable = (k) => typeof k === "string" && k.trim().length > 10;
 function providers(keys) {
   const c = callers(keys);
   return [["Gemini", keys.gemini], ["ChatGPT", keys.openai], ["Cohere", keys.cohere]].filter(([, k]) => usable(k)).map(([n]) => ({ name: n, run: (s, m) => runModels(n, c[n], s, m) }));
@@ -99,22 +104,24 @@ export async function health(keys) {
 function fallback(question, failed, errors) {
   let text = manualTopic(question), sources = [];
   if (!text) ({ text, sources } = libraryAnswer(question));
-  if (!text) text = "The AI assistant is not available right now and I do not have a ready answer for that. Try asking about EIA, EMCA, NEMA, permits, shaft safety or mercury, open the Environmental Regulations or Authorities pages, or send a request to a verified EIA expert.";
+  if (!text) text = isSwahili(question) ? NONE.sw : NONE.en;
   return { answer: text, provider: null, offline: true, tried: failed, errors, sources };
 }
 
 export async function ask({ history, question, audience, language = "en", keys }) {
-  const q = manualReply(question) || quickReply(question);
+  const q = manualReply(question) || quickReply(question);   // 1. answers from the platform's own content, no model call
   if (q) return { answer: q, provider: null, tried: [], errors: [], sources: [] };
-  const lang = isSwahili(question) ? "sw" : "en";
+  const lang = language === "sw" || isSwahili(question) ? "sw" : "en";
   const live = providers(keys).filter((p) => (cooldown[p.name] || 0) < Date.now());   // skip providers that recently ran out of credit or rejected the key
   if (!live.length) return fallback(question, [], []);
   const k = rr++ % live.length; const ordered = [...live.slice(k), ...live.slice(0, k)];
-  const msgs = [...history, { role: "user", content: question }];
+  const clean = [...history]; while (clean.length && clean[0].role !== "user") clean.shift();   // providers need the conversation to start with the user
+  const msgs = [...clean, { role: "user", content: question }];
   const ctx = contextBlock(retrieve(question));
   const system = SYSTEM + (AUD[audience] || AUD.miner) + (LANGLINE[language] || "") + ctx.text;
-  const failed = [], errors = [];
+  const failed = [], errors = [], t0 = Date.now();
   for (const p of ordered) {
+    if (Date.now() - t0 > DEADLINE) break;
     let text;
     try { text = ((await p.run(system, msgs)) || "").trim(); }
     catch (e) {

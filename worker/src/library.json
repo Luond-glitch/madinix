@@ -1,6 +1,6 @@
 {
     "checked": "2026-11-21",
-    "emergency": "If the ground is cracking, rocks are falling or the shaft is moving: leave now, stop everyone from entering, and call 999 or 112. Do not go back in to rescue people. Wait for trained rescuers.",
+    "emergency": "If the ground is cracking, rocks are falling or a pit wall, quarry face or shaft is moving: leave now, stop everyone from entering, and call 999 or 112. Do not go back in to rescue people. Wait for trained rescuers.",
     "regulations": [
      {
       "id": "emca",
@@ -55,7 +55,7 @@
       "title": "Occupational Safety and Health Act, 2007 (Cap. 236A on Kenya Law)",
       "kind": "Act",
       "purpose": "Protects the safety, health and welfare of people at work. The Directorate of Occupational Safety and Health Services carries out inspections.",
-      "mining": "Applies to workplaces including mining sites: safe working conditions, protective equipment and reporting accidents.",
+      "mining": "Applies to workplaces including mines and quarries: safe working conditions, protective equipment and reporting accidents.",
       "regulator": "Directorate of Occupational Safety and Health Services (DOSHS)",
       "link": "https://new.kenyalaw.org/akn/ke/act/2007/15/eng@2022-12-31",
       "source": "Kenya Law",
@@ -67,7 +67,7 @@
       "title": "Work Injury Benefits Act, 2007 (Cap. 236)",
       "kind": "Act",
       "purpose": "Provides compensation to employees injured at work or who get a work-related disease. Claims are handled through the Director of Occupational Safety and Health Services.",
-      "mining": "Relevant if a worker is hurt in a pit or shaft accident.",
+      "mining": "Relevant if a worker is hurt in a mine, quarry, pit or shaft accident.",
       "regulator": "Directorate of Occupational Safety and Health Services (DOSHS)",
       "link": "https://new.kenyalaw.org/akn/ke/act/2007/13/eng@2022-12-31",
       "source": "Kenya Law",
@@ -79,7 +79,7 @@
       "title": "Environmental Management and Co-ordination (Waste Management) Regulations, 2006",
       "kind": "Regulations",
       "purpose": "Rules for handling, transporting and disposing of waste. NEMA's service charter lists licences for waste transport, recycling and disposal under these Regulations.",
-      "mining": "Applies to mine waste and to anyone who transports or disposes of waste from a site.",
+      "mining": "Applies to mine and quarry waste and to anyone who transports or disposes of waste from a site.",
       "regulator": "NEMA",
       "link": "https://new.kenyalaw.org/akn/ke/act/1999/8",
       "source": "Kenya Law (EMCA page, then Related documents)",
@@ -218,7 +218,7 @@
       "group": "Other authorities (not yet checked)",
       "name": "National Land Commission",
       "url": "https://landcommission.go.ke",
-      "what": "Land matters, where relevant to mining sites.",
+      "what": "Land matters, where relevant to mining and quarry sites.",
       "status": "unchecked"
      },
      {
@@ -240,12 +240,12 @@
      {
       "id": "g-shaft",
       "topic": "safety",
-      "title": "Shaft and pit collapse: warning signs and prevention",
-      "intro": "Collapses are among the biggest dangers in small-scale mining. Loose ground, water and weak support are the usual causes.",
+      "title": "Pit, quarry and shaft collapse: warning signs and prevention",
+      "intro": "Collapses are among the biggest dangers in small-scale mining, quarrying and sand digging. Loose ground, water and weak support are common causes.",
       "do": [
        "Stop work and get out at the first cracks, falling soil or rocks, or unusual noises.",
        "Ask a qualified person to inspect the site before work restarts.",
-       "Keep people out of any pit or shaft that looks unstable.",
+       "Keep people out of any pit, quarry face or shaft that looks unstable.",
        "Agree a signal and a meeting point so everyone can leave quickly."
       ],
       "dont": [
@@ -259,10 +259,10 @@
      {
       "id": "g-water",
       "topic": "safety",
-      "title": "Water in pits and shafts",
+      "title": "Water in pits, quarries and shafts",
       "intro": "Water softens the ground and makes collapse more likely, especially after rain.",
       "do": [
-       "Treat any pit that has filled with water as unsafe until inspected.",
+       "Treat any pit or quarry that has filled with water as unsafe until inspected.",
        "Pause work after heavy rain and check the ground before returning."
       ],
       "dont": [
@@ -275,10 +275,11 @@
      {
       "id": "g-air",
       "topic": "safety",
-      "title": "Air, dust and gases underground",
-      "intro": "Poor ventilation can leave too little oxygen or build up harmful gases and dust. You cannot always smell or see it.",
+      "title": "Air, dust and gases",
+      "intro": "Cutting and crushing stone makes harmful dust. Underground, poor ventilation can also leave too little oxygen or build up gases. You cannot always smell or see the danger.",
       "do": [
        "Leave at once if someone feels dizzy, faint or short of breath.",
+       "Dampen stone and ground where you can to reduce dust, and wear dust protection.",
        "Get professional advice on ventilation for any underground work."
       ],
       "dont": [
@@ -324,7 +325,7 @@
      {
       "id": "g-mercury",
       "topic": "environment",
-      "title": "Mercury: why to avoid it",
+      "title": "Mercury in gold recovery: why to avoid it",
       "intro": "Mercury used to gather gold harms the nervous system, kidneys and unborn children, and pollutes water and fish.",
       "do": [
        "Ask an expert about mercury-free methods of recovering gold.",
@@ -362,7 +363,7 @@
        "Keep waste and fuel stores away from water sources."
       ],
       "dont": [
-       "Do not wash ore or equipment directly in a stream.",
+       "Do not wash ore, sand or equipment directly in a stream.",
        "Do not dump waste into rivers or pits."
       ],
       "law": "water",
@@ -372,7 +373,7 @@
       "id": "g-soil",
       "topic": "environment",
       "title": "Soil and vegetation",
-      "intro": "Mining strips the cover that holds soil in place, so rain washes it away.",
+      "intro": "Mining and excavation strip the cover that holds soil in place, so rain washes it away.",
       "do": [
        "Keep topsoil separate and use it again when you restore the land.",
        "Clear only the area you need and keep trees and ground cover elsewhere."
@@ -386,8 +387,8 @@
      {
       "id": "g-tailings",
       "topic": "environment",
-      "title": "Waste and tailings",
-      "intro": "Waste rock and tailings can wash into water or collapse if stored badly.",
+      "title": "Waste, spoil and tailings",
+      "intro": "Waste rock, spoil and tailings can wash into water or collapse if stored badly.",
       "do": [
        "Store waste in a planned, contained place away from water.",
        "Ask an expert how to store and manage it."
@@ -402,10 +403,10 @@
      {
       "id": "g-rehab",
       "topic": "environment",
-      "title": "Closing and restoring abandoned pits",
-      "intro": "Open pits trap people and animals and fill with dirty water.",
+      "title": "Closing and restoring abandoned pits and quarries",
+      "intro": "Open pits and quarries trap people and animals and fill with dirty water.",
       "do": [
-       "Fence or block off any open pit until it is restored.",
+       "Fence or block off any open pit or quarry until it is restored.",
        "Plan restoration before you finish: refill, shape the ground and replant with local plants.",
        "Record what you restore."
       ],
@@ -423,20 +424,22 @@
       "summary": "Doing things in the right order protects you, your workers and your investment.",
       "points": [
        "Confirm who owns or has rights to the land and get written consent where it is needed.",
-       "Ask the State Department for Mining which permit or licence you need, and apply through the Online Mining Cadastre.",
+       "Ask the State Department for Mining and your county government which permit or licence applies to your material. Mining permits are applied for through the Online Mining Cadastre.",
        "Ask NEMA or a licensed EIA expert whether you need an EIA licence. Have the study done before you dig.",
        "Write a simple safety plan and a plan for closing and restoring the land.",
        "Talk with neighbours and local leaders about water, access and what to do if something goes wrong.",
-       "Keep records: permits, who works on site, costs, gold produced and any incidents."
+       "Keep records: permits, who works on site, costs, materials produced and any incidents."
       ],
       "caution": "Requirements and fees change. Confirm each step with the authority concerned."
      },
      {
       "id": "e-deposits",
-      "title": "Understanding where gold occurs",
-      "summary": "The type of deposit decides the method, the risks and the equipment.",
+      "title": "Understanding where valuable materials occur",
+      "summary": "The material and the type of deposit decide the method, the risks and the equipment.",
       "points": [
-       "Alluvial or placer gold is found in river sediments and gravels. It is usually worked in shallow pits or by washing.",
+       "Sand and gravel are often found in riverbeds and other sediments. Digging there can damage riverbanks and water supplies.",
+       "Building stone and limestone are usually quarried from rock. Falling rock, dust and noise are key risks.",
+       "Alluvial or placer gold and some gemstones are found in river sediments and gravels.",
        "Hard-rock or reef gold is found in veins and rock. It often needs deeper workings, so the ground risks are higher.",
        "A geologist or mining professional can tell you what you have and how to work it safely.",
        "Do not dig where you cannot keep the walls and roof safe."
@@ -445,12 +448,12 @@
      },
      {
       "id": "e-structures",
-      "title": "Pit and shaft structures: the principles that keep people safe",
+      "title": "Pit, quarry and shaft structures: the principles that keep people safe",
       "summary": "There is no single best structure. Safe design depends on the ground, the water and the depth, and must be decided by a qualified person for your site.",
       "points": [
        "Support must match the ground. Loose, wet or cracked ground needs more support, and a qualified person must assess it.",
        "Common kinds of support are timber props and sets, steel sets, rock bolts with mesh, and sprayed concrete. Use them only when designed and installed by competent people.",
-       "Open pits: cut walls back so they slope or step down instead of standing vertical. Never undercut a wall.",
+       "Open pits and quarries: cut walls back so they slope or step down instead of standing vertical. Never undercut a wall.",
        "Keep spoil heaps, vehicles, tools and people well back from the edge of any pit or shaft.",
        "Shafts: build a secure collar at the top so nothing can fall in, use ladders or lifting gear made for people, and ask your adviser whether a second way out is needed.",
        "Agree a signal system so people at the top and bottom can warn each other.",
@@ -461,12 +464,13 @@
      },
      {
       "id": "e-recovery",
-      "title": "Recovering gold with less harm",
-      "summary": "How you separate gold from the ore affects your health and the water downstream.",
+      "title": "Processing materials with less harm",
+      "summary": "How you wash, crush or separate materials affects your health and the water downstream.",
       "points": [
-       "Gravity methods such as panning, sluicing and shaking tables recover gold without mercury in many ores.",
-       "Ask an expert which method suits your ore and how to improve recovery.",
+       "When crushing or cutting stone, reduce dust and wear dust and eye protection.",
        "Let muddy wash water settle in a contained area before it leaves the site.",
+       "For gold, gravity methods such as panning, sluicing and shaking tables recover it without mercury in many ores.",
+       "Ask an expert which method suits your material and how to improve recovery.",
        "Never burn mercury or amalgam in the open or at home. Do not use cyanide without training and approval."
       ],
       "caution": "See Environmental Protection for mercury and cyanide guidance."
@@ -488,20 +492,20 @@
      {
       "id": "e-business",
       "title": "Money and business basics",
-      "summary": "Good records and planning keep a small mine going and keep you legal.",
+      "summary": "Good records and planning keep a small mine or quarry going and keep you legal.",
       "points": [
        "Write down every cost and every sale. Keep work money separate from household money.",
        "Budget for safety equipment, permits and closing the site, not only for digging.",
        "Save a little each time to pay for restoring the land when you finish.",
        "Working in a group or cooperative can share equipment, training and the cost of expert advice.",
-       "Sell gold only through legal channels. Ask the State Department for Mining which buyers and dealers are licensed."
+       "Sell minerals and materials only through legal channels. For minerals, ask the State Department for Mining which buyers and dealers are licensed."
       ],
       "caution": "Fees and rules change. Confirm with the authorities."
      },
      {
       "id": "e-close",
       "title": "Closing the site and restoring the land",
-      "summary": "Plan the end of the mine from the beginning.",
+      "summary": "Plan the end of the mine or quarry from the beginning.",
       "points": [
        "Fence or block off open pits until they are restored.",
        "Keep topsoil aside and put it back when you refill.",
@@ -620,7 +624,7 @@
       "items": [
        {
         "id": "c1",
-        "text": "I have asked the State Department for Mining which permit or licence I need.",
+        "text": "I have asked the State Department for Mining or my county government which permit or licence I need.",
         "help": "regs"
        },
        {
@@ -645,7 +649,7 @@
        },
        {
         "id": "c5",
-        "text": "A qualified person has inspected my pit or shaft walls and support.",
+        "text": "A qualified person has inspected my pit, quarry face or shaft walls and support.",
         "help": "safety"
        },
        {
@@ -700,7 +704,7 @@
       "items": [
        {
         "id": "c13",
-        "text": "Waste rock and tailings are stored in a planned place away from water.",
+        "text": "Waste rock, spoil and tailings are stored in a planned place away from water.",
         "help": "environment"
        }
       ]
@@ -725,7 +729,7 @@
       "items": [
        {
         "id": "c16",
-        "text": "Open pits are fenced or blocked off.",
+        "text": "Open pits and quarry faces are fenced or blocked off.",
         "help": "environment"
        },
        {

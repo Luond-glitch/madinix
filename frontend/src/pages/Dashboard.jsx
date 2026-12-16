@@ -24,6 +24,7 @@ import { hasRated } from "../lib/community.js";
 import NemaOffices from "../components/NemaOffices.jsx";
 import MiningOffices from "../components/MiningOffices.jsx";
 import FloatingChat from "../components/FloatingChat.jsx";
+import ChatPanel, { WELCOME } from "../components/ChatPanel.jsx";
 
 // NEW investor components
 import InvestorInvestments from "../components/InvestorInvestments.jsx";
@@ -63,12 +64,16 @@ export default function Dashboard({ portal }) {
   const [mobileNav, setMobileNav] = useState(false);
   const [q, setQ] = useState(""); const [sq, setSq] = useState("");
   const [target, setTarget] = useState(null);
-  const [seed, setSeed] = useState(null);
+  const [seed, setSeed] = useState(null);   // {q, n}: a question to send to the assistant
   const [askFeedback, setAskFeedback] = useState(false);
 
   const name = user.fullName || user.username;
   const st = user.verification && STATUS[user.verification];
   const locked = portal === "expert" && user.verification !== "verified";
+
+  // Send a question to the assistant: opens the chat page and sends it straight away.
+  const askAssistant = (question) => { setSeed({ q: question, n: Date.now() }); setView("chat"); };
+  const clearSeed = () => setSeed(null);
 
   const handleLogout = async () => {
     setMenu(false);
@@ -151,9 +156,18 @@ export default function Dashboard({ portal }) {
 
           <main className="flex-1 overflow-y-auto p-4 sm:p-6" key={view}>
             <div className="mx-auto w-full max-w-7xl">
+              {view === "chat" && (
+                <ChatPanel
+                  title={t(portal === "researcher" ? "AI Research Assistant" : "AI Mining Assistant")}
+                  starter={WELCOME}
+                  seed={seed}
+                  onSeedDone={clearSeed}
+                  setView={setView}
+                />
+              )}
               {view === "discuss" && <Discussions />}
               {view === "library" && <ResearchLibrary />}
-              {view === "topics" && <Topics ask={(q) => setSeed(q)} />}
+              {view === "topics" && <Topics ask={askAssistant} />}
 
               {view === "experts" && <ExpertDirectory onRequest={(e) => { setTarget(e); setView("requests"); }} />}
               {view === "requests" && <MinerRequests target={target} clearTarget={() => setTarget(null)} />}
@@ -212,7 +226,7 @@ export default function Dashboard({ portal }) {
         </div>
       </div>
 
-      <FloatingChat portal={portal} setView={setView} seed={seed} />
+      {view !== "chat" && <FloatingChat portal={portal} setView={setView} seed={seed} onSeedDone={clearSeed} />}
       <LogoutFeedback open={askFeedback} portal={portal} onDone={logout} />
     </Backdrop>
   );

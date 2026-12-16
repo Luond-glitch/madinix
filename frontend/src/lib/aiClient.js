@@ -1,57 +1,49 @@
-// The browser talks straight to the Cloudflare Worker. Nothing goes through Firebase.
-// Set the Worker's address in frontend/.env:  VITE_AI_PROXY_URL=https://<your-worker>.workers.dev
+// src/lib/aiClient.js
+// The browser calls the Cloudflare Worker that proxies Cohere / OpenAI / Gemini.
+// No API keys are ever in the browser.
 
-// 1. Read the environment variable, clean up spaces, and provide your Worker URL as a fallback.
-const ENV_URL = import.meta.env.VITE_AI_PROXY_URL ? String(import.meta.env.VITE_AI_PROXY_URL).trim() : "";
-const FALLBACK_URL = "https://nexmine-ai-proxy.nexmine-company.workers.dev";
+const WORKER_URL =
+  import.meta.env.VITE_AI_WORKER_URL ||
+  "https://nexmine.nexmine-company.workers.dev";
 
-// 2. Use the ENV URL if it exists, otherwise use the fallback. Then remove any trailing slashes.
-const BASE = (ENV_URL || FALLBACK_URL).replace(/\/+$/, "");
+const explain = (status, text) => {
+  if (status === 429) return "Too many questions. Please wait a minute.";
+  if (status === 403) return "This site is not allowed to use the assistant.";
+  if (status === 400) return text || "Please write a valid question.";
+  if (status >= 500) return "The assistant is temporarily unavailable. Please try again.";
+  return "The assistant is temporarily unavailable. Please try again.";
+};
 
-const NOT_REACHED = "service is currently down";
-
-export async function askAi({ message, history, language, role }) {
-  if (!BASE) throw new Error("The AI address is not set. Add VITE_AI_PROXY_URL=https://<your-worker>.workers.dev to frontend/.env, then restart.");
-  
-  let res;
+export async function askAi({ message, history = [], language = "en", portal = "miner" }) {
   try {
-    // Added a console log so you can verify the exact URL being called
-    console.log("Attempting to fetch from:", BASE);
-
-    res = await fetch(BASE, { 
-      method: "POST", 
-      headers: { 
-        "Content-Type": "application/json",
-        "Accept": "application/json"
-      }, 
-      body: JSON.stringify({ message, history, language, role }) 
+    const res = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message, history, language, portal }),
     });
-  } catch (error) { 
-    // This logs the ACTUAL browser error (e.g., CORS block, CSP block) to the console
-    console.error("Network/Fetch Error Details:", error);
-    throw new Error(NOT_REACHED); 
+    if (!res.ok) {
+      const errText = await res.text().catch(() => "");
+      throw new Error(explain(res.status, errText));
+    }
+    const data = await res.json();
+    // Worker's ai.js returns { answer, provider, tried, errors, sources, notice }
+    return { ...data, reply: data.answer };
+  } catch (e) {
+    console.error("AI call failed:", e);
+    if (e?.name === "TypeError" || /Failed to fetch|NetworkError/.test(e?.message || "")) {
+      throw new Error("Cannot reach the service. Check your internet connection.");
+    }
+    throw e instanceof Error ? e : new Error("The assistant is temporarily unavailable. Please try again.");
   }
-  
-  const data = await res.json().catch(() => ({}));
-  
-  if (!res.ok) {
-    // Now displays the specific HTTP status code (e.g., 500, 404) if the Worker returns an error
-    throw new Error(data.error || `The AI service returned an error (${res.status}). Try again.`);
-  }
-  
-  return data;
 }
 
-export async function aiHealth() {   // used by the admin "Test AI providers" button
-  if (!BASE) throw new Error("VITE_AI_PROXY_URL is not set.");
-  
-  try { 
-    console.log("Checking AI Health at:", `${BASE}/health`);
-    const res = await fetch(`${BASE}/health`); 
-    if (!res.ok) throw new Error("Health check failed");
-    return await res.json(); 
-  } catch (error) { 
-    console.error("Health Check Error Details:", error);
-    throw new Error(NOT_REACHED); 
+export async function aiHealth() {
+  try {
+    const res = await fetch(`${WORKER_URL}/health`, { method: "GET" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (e) {
+    console.error("AI health failed:", e);
+    throw new Error("Cannot reach the AI health endpoint.");
   }
 }

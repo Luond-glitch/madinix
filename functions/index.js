@@ -1,105 +1,141 @@
-import { setGlobalOptions } from "firebase-functions/v2";
-import { onCall, HttpsError } from "firebase-functions/v2/https";
-import { initializeApp } from "firebase-admin/app";
-import { getAuth } from "firebase-admin/auth";
-import { getFirestore, FieldValue } from "firebase-admin/firestore";
-import { REGION } from "./config.js";
+// worker/src/index.js
 import { ask, health } from "./ai.js";
 
-initializeApp();
-setGlobalOptions({ region: REGION, maxInstances: 10 });
-const db = getFirestore();
+// Exact origins allowed to call the Worker (no trailing slashes).
+const ORIGINS = [
+  "https://nexmine-53de7.web.app",
+  "https://nexmine-53de7.firebaseapp.com",
+  "https://madinix-pg1y.vercel.app",
+  "http://localhost:5173",
+  "http://localhost:3000",
+];
 
-// API keys come from functions/.env (loaded when the functions are deployed). They never reach the website.
-const keys = () => ({ 
-  gemini: process.env.GEMINI_API_KEY || "", 
-  openai: process.env.OPENAI_API_KEY || "", 
-  cohere: process.env.COHERE_API_KEY || "" 
-});
+// Also allow Vercel preview deployments for this project.
+const VERCEL_PREVIEW = /^https:\/\/madinix-[a-z0-9-]+\.vercel\.app$/;
 
-async function rateLimit(uid, max) {   // at most `max` questions per minute per person
-  const ref = db.doc(`rate_limits/${uid}`);
-  await db.runTransaction(async (tx) => {
-    const s = await tx.get(ref); 
-    const now = Date.now(); 
-    const d = s.exists ? s.data() : { start: now, count: 0 };
-    if (now - d.start > 60000) { d.start = now; d.count = 0; }
-    if (d.count >= max) throw new HttpsError("resource-exhausted", "Too many questions. Please wait a minute and try again.");
-    tx.set(ref, { start: d.start, count: d.count + 1 });
-  });
+function isAllowed(origin) {
+  if (!origin) return false;
+  if (ORIGINS.includes(origin)) return true;
+  if (VERCEL_PREVIEW.test(origin)) return true;
+  return false;
 }
 
-export const chat = onCall({ timeoutSeconds: 90 }, async (req) => {
-  if (!req.auth) throw new HttpsError("unauthenticated", "Please sign in.");
-  
-  // 1. Fetch user profile. If it doesn't exist, default to a safe fallback instead of crashing.
-  const userDoc = await db.doc(`users/${req.auth.uid}`).get();
-  const u = userDoc.exists ? userDoc.data() : { role: "miner", active: true };
+const hits = new Map(); // per-IP limit: 20 questions a minute (best effort)
 
-  // 2. (Optional) If you want to strictly block disabled accounts, uncomment the next line:
-  // if (u.active === false) throw new HttpsError("permission-denied", "This account is not active.");
+export default {
+  async fetch(req, env) {
+    // Make env available to ai.js (MODELS getters read globalThis.__ENV)
+    globalThis.__ENV = env;
 
-  const d = req.data || {}; 
-  const message = String(d.message ?? "").trim();
-  if (!message || message.length > 2000) throw new HttpsError("invalid-argument", "Write between 1 and 2000 characters.");
-  
-  const history = (Array.isArray(d.history) ? d.history : []).slice(-10)
-    .filter((t) => t && ["user", "assistant"].includes(t.role) && typeof t.content === "string")
-    .map((t) => ({ role: t.role, content: t.content.slice(0, 4000) }));
-  
-  await rateLimit(req.auth.uid, 20);
-  
-  const r = await ask({ 
-    history, 
-    question: message, 
-    audience: u.role === "researcher" ? "researcher" : "miner", 
-    language: ["en", "sw", "luo"].includes(d.language) ? d.language : "en", 
-    keys: keys() 
-  });
-  
-  // 3. Log AI usage. Using .catch() ensures that if the database write fails, the AI answer is still returned.
-  await db.collection("ai_usage").add({ 
-    userId: req.auth.uid, 
-    provider: r.provider || (r.offline ? "library" : "built-in"), 
-    createdAt: FieldValue.serverTimestamp() 
-  }).catch((err) => console.error("Failed to log AI usage:", err));
-  
-  return { ...r, notice: "AI-generated guidance. Not legal or engineering advice." };
-});
+    const origin = req.headers.get("Origin") || "";
+    const allowed = isAllowed(origin);
 
-const needAdmin = (req) => { if (req.auth?.token?.admin !== true) throw new HttpsError("permission-denied", "Administrators only."); };
+    const cors = {
+      "Access-Control-Allow-Origin": allowed ? origin : ORIGINS[0],
+      "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      Vary: "Origin",
+    };
 
-export const aiHealth = onCall({ timeoutSeconds: 60 }, async (req) => { 
-  needAdmin(req); 
-  return health(keys()); 
-});
+    const json = (o, s = 200) =>
+      new Response(JSON.stringify(o), {
+        status: s,
+        headers: { ...cors, "Content-Type": "application/json" },
+      });
 
-export const setUserActive = onCall(async (req) => {   // disabling the Auth account stops sign-in immediately
-  needAdmin(req);
-  const { uid, active } = req.data || {};
-  if (typeof uid !== "string" || typeof active !== "boolean") throw new HttpsError("invalid-argument", "Bad request.");
-  if (uid === req.auth.uid) throw new HttpsError("failed-precondition", "You cannot deactivate your own account.");
-  await getAuth().updateUser(uid, { disabled: !active });
-  await db.doc(`users/${uid}`).update({ active });
-  await db.collection("audit_logs").add({ adminId: req.auth.uid, action: active ? "user_activate" : "user_deactivate", detail: `user ${uid}`, createdAt: FieldValue.serverTimestamp() });
-  return { ok: true };
-});
+    if (req.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: cors });
+    }
 
-// Password reset by phone: the person first proves they own the number with Firebase's SMS code, which signs them in as a
-// temporary phone user. This function then sets the new password on the one account that uses that number.
-export const resetPasswordByPhone = onCall(async (req) => {
-  const phone = req.auth?.token?.phone_number;
-  if (!phone || req.auth.token.firebase?.sign_in_provider !== "phone") throw new HttpsError("unauthenticated", "Verify your phone number first.");
-  const pw = req.data?.newPassword;
-  if (typeof pw !== "string" || pw.length < 6 || pw.length > 200) throw new HttpsError("invalid-argument", "Choose a longer password.");
-  const found = await db.collection("users").where("phone", "==", phone).limit(2).get();
-  if (found.size !== 1) throw new HttpsError("not-found", "No single account uses this phone number.");
-  const target = found.docs[0].id;
-  if (target === req.auth.uid) throw new HttpsError("failed-precondition", "Not allowed.");
-  await getAuth().updateUser(target, { password: pw, disabled: false });
-  await getAuth().deleteUser(req.auth.uid);   // remove the temporary phone user
-  await db.collection("audit_logs").add({ adminId: "system", action: "password_reset_phone", detail: `user ${target}`, createdAt: FieldValue.serverTimestamp() }).catch(() => {});
-  return { ok: true };
-});
+    const keys = {
+      gemini: (env.GEMINI_API_KEY || "").trim(),
+      openai: (env.OPENAI_API_KEY || "").trim(),
+      cohere: (env.COHERE_API_KEY || "").trim(),
+    };
 
-export * from "./triggers.js";
+    let path = "/";
+    try {
+      path = new URL(req.url).pathname;
+    } catch {
+      return json({ error: "Bad URL." }, 400);
+    }
+
+    // Health check (never crashes even if a provider fails)
+    if (path === "/health") {
+      try {
+        return json(await health(keys));
+      } catch (e) {
+        console.error("health failed:", e);
+        return json([{ provider: null, ok: false, error: String(e.message || e) }]);
+      }
+    }
+
+    if (req.method !== "POST") return json({ error: "Use POST." }, 405);
+    if (!allowed) return json({ error: "Not allowed." }, 403);
+
+    // Per-IP rate limit
+    const ip = req.headers.get("CF-Connecting-IP") || "x";
+    const now = Date.now();
+    const h = hits.get(ip) || { start: now, n: 0 };
+    if (now - h.start > 60000) {
+      h.start = now;
+      h.n = 0;
+    }
+    if (++h.n > 20) {
+      return json({ error: "Too many questions. Please wait a minute." }, 429);
+    }
+    hits.set(ip, h);
+    if (hits.size > 5000) hits.clear();
+
+    // Parse body
+    let d;
+    try {
+      d = await req.json();
+    } catch {
+      return json({ error: "Bad request." }, 400);
+    }
+
+    // Accept both `message` and `question`
+    const message = String(d.message ?? d.question ?? "").trim();
+    if (!message || message.length > 2000) {
+      return json({ error: "Write between 1 and 2000 characters." }, 400);
+    }
+
+    const history = (Array.isArray(d.history) ? d.history : [])
+      .slice(-10)
+      .filter(
+        (t) =>
+          t &&
+          ["user", "assistant"].includes(t.role) &&
+          typeof t.content === "string"
+      )
+      .map((t) => ({ role: t.role, content: t.content.slice(0, 4000) }));
+
+    const portal = d.portal || d.role;
+    const audience = portal === "researcher" ? "researcher" : "miner";
+    const language = ["en", "sw", "luo"].includes(d.language)
+      ? d.language
+      : "en";
+
+    try {
+      const r = await ask({
+        history,
+        question: message,
+        audience,
+        language,
+        keys,
+      });
+
+      return json({
+        ...r,
+        notice: "AI-generated guidance. Not legal or engineering advice.",
+      });
+    } catch (e) {
+      console.error("ask failed:", e);
+      return json(
+        { error: "The assistant is temporarily unavailable. Please try again." },
+        500
+      );
+    }
+  },
+};

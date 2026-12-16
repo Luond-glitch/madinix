@@ -1,6 +1,7 @@
 // Finds library entries that match a question so the assistant can answer from the platform's own content and cite it.
-import LIB from "./library.json";
-export { LIB };
+import LIB_JSON from "./library.json";
+
+export const LIB = LIB_JSON;
 const STOP = new Set("the and for are what how can does should have with that this from your you about into when where which who why our any not but all was were will would could their there they them then than also been being its i me my we us to of in on at as is a an be do if or by ni na kwa ya wa la za katika hii huo yake yangu je nini gani vipi".split(" "));
 const ALIAS = { gold: "gold deposits alluvial reef recovery mercury", dhahabu: "gold mining", emca: "emca environmental management coordination act", eia: "eia impact assessment",
   nema: "nema authority", osha: "occupational safety health", wiba: "work injury benefits", shaft: "shaft pit collapse", mercury: "mercury minamata", cyanide: "cyanide",
