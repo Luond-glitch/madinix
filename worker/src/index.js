@@ -1,7 +1,7 @@
 // worker/src/index.js
 import { ask, health } from "./ai.js";
 
-// Only these websites may call the Worker. Add your own domain if you use another.
+// Only these websites may call the chat endpoint.
 const ORIGINS = [
   "https://nexmine-53de7.web.app",
   "https://nexmine-53de7.firebaseapp.com",
@@ -10,7 +10,25 @@ const ORIGINS = [
   "http://localhost:3000",
 ];
 
-const hits = new Map(); // simple per-IP limit: 20 questions a minute (best effort)
+// Also allow Vercel preview domains for this project.
+const VERCEL_PREVIEW = /^https:\/\/madinix-[a-z0-9-]+\.vercel\.app$/;
+
+function isAllowed(origin) {
+  if (!origin) return false;
+  if (ORIGINS.includes(origin)) return true;
+  if (VERCEL_PREVIEW.test(origin)) return true;
+  return false;
+}
+
+const hits = new Map(); // per-IP limit: 20 questions a minute (best effort)
+
+// Guard against a hung provider check
+function withTimeout(promise, ms, fallbackValue) {
+  return Promise.race([
+    promise,
+    new Promise((resolve) => setTimeout(() => resolve(fallbackValue), ms)),
+  ]);
+}
 
 export default {
   async fetch(req, env) {
@@ -18,7 +36,27 @@ export default {
     globalThis.__ENV = env;
 
     const origin = req.headers.get("Origin") || "";
-    const allowed = ORIGINS.includes(origin);
+    const allowed = isAllowed(origin);
+
+    // Open CORS for /health; strict for POST chat
+    let path = "/";
+    try {
+      path = new URL(req.url).pathname;
+    } catch {
+      return new Response(JSON.stringify({ error: "Bad URL." }), {
+        status: 400,
+        headers: {
+          "Content-Type": "application/json",
+          "Access-Control-Allow-Origin": "*",
+        },
+      });
+    }
+
+    const openCors = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+    };
 
     const cors = {
       "Access-Control-Allow-Origin": allowed ? origin : ORIGINS[0],
@@ -27,41 +65,49 @@ export default {
       Vary: "Origin",
     };
 
+    // Preflight
+    if (req.method === "OPTIONS") {
+      return new Response(null, {
+        status: 204,
+        headers: path === "/health" ? openCors : cors,
+      });
+    }
+
+    const keys = {
+      gemini: (env.GEMINI_API_KEY || "").trim(),
+      cohere: (env.COHERE_API_KEY || "").trim(),
+    };
+
+    // Health endpoint — open to all origins, fast and safe
+    if (path === "/health") {
+      try {
+        const h = await withTimeout(health(keys), 8000, [
+          { provider: "timeout", ok: false, error: "Health check timed out" },
+        ]);
+        return new Response(JSON.stringify(h), {
+          status: 200,
+          headers: { ...openCors, "Content-Type": "application/json" },
+        });
+      } catch (e) {
+        console.error("health failed:", e);
+        return new Response(
+          JSON.stringify([
+            { provider: null, ok: false, error: String(e.message || e) },
+          ]),
+          {
+            status: 200,
+            headers: { ...openCors, "Content-Type": "application/json" },
+          }
+        );
+      }
+    }
+
+    // All other requests must be POST + allowed origin
     const json = (o, s = 200) =>
       new Response(JSON.stringify(o), {
         status: s,
         headers: { ...cors, "Content-Type": "application/json" },
       });
-
-    // Preflight
-    if (req.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: cors });
-    }
-
-    // Collect API keys from env
-    const keys = {
-      gemini: (env.GEMINI_API_KEY || "").trim(),
-      openai: (env.OPENAI_API_KEY || "").trim(),
-      cohere: (env.COHERE_API_KEY || "").trim(),
-    };
-
-    let path = "/";
-    try {
-      path = new URL(req.url).pathname;
-    } catch {
-      return json({ error: "Bad URL." }, 400);
-    }
-
-    // Health endpoint — safe even if one provider fails
-    if (path === "/health") {
-      try {
-        const h = await health(keys);
-        return json(h);
-      } catch (e) {
-        console.error("health failed:", e);
-        return json([{ provider: null, ok: false, error: String(e.message || e) }]);
-      }
-    }
 
     if (req.method !== "POST") {
       return json({ error: "Use POST." }, 405);
@@ -92,7 +138,6 @@ export default {
       return json({ error: "Bad request." }, 400);
     }
 
-    // Accept both `message` and `question`
     const message = String(d.message ?? d.question ?? "").trim();
     if (!message || message.length > 2000) {
       return json({ error: "Write between 1 and 2000 characters." }, 400);
@@ -108,7 +153,6 @@ export default {
       )
       .map((t) => ({ role: t.role, content: t.content.slice(0, 4000) }));
 
-    // Optional context if the frontend sends it (ai.js also computes its own via rag.js)
     const context = Array.isArray(d.context)
       ? d.context.slice(0, 8).map((c) => ({
           title: String(c.title || "").slice(0, 200),
@@ -120,7 +164,9 @@ export default {
 
     const portal = d.portal || d.role;
     const audience = portal === "researcher" ? "researcher" : "miner";
-    const language = ["en", "sw", "luo"].includes(d.language) ? d.language : "en";
+    const language = ["en", "sw", "luo"].includes(d.language)
+      ? d.language
+      : "en";
 
     try {
       const r = await ask({
