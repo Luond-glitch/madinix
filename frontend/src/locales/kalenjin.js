@@ -392,4 +392,6 @@ export default {
     "Responsible Mineral mining": "Kechim Mĩvya kwa Kechim",
     "Hello. Ask me anything about responsible  mining, safety, EIA or Kenyan environmental rules. You can type or tap the microphone.": "Kobiro. Kechim kobiro ciothe kechim kechim kwa kechim, kechim, EIA kana chik ya emet ya Kenya. Ũtũmĩka kũyandĩka kana kũtĩa maikrofon.",
     "Hello. Ask me about mineral mining, environmental impacts, EIA or sustainable mining": "Kobiro. Kechim kechim kechim mĩvya, kobiro cia emet, EIA kana kechim kwa mbele",
+    "Hello. Ask me about mineral mining, environmental impacts, EIA or sustainable mining": "Kobiro. Kechim kechim kechim mĩvya, kobiro cia emet, EIA kana kechim kwa mbele",
+  
   };
