@@ -1,4 +1,5 @@
 import OfficeMap from "./OfficeMap.jsx";
+import { useI18n } from "../lib/i18n.jsx";
 
 /**
  * NEMA County Offices — all 47 counties.
@@ -238,11 +239,13 @@ const NEMA_OFFICES = [
 ];
 
 export default function NemaOffices() {
+  const { t } = useI18n();
   return (
     <OfficeMap
       offices={NEMA_OFFICES}
-      title="NEMA County Offices"
-      placeholder="Search by county, town or officer…"
+      title={t("NEMA County Offices")}
+      placeholder={t("Search by county, town or officer…")}
+      emptyMsg={t("No office found.")}
     />
   );
 }

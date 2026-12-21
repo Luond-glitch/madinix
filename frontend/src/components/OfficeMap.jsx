@@ -2,12 +2,8 @@ import { useMemo, useState, useEffect } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { useI18n } from "../lib/i18n.jsx";
 
-// ==========================================
-// 1. INLINE SVG RED MARKERS (No external URLs)
-// ==========================================
-
-// Normal Red Marker
 const redIcon = L.divIcon({
   className: 'custom-red-marker',
   html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 36" width="25" height="41">
@@ -18,7 +14,6 @@ const redIcon = L.divIcon({
   popupAnchor: [1, -34],
 });
 
-// Selected Red Marker (Slightly larger with a gold glow)
 const selectedRedIcon = L.divIcon({
   className: 'custom-red-marker-selected',
   html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 36" width="35" height="49" style="filter: drop-shadow(0 0 8px rgba(255,215,0,0.9));">
@@ -29,146 +24,65 @@ const selectedRedIcon = L.divIcon({
   popupAnchor: [1, -34],
 });
 
-// ==========================================
-// 2. HELPER COMPONENT
-// ==========================================
-
-/** Helper child component to recenter map when selection changes */
 function FlyTo({ position }) {
   const map = useMap();
-  useEffect(() => {
-    if (position) map.flyTo(position, 12, { duration: 1.2 });
-  }, [position, map]);
+  useEffect(() => { if (position) map.flyTo(position, 12, { duration: 1.2 }); }, [position, map]);
   return null;
 }
 
-// ==========================================
-// 3. MAIN MAP COMPONENT
-// ==========================================
-
-export default function OfficeMap({
-  offices,
-  title,
-  placeholder = "Search offices…",
-  emptyMsg = "No office found.",
-}) {
+export default function OfficeMap({ offices, title, placeholder = "Search offices…", emptyMsg = "No office found." }) {
+  const { t } = useI18n();
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState(null);
 
-  // Filter by name, county, address
   const filtered = useMemo(() => {
     const s = search.trim().toLowerCase();
     if (!s) return offices;
-    return offices.filter(
-      (o) =>
-        o.name.toLowerCase().includes(s) ||
-        (o.county || "").toLowerCase().includes(s) ||
-        (o.address || "").toLowerCase().includes(s)
+    return offices.filter((o) =>
+      o.name.toLowerCase().includes(s) ||
+      (o.county || "").toLowerCase().includes(s) ||
+      (o.address || "").toLowerCase().includes(s)
     );
   }, [search, offices]);
 
-  // Auto-select when only one match
-  useEffect(() => {
-    if (filtered.length === 1) setSelected(filtered[0]);
-  }, [filtered]);
+  useEffect(() => { if (filtered.length === 1) setSelected(filtered[0]); }, [filtered]);
 
-  const center = selected
-    ? [selected.lat, selected.lng]
-    : [-0.0236, 37.9062]; // Kenya center
+  const center = selected ? [selected.lat, selected.lng] : [-0.0236, 37.9062];
 
   return (
     <div className="panel pop">
-      <h2 className="font-display text-2xl font-extrabold text-goldhi mb-4">
-        {title}
-      </h2>
-
-      {/* Search bar */}
+      <h2 className="font-display text-2xl font-extrabold text-goldhi mb-4">{t(title)}</h2>
       <div className="mb-4">
-        <label htmlFor="office-search" className="sr-only">
-          {placeholder}
-        </label>
-        <input
-          id="office-search"
-          type="search"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder={placeholder}
-          className="field py-2 text-sm w-full max-w-md"
-        />
-        {search && (
-          <p className="mt-1 text-sm text-white/70">
-            {filtered.length} match{filtered.length !== 1 ? "es" : ""}
-          </p>
-        )}
+        <label htmlFor="office-search" className="sr-only">{t(placeholder)}</label>
+        <input id="office-search" type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t(placeholder)} className="field py-2 text-sm w-full max-w-md" />
+        {search && <p className="mt-1 text-sm text-white/70">{filtered.length} {t(filtered.length !== 1 ? "matches" : "match")}</p>}
       </div>
 
       <div className="grid gap-4 md:grid-cols-[1fr_320px]">
-        {/* Map Area */}
         <div className="rounded-xl overflow-hidden border border-gold/30 h-[500px]">
-          <MapContainer
-            center={center}
-            zoom={7}
-            scrollWheelZoom
-            style={{ height: "100%", width: "100%", zIndex: 0 }}
-          >
-            {/* OpenStreetMap Tiles */}
+          <MapContainer center={center} zoom={7} scrollWheelZoom style={{ height: "100%", width: "100%", zIndex: 0 }}>
             <TileLayer
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
-            
             <FlyTo position={selected ? [selected.lat, selected.lng] : null} />
-
             {filtered.map((o) => (
-              <Marker
-                key={o.id}
-                position={[o.lat, o.lng]}
-                icon={selected?.id === o.id ? selectedRedIcon : redIcon}
-                eventHandlers={{ click: () => setSelected(o) }}
-              >
+              <Marker key={o.id} position={[o.lat, o.lng]} icon={selected?.id === o.id ? selectedRedIcon : redIcon} eventHandlers={{ click: () => setSelected(o) }}>
                 <Popup>
-                  <strong>{o.name}</strong>
-                  <br />
-                  {o.address}
-                  {o.phone && (
-                    <>
-                      <br />
-                      📞 {o.phone}
-                    </>
-                  )}
-                  {o.email && (
-                    <>
-                      <br />
-                      ✉️ <a href={`mailto:${o.email}`}>{o.email}</a>
-                    </>
-                  )}
-                  {o.officers?.length > 0 && (
-                    <>
-                      <br />
-                      <em>Officers: {o.officers.join(", ")}</em>
-                    </>
-                  )}
+                  <strong>{o.name}</strong><br />{o.address}
+                  {o.phone && <><br />📞 {o.phone}</>}
+                  {o.email && <><br />✉️ <a href={`mailto:${o.email}`}>{o.email}</a></>}
+                  {o.officers?.length > 0 && <><br /><em>{t("Officers")}: {o.officers.join(", ")}</em></>}
                 </Popup>
               </Marker>
             ))}
           </MapContainer>
         </div>
 
-        {/* Side List */}
         <div className="gold-scroll overflow-y-auto max-h-[500px] rounded-xl border border-gold/30 bg-canopy/60 p-2">
-          {filtered.length === 0 && (
-            <p className="p-3 text-white/60 text-sm">{emptyMsg}</p>
-          )}
+          {filtered.length === 0 && <p className="p-3 text-white/60 text-sm">{t(emptyMsg)}</p>}
           {filtered.map((o) => (
-            <button
-              key={o.id}
-              onClick={() => setSelected(o)}
-              className={`w-full text-left rounded-lg px-3 py-2 mb-1 transition ${
-                selected?.id === o.id
-                  ? "bg-gradient-to-r from-goldhi to-gold text-canopy"
-                  : "glow hover:bg-white/10 text-white"
-              }`}
-            >
+            <button key={o.id} onClick={() => setSelected(o)} className={`w-full text-left rounded-lg px-3 py-2 mb-1 transition ${selected?.id === o.id ? "bg-gradient-to-r from-goldhi to-gold text-canopy" : "glow hover:bg-white/10 text-white"}`}>
               <span className="block font-semibold">{o.name}</span>
               <span className="block text-xs opacity-80">{o.county}</span>
             </button>
@@ -176,30 +90,13 @@ export default function OfficeMap({
         </div>
       </div>
 
-      {/* Selected office details card */}
       {selected && (
         <div className="mt-4 rounded-xl border border-gold/30 bg-white/5 p-4">
           <h3 className="font-bold text-goldhi text-lg">{selected.name}</h3>
           <p className="text-white/90 text-sm mt-1">📍 {selected.address}</p>
-          {selected.phone && (
-            <p className="text-white/90 text-sm">📞 {selected.phone}</p>
-          )}
-          {selected.email && (
-            <p className="text-white/90 text-sm">
-              ✉️{" "}
-              <a
-                href={`mailto:${selected.email}`}
-                className="underline hover:text-goldhi"
-              >
-                {selected.email}
-              </a>
-            </p>
-          )}
-          {selected.officers?.length > 0 && (
-            <p className="text-white/80 text-sm mt-2">
-              <strong>Officers:</strong> {selected.officers.join(", ")}
-            </p>
-          )}
+          {selected.phone && <p className="text-white/90 text-sm">📞 {selected.phone}</p>}
+          {selected.email && <p className="text-white/90 text-sm">✉️ <a href={`mailto:${selected.email}`} className="underline hover:text-goldhi">{selected.email}</a></p>}
+          {selected.officers?.length > 0 && <p className="text-white/80 text-sm mt-2"><strong>{t("Officers")}:</strong> {selected.officers.join(", ")}</p>}
         </div>
       )}
     </div>

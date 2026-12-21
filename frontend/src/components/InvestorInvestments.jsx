@@ -51,7 +51,7 @@ export default function InvestorInvestments() {
         <div className="panel">
           <p className="text-sm text-moss">{t("Total invested")}</p>
           <p className="mt-1 font-display text-3xl font-extrabold text-goldhi">
-            {totalInvested.toLocaleString()} KES
+            {totalInvested.toLocaleString()} {t("KES")}
           </p>
         </div>
         <div className="panel">
@@ -77,7 +77,7 @@ export default function InvestorInvestments() {
                   {inv.projectName}
                 </h2>
                 <p className="text-sm text-moss">
-                  {inv.mineral} · {inv.location}
+                  {t(inv.mineral)} · {inv.location}
                 </p>
               </div>
               <span

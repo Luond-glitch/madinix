@@ -1,4 +1,5 @@
 import OfficeMap from "./OfficeMap.jsx";
+import { useI18n } from "../lib/i18n.jsx";
 
 /**
  * Ministry of Mining & Petroleum — Regional Offices
@@ -81,11 +82,13 @@ const MINING_OFFICES = [
 ];
 
 export default function MiningOffices() {
+  const { t } = useI18n();
   return (
     <OfficeMap
       offices={MINING_OFFICES}
-      title="Mining & Petroleum Regional Offices"
-      placeholder="Search by town, county or jurisdiction…"
+      title={t("Mining & Petroleum Regional Offices")}
+      placeholder={t("Search by town, county or jurisdiction…")}
+      emptyMsg={t("No office found.")}
     />
   );
 }

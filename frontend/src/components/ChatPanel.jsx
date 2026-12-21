@@ -30,14 +30,13 @@ Expert Services
 
 **What would you like to explore first? Ask me a question, or say "take me to the map".**`;
 
-// Turns [text](view:regs) into a button and **text** into bold. Everything else stays plain text.
-function Rich({ text, go }) {
+function Rich({ text, go, t }) {
   const parts = []; const re = /\[([^\]]+)\]\(view:([A-Za-z]+)\)|\*\*([^*]+)\*\*/g;
   let last = 0, m, i = 0;
   while ((m = re.exec(text))) {
     if (m.index > last) parts.push(text.slice(last, m.index));
-    if (m[1]) parts.push(<button key={i++} type="button" onClick={() => go?.(m[2])} className="glow font-semibold text-goldhi underline">{m[1]}</button>);
-    else parts.push(<b key={i++}>{m[3]}</b>);
+    if (m[1]) parts.push(<button key={i++} type="button" onClick={() => go?.(m[2])} className="glow font-semibold text-goldhi underline">{t(m[1])}</button>);
+    else parts.push(<b key={i++}>{t(m[3])}</b>);
     last = re.lastIndex;
   }
   if (last < text.length) parts.push(text.slice(last));
@@ -52,7 +51,7 @@ export default function ChatPanel({ title, starter = WELCOME, seed, onSeedDone, 
   const { lang: appLang, t } = useI18n(); const { user } = useAuth();
   const [lang, setLang] = useState(appLang === "sw" ? "sw-KE" : "en-KE");
   const [err, setErr] = useState("");
-  const handled = useRef(null);   // the last seed we already sent
+  const handled = useRef(null);
   const end = useRef(null); const rec = useRef(null);
 
   useEffect(() => { end.current?.scrollIntoView({ behavior: "smooth" }); }, [msgs, busy]);
@@ -71,7 +70,6 @@ export default function ChatPanel({ title, starter = WELCOME, seed, onSeedDone, 
     } catch (e) { setErr(friendly(e)); } finally { setBusy(false); }
   };
 
-  // A seed is {q, n}: a new object for every topic click, so each click is sent, even the same topic twice.
   useEffect(() => {
     if (!seed || handled.current === seed) return;
     handled.current = seed;
@@ -85,7 +83,7 @@ export default function ChatPanel({ title, starter = WELCOME, seed, onSeedDone, 
     let final = "";
     r.onstart = () => { setListening(true); setErr(""); };
     r.onresult = (e) => { final = Array.from(e.results).map((x) => x[0].transcript).join(" "); setText(final); };
-    r.onerror = (e) => setErr(e.error === "not-allowed" ? "Microphone blocked. Allow access." : "Could not hear you. Try again.");
+    r.onerror = (e) => setErr(e.error === "not-allowed" ? t("Microphone blocked. Allow access.") : t("Could not hear you. Try again."));
     r.onend = () => { setListening(false); if (final.trim()) send(final); };
     r.start();
   };
@@ -93,7 +91,7 @@ export default function ChatPanel({ title, starter = WELCOME, seed, onSeedDone, 
   return (
     <section className={`panel pop flex flex-col ${isFloating ? "h-[500px] max-h-[80vh] border-gold/50" : "h-[72vh] min-h-[420px]"}`} aria-label={title}>
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-gold/30 pb-3">
-        <h1 className="font-display text-lg font-extrabold text-goldhi shadow-text">{title}</h1>
+        <h1 className="font-display text-lg font-extrabold text-goldhi shadow-text">{t(title)}</h1>
         <label className="flex items-center gap-2 text-xs">{t("Voice language")}
           <select value={lang} onChange={(e) => setLang(e.target.value)} className="rounded bg-white px-2 py-1 text-canopy">
             {Object.entries(LANGS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
@@ -104,29 +102,34 @@ export default function ChatPanel({ title, starter = WELCOME, seed, onSeedDone, 
         {msgs.map((m, i) => (
           <div key={i} className={`pop flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
             <div className={`max-w-[88%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm ${m.role === "user" ? "bg-gradient-to-b from-goldhi to-gold text-canopy" : "border border-gold/30 bg-white/10"}`}>
-              {m.role === "assistant" ? <Rich text={m.content} go={setView} /> : m.content}
-              {m.sources?.length > 0 && (<p className="mt-3 text-xs"><b className="text-goldhi">From this platform: </b>{m.sources.map((s, j) => s.url
-                ? <a key={j} href={s.url} target="_blank" rel="noopener noreferrer" className="glow mr-3 inline-block underline">{s.title}</a>
-                : <span key={j} className="mr-3 inline-block">{s.title} (guide)</span>)}</p>)}
-              {m.offline && <p className="mt-2 text-xs text-goldhi/80">Answered offline.</p>}
-              {import.meta.env.DEV && m.issues?.length > 0 && <p className="mt-2 text-xs text-white/60">Error: {m.issues.join("; ")}</p>}
-              {m.by && <p className="mt-2 text-[10px] text-goldhi/80">AI by {m.by}. Not legal advice.</p>}
+              {m.role === "assistant" ? <Rich text={t(m.content)} go={setView} t={t} /> : m.content}
+              {m.sources?.length > 0 && (
+                <p className="mt-3 text-xs">
+                  <b className="text-goldhi">{t("From this platform")}: </b>
+                  {m.sources.map((s, j) => s.url
+                    ? <a key={j} href={s.url} target="_blank" rel="noopener noreferrer" className="glow mr-3 inline-block underline">{t(s.title)}</a>
+                    : <span key={j} className="mr-3 inline-block">{t(s.title)} ({t("guide")})</span>)}
+                </p>
+              )}
+              {m.offline && <p className="mt-2 text-xs text-goldhi/80">{t("Answered offline.")}</p>}
+              {import.meta.env.DEV && m.issues?.length > 0 && <p className="mt-2 text-xs text-white/60">{t("Error")}: {m.issues.join("; ")}</p>}
+              {m.by && <p className="mt-2 text-[10px] text-goldhi/80">{t("AI by")} {m.by}. {t("Not legal advice.")}</p>}
             </div>
           </div>
         ))}
-        {busy && <div className="flex gap-1 px-4 text-2xl text-goldhi" aria-label="Thinking"><span className="dot">.</span><span className="dot">.</span><span className="dot">.</span></div>}
+        {busy && <div className="flex gap-1 px-4 text-2xl text-goldhi" aria-label={t("Thinking")}><span className="dot">.</span><span className="dot">.</span><span className="dot">.</span></div>}
         <div ref={end} />
       </div>
 
       {err && <p role="alert" className="mb-2 rounded-lg bg-red-100 p-2 text-xs text-red-800">{err}</p>}
 
       <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex shrink-0 items-end gap-2 border-t border-gold/30 pt-3">
-        <label htmlFor="q" className="sr-only">Your question</label>
+        <label htmlFor="q" className="sr-only">{t("Your question")}</label>
         <textarea id="q" rows={1} maxLength={2000} className="field max-h-32 resize-none text-sm" value={text} disabled={busy}
           placeholder={listening ? t("Listening… speak now") : t("Ask about mining, safety, EIA or the law")}
           onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }} />
         {SR && (
-          <button type="button" onClick={mic} aria-pressed={listening} aria-label={listening ? "Stop listening" : "Speak your question"}
+          <button type="button" onClick={mic} aria-pressed={listening} aria-label={listening ? t("Stop listening") : t("Speak your question")}
             className={`grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-canopy transition hover:bg-goldhi ${listening ? "listening bg-goldhi" : ""}`}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.900V22h2v-3.100A7 7 0 0 0 19 12h-2z" /></svg>
           </button>)}

@@ -114,7 +114,7 @@ export default function InvestorESG() {
             )}
             {rows.map((r) => (
               <tr key={r.project} className="border-t border-white/10">
-                <td className="py-2 pr-4">{r.project}</td>
+                <td className="py-2 pr-4">{t(r.project)}</td>
                 <td className="py-2 pr-4">
                   <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${r.eia === "Valid" ? "bg-green-600 text-white" : "bg-yellow-500 text-canopy"}`}>
                     {t(r.eia)}

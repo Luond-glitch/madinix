@@ -16,14 +16,14 @@ const DICT = { en: {}, sw,Luhya, Kikuyu,Kamba, Kisi, Dholuo, Maasai, Kalenjin, H
 export const LANGS = {
   en: "English",
   sw: "Kiswahili",
-  Maasai: "Maasai",
+  //Maasai: "Maasai",
  // Meru: "Meru",
-  Luhya: "Luhya",
+  //Luhya: "Luhya",
   Kikuyu: "Kikuyu",
   Kamba: "Kamba",
-  Kisi: "Kisii",
+  //Kisi: "Kisii",
   Dholuo: "Luo",
-  Kalenjin: "Kalenjin",
+  //Kalenjin: "Kalenjin",
   Hindi: "Hindi",
   Chinese: "Chinese"
 };

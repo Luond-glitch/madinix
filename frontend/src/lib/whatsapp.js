@@ -1,9 +1,12 @@
 // WhatsApp click-to-chat helpers. Links look like https://wa.me/<number>?text=<message>.
 // This is free and needs no WhatsApp Business account or server. The chat itself happens inside WhatsApp.
 
+// Optional translator. Components pass `t` from useI18n(); if omitted, English is returned.
+const tr = (t, key) => (typeof t === "function" ? t(key) : key);
+
 export const waDigits = (n) => {
   const d = String(n || "").replace(/\D/g, "");
-  return d.length === 10 && d.startsWith("0") ? `254${d.slice(1)}` : d;   // 0712345678 becomes 254712345678
+  return d.length === 10 && d.startsWith("0") ? `254${d.slice(1)}` : d;
 };
 
 export const waNumberOk = (n) => {
@@ -24,21 +27,30 @@ export const SUPPORT_TOPICS = [
   "Something else",
 ];
 
-export const supportMessage = (user, topic) => {
-  const who = user.role === "miner" ? `miner ${user.username}` : `${user.role} ${user.fullName || ""}`.trim();
-  return `Hello Madinix support. I am a ${who}. Topic: ${topic}.`;
+export const supportMessage = (user, topic, t) => {
+  const who =
+    user.role === "miner"
+      ? tr(t, "miner") + " " + user.username
+      : `${tr(t, user.role)} ${user.fullName || ""}`.trim();
+  return tr(t, "Hello Madinix support. I am a {who}. Topic: {topic}.")
+    .replace("{who}", who)
+    .replace("{topic}", tr(t, topic));
 };
 
-export const requestMessage = (ref) =>
-  `Hello, this is about request ${ref} on the Madinix platform.`;
+export const requestMessage = (ref, t) =>
+  tr(t, "Hello, this is about request {ref} on the Madinix platform.").replace("{ref}", ref);
 
-// ✅ New: client-side message (miner/researcher/investor → expert)
-export const clientToExpertMessage = (ref, service) =>
-  `Hello, this is about request ${ref}${service ? ` (${service})` : ""} on the Madinix platform. You accepted it and I would like to talk.`;
+export const clientToExpertMessage = (ref, service, t) => {
+  const base = tr(t, "Hello, this is about request {ref} on the Madinix platform. You accepted it and I would like to talk.");
+  return base.replace("{ref}", ref).replace("{service}", service || "");
+};
 
-// ✅ New: expert-side message (expert → client)
-export const expertToClientMessage = (ref, service) =>
-  `Hello, this is about request ${ref}${service ? ` (${service})` : ""} on the Madinix platform. I accepted it and would like to help.`;
+export const expertToClientMessage = (ref, service, t) => {
+  const base = tr(t, "Hello, this is about request {ref} on the Madinix platform. I accepted it and would like to help.");
+  return base.replace("{ref}", ref).replace("{service}", service || "");
+};
 
-export const maskPhone = (p = "") =>
-  p.length > 7 ? `${p.slice(0, 4)} ••• ••• ${p.slice(-3)}` : "no phone number on your account";
+export const maskPhone = (p = "", t) =>
+  p.length > 7
+    ? `${p.slice(0, 4)} ••• ••• ${p.slice(-3)}`
+    : tr(t, "no phone number on your account");
