@@ -1,3 +1,5 @@
+export const EXPERT_LEVELS = ["Lead", "Associate", "Firm"];
+
 export const PORTALS = {
   miner: {
     path: "miner", label: "Mineral miner", blurb: "Learn the rules, find an EIA expert and mine safely.",
@@ -5,22 +7,24 @@ export const PORTALS = {
     register: [
       ["username", "Username", "text", true], ["phone", "Phone number", "tel", true],
     ],
-    nav: ["Home", "EIA Experts","Contact and Support", "WhatsApp", "Environmental Regulations",  "My Requests", "Authorities", "Map", "Mining Safety","Suggest a Law",
-          "Environmental Protection", "Self-Assessment", "Rehabilitation Log", "Mining Education",     "NEMA County Offices",
-          "Mining Regional Offices", "Community Stories", "Share Your Story" ],
+    nav: ["Home", "EIA Experts", "Contact and Support", "WhatsApp", "Environmental Regulations", "My Requests", "Authorities", "Map", "Mining Safety", "Suggest a Law",
+          "Environmental Protection", "Self-Assessment", "Rehabilitation Log", "Mining Education", "NEMA County Offices",
+          "Mining Regional Offices", "Community Stories", "Share Your Story"],
   },
   expert: {
     path: "expert", label: "Environmental expert", blurb: "Offer EIA and compliance services to mining communities.",
-    idLabel: "Email address", idType: "text", bg: "/images/expert-bg.jpg",
+    idLabel: "Professional email address", idType: "email", bg: "/images/expert-bg.jpg",
     register: [
-      ["full_name", "Full name", "text", true], ["email", "Professional email", "email", true],
-      ["firm_name", "Consultancy or firm name (if any)", "text", false], ["phone", "Phone number", "tel", true],
-      ["location", "Physical location", "text", true], ["county", "County", "text", true],
-      ["eia_licence_no", "EIA licence number", "text", true], ["qualifications", "Professional qualifications", "text", false],
-      ["expertise", "Areas of expertise", "text", false], ["years_experience", "Years of experience", "number", false],
+      ["full_name", "Expert Name / Firm Name", "text", true],
+      ["email", "Professional email", "email", true],
+      ["location", "Physical location / address", "text", true],
+      ["county", "County", "text", true],
+      ["phone", "Phone number", "tel", true],
+      ["eia_licence_no", "Expert license number", "text", true],
     ],
+    expertLevels: EXPERT_LEVELS,
     nav: ["Dashboard", "My Profile", "Environmental Regulations", "Suggest a Law", "Available Clients", "Consultation Requests",
-          "Messages", "WhatsApp", "Map", "Community Stories", "Share Your Story", "My Services",     "NEMA County Offices",
+          "Messages", "WhatsApp", "Map", "Community Stories", "Share Your Story", "My Services", "NEMA County Offices",
           "Mining Regional Offices", "Professional Resources", "Reports and Records"],
   },
   researcher: {
@@ -32,7 +36,7 @@ export const PORTALS = {
       ["interests", "Research interests", "text", false], ["county", "County or location", "text", false],
       ["phone", "Phone number (optional, for password reset)", "tel", false],
     ],
-    nav: ["Home","Mining Topics", "Suggest a Law","Contact and Support", "WhatsApp", "EIA Experts", "Research Library",    "NEMA County Offices",
+    nav: ["Home", "Mining Topics", "Suggest a Law", "Contact and Support", "WhatsApp", "EIA Experts", "Research Library", "NEMA County Offices",
       "Mining Regional Offices", "Community Stories", "Map",
           "Share Your Story", "Research Discussions", "Environmental Education"],
   },

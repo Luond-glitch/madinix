@@ -203,14 +203,14 @@ export default function Dashboard({ portal }) {
                   {st && <p className={`mt-3 inline-block rounded-full px-3 py-1 text-sm font-bold ${st[1]}`}>{t("Account status")}: {t(st[0])}</p>}
                   <p className="mt-3 max-w-2xl text-lg text-white">
                     {portal === "miner" && t("Your EIA licence from NEMA comes first, before your mining licence. Use the AI assistant for guidance and EIA Experts to find a verified professional.")}
-                    {portal === "expert" && t(user.verification === "verified" ? "Your account is Active and your profile is visible to miners." : "Your EIA licence is awaiting review by the administrator. Your profile stays hidden from miners until you are approved.")}
+                    {portal === "expert" && t(user.verification === "verified" ? "You are now active and visible to all the clients." : "Your EIA licence is awaiting review by the administrator. Your profile stays hidden from miners until you are approved.")}
                     {portal === "researcher" && t("Use the AI Research Assistant to explore mining and environmental topics. The library and discussions come next.")}
                     {portal === "investor" && t("Track your mining investments, compliance and ESG performance.")}
                   </p>
                   {!locked && (
                     <div className="mt-5 flex flex-wrap gap-3">
                       <button onClick={() => setView("suggest")} className="rounded-lg bg-white/10 px-4 py-2 font-semibold transition hover:bg-white/20">
-                        {t("Know a law we're missing? Suggest it")}
+                        {t("Give us a suggestion of an environmental conservation, or mining rules or law you would like to be added")}
                       </button>
                       <button onClick={() => setView("nema")} className="rounded-lg bg-white/10 px-4 py-2 font-semibold transition hover:bg-white/20">
                         {t("Find a NEMA County Office")}

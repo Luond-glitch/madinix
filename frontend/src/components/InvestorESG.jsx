@@ -8,8 +8,47 @@ function haversineKm(lat1, lon1, lat2, lon2) {
   const R = 6371;
   const dLat = ((lat2 - lat1) * Math.PI) / 180;
   const dLon = ((lon2 - lon1) * Math.PI) / 180;
-  const a = Math.sin(dLat / 2) ** 2 + Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLon / 2) ** 2;
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos((lat1 * Math.PI) / 180) *
+      Math.cos((lat2 * Math.PI) / 180) *
+      Math.sin(dLon / 2) ** 2;
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function scoreInvestment(inv, mapPoints = [], rehab = []) {
+  const nearbyIncidents = mapPoints.filter((p) => {
+    if (p.kind !== "incident" && p.kind !== "water_pollution" && p.kind !== "land_degradation") return false;
+    if (!p.lat || !p.lon || !inv.lat || !inv.lon) return false;
+    return haversineKm(inv.lat, inv.lon, p.lat, p.lon) <= 5;
+  });
+  const projectRehab = rehab.filter(
+    (r) =>
+      r.area &&
+      inv.location &&
+      r.area.toLowerCase().includes(inv.location.toLowerCase().split(" ")[0])
+  );
+  let esgScore = 100;
+  esgScore -= nearbyIncidents.length * 8;
+  if (inv.stage === "suspended") esgScore -= 20;
+  if (inv.stage === "preliminary") esgScore -= 5;
+  if (projectRehab.length === 0) esgScore -= 10;
+  if (projectRehab.some((r) => r.status === "done")) esgScore += 5;
+  esgScore = Math.max(0, Math.min(100, esgScore));
+  const eiaStatus =
+    inv.stage === "suspended" ? "Expired" : inv.stage === "preliminary" ? "Pending" : "Valid";
+  return {
+    project: inv.projectName,
+    eia: eiaStatus,
+    incidents: nearbyIncidents.length,
+    rehab:
+      projectRehab.length === 0
+        ? "Not started"
+        : projectRehab.some((r) => r.status === "done")
+        ? "Done"
+        : "In progress",
+    score: esgScore,
+  };
 }
 
 export default function InvestorESG() {
@@ -48,34 +87,7 @@ export default function InvestorESG() {
   }, [user?.uid]);
 
   if (loading) return <p className="panel">{t("Loading…")}</p>;
-
-  const rows = investments.map((inv) => {
-    const nearbyIncidents = mapPoints.filter((p) => {
-      if (p.kind !== "incident" && p.kind !== "water_pollution" && p.kind !== "land_degradation") return false;
-      if (!p.lat || !p.lon || !inv.lat || !inv.lon) return false;
-      return haversineKm(inv.lat, inv.lon, p.lat, p.lon) <= 5;
-    });
-
-    const projectRehab = rehab.filter((r) => r.area && inv.location && r.area.toLowerCase().includes(inv.location.toLowerCase().split(" ")[0]));
-
-    let esgScore = 100;
-    esgScore -= nearbyIncidents.length * 8;
-    if (inv.stage === "suspended") esgScore -= 20;
-    if (inv.stage === "preliminary") esgScore -= 5;
-    if (projectRehab.length === 0) esgScore -= 10;
-    if (projectRehab.some((r) => r.status === "done")) esgScore += 5;
-    esgScore = Math.max(0, Math.min(100, esgScore));
-
-    const eiaStatus = inv.stage === "suspended" ? "Expired" : inv.stage === "preliminary" ? "Pending" : "Valid";
-
-    return {
-      project: inv.projectName,
-      eia: eiaStatus,
-      incidents: nearbyIncidents.length,
-      rehab: projectRehab.length === 0 ? "Not started" : projectRehab.some((r) => r.status === "done") ? "Done" : "In progress",
-      score: esgScore,
-    };
-  });
+  const rows = investments.map((inv) => scoreInvestment(inv, mapPoints, rehab));
 
   return (
     <section className="pop space-y-4">
@@ -85,7 +97,6 @@ export default function InvestorESG() {
       <p className="max-w-3xl text-moss">
         {t("Environmental, social and governance indicators for your mining investments.")}
       </p>
-
       <div className="panel overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead className="text-goldhi">
@@ -117,7 +128,6 @@ export default function InvestorESG() {
           </tbody>
         </table>
       </div>
-
       <div className="panel">
         <h2 className="font-display text-xl font-semibold text-goldhi">{t("How ESG is scored")}</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-moss">

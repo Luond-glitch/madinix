@@ -7,12 +7,25 @@ import { MINPW, USERNAME_OK, phoneOk, pwProblem } from "../lib/pw.js";
 import { LanguageSwitcher, useI18n } from "../lib/i18n.jsx";
 import { PORTALS } from "../lib/portals.js";
 
-function Field({ id, label, type = "text", value, onChange, required, autoComplete }) {
+function Field({ id, label, type = "text", value, onChange, required, autoComplete, placeholder }) {
   const { t } = useI18n();
   return (
     <div>
-      <label htmlFor={id} className="label">{t(label)}{required && <span className="text-goldhi"> {t("(required)")}</span>}</label>
-      <input id={id} name={id} type={type} className="field" value={value ?? ""} required={required} autoComplete={autoComplete} onChange={(e) => onChange(e.target.value)} />
+      <label htmlFor={id} className="label">{t(label)}</label>
+      <input id={id} name={id} type={type} className="field" value={value ?? ""} required={required} autoComplete={autoComplete} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
+    </div>
+  );
+}
+
+function Select({ id, label, value, onChange, options, required }) {
+  const { t } = useI18n();
+  return (
+    <div>
+      <label htmlFor={id} className="label">{t(label)}</label>
+      <select id={id} className="field" value={value ?? ""} required={required} onChange={(e) => onChange(e.target.value)}>
+        <option value="" disabled>{t("Select…")}</option>
+        {options.map((o) => <option key={o} value={o}>{t(o)}</option>)}
+      </select>
     </div>
   );
 }
@@ -44,6 +57,7 @@ export default function AuthPage() {
   if (!cfg) return <Navigate to="/" replace />;
   if (user && user.role === portal) return <Navigate to={`/${portal}`} replace />;
   const isAdmin = portal === "admin";
+  const isExpert = portal === "expert";
   const googleAllowed = GOOGLE_PORTS.includes(portal);
   const set = (k) => (v) => setF((s) => ({ ...s, [k]: v }));
   const run = async (fn) => { setBusy(true); setMsg({ type: "", text: "" }); try { await fn(); } catch (e) { setMsg({ type: "error", text: authMessage(e, portal) }); } finally { setBusy(false); } };
@@ -55,11 +69,20 @@ export default function AuthPage() {
         await sendEmailReset(f.rv).catch((e) => { if (e.code === "auth/network-request-failed") throw e; });
         return setMsg({ type: "ok", text: "If an account matches, a reset link has been sent. Check your inbox and spam folder." });
       }
-      if (mode === "login") { await login(portal, f.identifier || "", f.password || "", remember); return nav(`/${portal}`); }
-      const bad = pwProblem(f.password || "", portal); if (bad) throw new Error(bad);
-      if (f.password !== f.confirm_password) throw new Error("Passwords do not match.");
-      if (portal === "miner" && !USERNAME_OK.test(f.username || "")) throw new Error("Username: 3 to 40 letters, numbers, dots or underscores.");
-      if ((portal !== "researcher" && portal !== "investor" || f.phone) && !phoneOk(f.phone || "")) throw new Error("Enter a valid phone number, for example 0712345678.");
+      if (mode === "login") {
+        const secret = isExpert ? (f.licence || "") : (f.password || "");
+        await login(portal, f.identifier || "", secret, remember);
+        return nav(`/${portal}`);
+      }
+      if (!isExpert) {
+        const bad = pwProblem(f.password || "", portal); if (bad) throw new Error(bad);
+        if (f.password !== f.confirm_password) throw new Error("Passwords do not match.");
+      } else {
+        const bad = pwProblem(f.eia_licence_no || "", "expert"); if (bad) throw new Error(bad);
+        if (!f.expert_level) throw new Error("Select your expert level.");
+      }
+      if (portal === "miner" && !USERNAME_OK.test(f.username || "")) throw new Error("Username: 3 to 40 letters");
+      if ((portal !== "researcher" && portal !== "investor" || f.phone) && !phoneOk(f.phone || "")) throw new Error("Enter a valid phone number");
       await register(portal, f); nav(`/${portal}`);
     });
   };
@@ -93,21 +116,37 @@ export default function AuthPage() {
                 {portal === "miner" && <p className="text-xs text-white/70">Miner accounts use a username, so they reset by phone.</p>}
               </>
             ) : mode === "login" ? (
-              <>
-                <Field id="identifier" label={cfg.idLabel} required value={f.identifier} onChange={set("identifier")} autoComplete="username" />
-                <PasswordField id="password" label={t("Password")} value={f.password ?? ""} onChange={set("password")} autoComplete="current-password" />
-                <div className="flex items-center justify-between text-sm">
-                  <label className="flex items-center gap-2"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> {t("Remember me")}</label>
-                  <button type="button" onClick={() => { setForgot(true); setF({}); setMsg({}); }} className="glow font-semibold text-goldhi">{t("Forgot password?")}</button>
-                </div>
-              </>
+              isExpert ? (
+                <>
+                  <Field id="identifier" label="Professional email address" type="email" required value={f.identifier} onChange={set("identifier")} autoComplete="username" />
+                  <Field id="licence" label="Expert license number" type="text" required value={f.licence} onChange={set("licence")} autoComplete="current-password" />
+                  <div className="flex items-center justify-between text-sm">
+                    <label className="flex items-center gap-2"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> {t("Remember me")}</label>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <Field id="identifier" label={cfg.idLabel} required value={f.identifier} onChange={set("identifier")} autoComplete="username" />
+                  <PasswordField id="password" label={t("Password")} value={f.password ?? ""} onChange={set("password")} autoComplete="current-password" />
+                  <div className="flex items-center justify-between text-sm">
+                    <label className="flex items-center gap-2"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> {t("Remember me")}</label>
+                    <button type="button" onClick={() => { setForgot(true); setF({}); setMsg({}); }} className="glow font-semibold text-goldhi">{t("Forgot password?")}</button>
+                  </div>
+                </>
+              )
             ) : (
-              <>
-                {cfg.register.map(([k, label, type, req]) => <Field key={k} id={k} label={label} type={type} required={req} value={f[k]} onChange={set(k)} />)}
-                <PasswordField id="password" label={t("Password (at least {n} characters, including one special character such as @ # !)").replace("{n}", MINPW[portal])} value={f.password ?? ""} onChange={set("password")} autoComplete="new-password" />
-                <PasswordField id="confirm_password" label={t("Confirm password")} value={f.confirm_password ?? ""} onChange={set("confirm_password")} autoComplete="new-password" />
-                {portal === "expert" && <p className="rounded-lg bg-gold/20 p-3 text-sm">Your account starts as <b>pending verification</b>. Your EIA licence is checked before your profile appears publicly as verified.</p>}
-              </>
+              isExpert ? (
+                <>
+                  {cfg.register.map(([k, label, type, req]) => <Field key={k} id={k} label={label} type={type} required={req} value={f[k]} onChange={set(k)} />)}
+                  <Select id="expert_level" label="Expert level" required value={f.expert_level} onChange={set("expert_level")} options={cfg.expertLevels} />
+                </>
+              ) : (
+                <>
+                  {cfg.register.map(([k, label, type, req]) => <Field key={k} id={k} label={label} type={type} required={req} value={f[k]} onChange={set(k)} />)}
+                  <PasswordField id="password" label={t("Password (at least {n} characters, including one special character such as @ # !)").replace("{n}", MINPW[portal])} value={f.password ?? ""} onChange={set("password")} autoComplete="new-password" />
+                  <PasswordField id="confirm_password" label={t("Confirm password")} value={f.confirm_password ?? ""} onChange={set("confirm_password")} autoComplete="new-password" />
+                </>
+              )
             )}
             {msg.text && <p role="alert" className={`pop rounded-lg p-3 text-sm font-medium ${msg.type === "ok" ? "bg-moss text-canopy" : "bg-red-100 text-red-800"}`}>{msg.text}</p>}
             {!(forgot && ch === "phone") && <button className="btn btn-green w-full" disabled={busy}>{busy ? t("Please wait…") : forgot ? t("Send reset link") : mode === "login" ? t("Sign in") : t("Create account")}</button>}

@@ -6,7 +6,6 @@ import { db } from "../lib/firebase.js";
 import { audit } from "../lib/admin.js";
 import { useAuth } from "../lib/auth.jsx";
 import { friendly, newest, useQ } from "../lib/data.js";
-import { aiHealth } from "../lib/aiClient.js";
 
 const TABS = ["all", "pending", "verified", "rejected", "suspended"];
 const LABEL = {
@@ -31,7 +30,6 @@ export default function AdminDashboard() {
   const [tab, setTab] = useState("all");
   const [note, setNote] = useState({});
   const [err, setErr] = useState("");
-  const [ai, setAi] = useState(null);
 
   const ex = useQ(() => collection(db, "experts"), []);
   const us = useQ(
@@ -56,16 +54,6 @@ export default function AdminDashboard() {
       setNote({ ...note, [e.id]: "" });
     } catch (x) {
       setErr(friendly(x));
-    }
-  };
-
-  const testAi = async () => {
-    try {
-      setAi(await aiHealth());
-    } catch (x) {
-      setAi([
-        { provider: "Error", ok: false, error: x?.message || friendly(x) },
-      ]);
     }
   };
 
@@ -115,7 +103,7 @@ export default function AdminDashboard() {
         </h1>
         <p className="mt-1 text-moss">
           Check each EIA licence against the official register before approving.
-          Approved experts become Active and appear to miners.
+          Approved experts become Active and appear to miners and other clients.
         </p>
 
         <div role="tablist" className="mt-5 flex flex-wrap gap-2">
@@ -138,24 +126,8 @@ export default function AdminDashboard() {
               {t !== "all" && ` (${counts[t] ?? 0})`}
             </button>
           ))}
-          <button
-            onClick={testAi}
-            className="ml-auto rounded-full bg-white/10 px-4 py-2 font-semibold glow"
-          >
-            Test AI providers
-          </button>
         </div>
 
-        {ai && (
-          <ul className="panel mt-4 space-y-1 text-sm">
-            {ai.map((p, i) => (
-              <li key={p.provider ?? i}>
-                <b className="text-goldhi">{p.provider}</b>:{" "}
-                {p.ok ? `working (${p.model})` : p.error}
-              </li>
-            ))}
-          </ul>
-        )}
         {(err || ex.error) && (
           <p
             role="alert"
@@ -208,6 +180,12 @@ export default function AdminDashboard() {
                     <dd className="inline">
                       {e.location}, {e.county}
                     </dd>
+                  </div>
+                  <div>
+                    <dt className="inline font-semibold text-goldhi">
+                      Level:{" "}
+                    </dt>
+                    <dd className="inline">{e.expert_level || "n/a"}</dd>
                   </div>
                   <div>
                     <dt className="inline font-semibold text-goldhi">

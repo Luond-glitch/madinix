@@ -6,7 +6,7 @@ import {
 } from "firebase/auth";
 import { deleteDoc, doc, getDoc, onSnapshot, serverTimestamp, setDoc, updateDoc } from "firebase/firestore";
 import { auth, db } from "./firebase.js";
-import { minerEmail, normalizePhone, toFirebasePw } from "./pw.js";
+import { minerEmail, normalizePhone, toFirebasePw, licenceKey } from "./pw.js";
 
 const Ctx = createContext(null);
 export const useAuth = () => useContext(Ctx);
@@ -26,14 +26,8 @@ export function authMessage(e, portal) {
   return e?.message || "Something went wrong. Try again.";
 }
 
-// ✅ Guaranteed non-empty alias for the miner/requester party document.
-//    Falls back through username -> fullName -> email local-part -> uid prefix.
 function safeAlias(u) {
-  const raw =
-    u?.username ||
-    u?.fullName ||
-    (u?.email ? String(u.email).split("@")[0] : "") ||
-    "";
+  const raw = u?.username || u?.fullName || (u?.email ? String(u.email).split("@")[0] : "") || "";
   const cleaned = String(raw).trim().replace(/\s+/g, " ");
   if (cleaned.length >= 3) return cleaned.slice(0, 40);
   const uid = String(u?.uid || "");
@@ -55,8 +49,8 @@ export function AuthProvider({ children }) {
         setUser({
           uid: fb.uid,
           ...u,
-          alias: safeAlias({ ...u, uid: fb.uid }),   // ✅ never undefined
-          whatsapp: u.whatsapp || u.phone || null,   // ✅ unified WhatsApp number
+          alias: safeAlias({ ...u, uid: fb.uid }),
+          whatsapp: u.whatsapp || u.phone || null,
           verification: u.role === "expert" ? (ex?.verification ?? "pending") : null,
           expert: ex,
         });
@@ -76,10 +70,12 @@ export function AuthProvider({ children }) {
     return () => { offAuth(); offUser(); offExpert(); clearTimeout(timer); };
   }, []);
 
+  // ✅ FIXED: all portals use toFirebasePw, including expert.
   const login = async (portal, identifier, password, remember) => {
     await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence);
     const email = portal === "miner" ? minerEmail(identifier) : identifier.trim();
-    const cred = await signInWithEmailAndPassword(auth, email, toFirebasePw(password));
+    const secret = toFirebasePw(password);
+    const cred = await signInWithEmailAndPassword(auth, email, secret);
     const snap = await getDoc(doc(db, "users", cred.user.uid));
     if (!snap.exists() || snap.data().role !== portal) { await signOut(auth); throw new Error(MISMATCH); }
     if (snap.data().active === false) { await signOut(auth); throw new Error("This account has been deactivated. Contact support."); }
@@ -119,14 +115,19 @@ export function AuthProvider({ children }) {
   };
 
   const register = async (portal, f) => {
+    const isExpert = portal === "expert";
     const email = portal === "miner" ? minerEmail(f.username) : f.email.trim();
-    const cred = await createUserWithEmailAndPassword(auth, email, toFirebasePw(f.password));
-    const uid = cred.user.uid; const base = { active: true, language: "en", createdAt: serverTimestamp() };
+    const rawPw = isExpert ? f.eia_licence_no.trim() : f.password;
+    const cred = await createUserWithEmailAndPassword(auth, email, toFirebasePw(rawPw));
+    const uid = cred.user.uid;
+    const base = { active: true, language: "en", createdAt: serverTimestamp() };
     const undo = async () => { await deleteDoc(doc(db, "users", uid)).catch(() => {}); await deleteUser(cred.user).catch(() => {}); };
     const phone = f.phone ? normalizePhone(f.phone) : null;
-    const whatsapp = f.whatsapp ? normalizePhone(f.whatsapp) : phone; // ✅ fall back to phone
+    const whatsapp = f.whatsapp ? normalizePhone(f.whatsapp) : phone;
     try {
-      if (portal === "miner") await setDoc(doc(db, "users", uid), { ...base, role: "miner", username: f.username.trim().toLowerCase(), phone, ...(whatsapp ? { whatsapp } : {}) });
+      if (portal === "miner") {
+        await setDoc(doc(db, "users", uid), { ...base, role: "miner", username: f.username.trim().toLowerCase(), phone, ...(whatsapp ? { whatsapp } : {}) });
+      }
       if (portal === "researcher") {
         const p = { institution: f.institution, discipline: f.discipline, interests: f.interests, county: f.county };
         await setDoc(doc(db, "users", uid), { ...base, role: "researcher", fullName: f.full_name.trim(), email, ...(phone ? { phone } : {}), ...(whatsapp ? { whatsapp } : {}), ...Object.fromEntries(Object.entries(p).filter(([, v]) => v)) });
@@ -136,17 +137,48 @@ export function AuthProvider({ children }) {
         await setDoc(doc(db, "users", uid), { ...base, role: "investor", fullName: f.full_name.trim(), email, ...(phone ? { phone } : {}), ...(whatsapp ? { whatsapp } : {}), ...Object.fromEntries(Object.entries(p).filter(([, v]) => v)) });
       }
       if (portal === "expert") {
-        await setDoc(doc(db, "users", uid), { ...base, role: "expert", fullName: f.full_name.trim(), email, phone, ...(whatsapp ? { whatsapp } : {}) });
-        try { await setDoc(doc(db, "licences", f.eia_licence_no.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-")), { uid, createdAt: serverTimestamp() }); }
-        catch { await undo(); throw new Error("That EIA licence number is already registered."); }
-        await setDoc(doc(db, "experts", uid), { name: f.full_name.trim(), firm: f.firm_name || "", location: f.location.trim(), county: f.county.trim(), licence: f.eia_licence_no.trim(),
-          qualifications: f.qualifications || "", expertise: f.expertise || "", years: f.years_experience ? Number(f.years_experience) : null, bio: "", availability: "available",
-          services: [], whatsapp: false, verification: "pending", ratingSum: 0, ratingCount: 0, createdAt: serverTimestamp() });
+        const fullName = f.full_name.trim();
+        const licenceRaw = f.eia_licence_no.trim();
+        await setDoc(doc(db, "users", uid), {
+          ...base, role: "expert",
+          fullName,
+          email,
+          phone,
+          ...(whatsapp ? { whatsapp } : {}),
+          expert_level: f.expert_level || "Associate",
+        });
+        try {
+          await setDoc(doc(db, "licences", licenceKey(licenceRaw)), { uid, createdAt: serverTimestamp() });
+        } catch {
+          await undo();
+          throw new Error("That EIA licence number is already registered.");
+        }
+        await setDoc(doc(db, "experts", uid), {
+          name: fullName,
+          firm: "",
+          location: f.location.trim(),
+          county: f.county.trim(),
+          licence: licenceRaw,
+          expert_level: f.expert_level || "Associate",
+          qualifications: "",
+          expertise: "",
+          years: null,
+          bio: "",
+          availability: "available",
+          services: [],
+          whatsapp: false,
+          verification: "pending",
+          ratingSum: 0,
+          ratingCount: 0,
+          createdAt: serverTimestamp(),
+        });
       }
-    } catch (e) { if (portal !== "expert" || !String(e.message).includes("licence")) await undo(); throw e; }
+    } catch (e) {
+      if (!isExpert || !String(e.message).includes("licence")) await undo();
+      throw e;
+    }
   };
 
-  // ✅ Let any signed-in user set/update their WhatsApp number (useful for Google sign-ins)
   const updateWhatsApp = async (raw) => {
     const uid = auth.currentUser?.uid;
     if (!uid) throw new Error("You are not signed in.");
