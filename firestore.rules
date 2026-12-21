@@ -46,6 +46,9 @@ service cloud.firestore {
     function validThreadTopic(t) {
       return t in ['General','Research question','Field methods','Policy and law','Rehabilitation','Water and soil','Collaboration'];
     }
+    function validExpertLevel(l) {
+      return l in ['Lead', 'Associate', 'Firm'];
+    }
 
     // ==================================================
     // 2. DOCUMENT LOOKUP HELPERS
@@ -76,8 +79,10 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly([
           'role','username','fullName','email','phone','whatsapp','language','active','createdAt',
           'institution','discipline','interests','county',
-          'organisation','investor_type','country'
-        ]);
+          'organisation','investor_type','country',
+          'expert_level'
+        ])
+        && (request.resource.data.role != 'expert' || validExpertLevel(request.resource.data.expert_level));
       allow update: if signedIn()
         && uid() == id
         && request.resource.data.role == resource.data.role
@@ -86,7 +91,7 @@ service cloud.firestore {
           'fullName','phone','whatsapp','language','institution','discipline','interests','county',
           'organisation','investor_type','country'
         ]);
-      allow update: if isAdmin() && onlyChanges(['active']);
+      allow update: if isAdmin() && onlyChanges(['active', 'expert_level']);
       allow delete: if signedIn() && uid() == id && request.time < resource.data.createdAt + duration.value(5, 'm');
     }
 
@@ -102,16 +107,22 @@ service cloud.firestore {
         && request.resource.data.verification == 'pending'
         && request.resource.data.ratingSum == 0
         && request.resource.data.ratingCount == 0
-        && request.resource.data.keys().hasOnly(['name','firm','location','county','licence','qualifications','expertise','years','bio','availability','services','whatsapp','verification','verificationNote','ratingSum','ratingCount','createdAt']);
+        && validExpertLevel(request.resource.data.expert_level)
+        && request.resource.data.keys().hasOnly([
+          'name','firm','location','county','licence','expert_level','qualifications','expertise',
+          'years','bio','availability','services','whatsapp','verification','verificationNote',
+          'ratingSum','ratingCount','createdAt'
+        ]);
       allow update: if signedIn()
         && uid() == id
         && request.resource.data.verification == resource.data.verification
         && request.resource.data.licence == resource.data.licence
         && request.resource.data.name == resource.data.name
+        && request.resource.data.expert_level == resource.data.expert_level
         && request.resource.data.ratingSum == resource.data.ratingSum
         && request.resource.data.ratingCount == resource.data.ratingCount
         && onlyChanges(['firm','location','county','qualifications','expertise','years','bio','availability','services','whatsapp']);
-      allow update: if isAdmin() && onlyChanges(['verification', 'verificationNote']);
+      allow update: if isAdmin() && onlyChanges(['verification', 'verificationNote', 'expert_level']);
     }
 
     // ==================================================
@@ -134,8 +145,6 @@ service cloud.firestore {
     match /requests/{rid} {
       allow read: if signedIn() && (isAdmin() || resource.data.minerId == uid() || resource.data.expertId == uid() || (isVerifiedExpert() && resource.data.status == 'open' && (resource.data.targetExpertId == null || resource.data.targetExpertId == uid())));
 
-      // ✅ Allow any active member (miner, researcher, investor) to request an EIA expert
-      //    Change `isMember()` back to `hasRole('miner')` if only miners should submit.
       allow create: if isMember()
         && request.resource.data.minerId == uid()
         && request.resource.data.status == 'open'
@@ -170,8 +179,6 @@ service cloud.firestore {
         && onlyChanges(['status','closedAt']);
 
       match /parties/{p} {
-        // ✅ Allow any active member to create the alias doc (researcher/investor too)
-        //    Change `isMember()` back to `hasRole('miner')` if only miners should.
         allow create: if isMember()
           && p == 'miner'
           && getAfter(/databases/$(database)/documents/requests/$(rid)).data.minerId == uid()
@@ -340,7 +347,9 @@ service cloud.firestore {
     // 13. REHABILITATION RECORDS
     // ==================================================
     match /rehab/{id} {
-      allow read: if signedIn() && resource.data.userId == uid();
+      // ✅ Admins can read all rehab records (needed for admin ESG overview).
+      //    Members read only their own.
+      allow read: if signedIn() && (resource.data.userId == uid() || isAdmin());
       allow create: if isMember()
         && request.resource.data.userId == uid()
         && sized(request.resource.data.activity, 3, 120)
@@ -388,7 +397,7 @@ service cloud.firestore {
     }
 
     // ==================================================
-    // 18. USER SUGGESTIONS (laws, guidelines, other input)
+    // 18. USER SUGGESTIONS
     // ==================================================
     match /suggestions/{id} {
       allow read: if signedIn() && (resource.data.userId == uid() || isAdmin());
@@ -410,7 +419,7 @@ service cloud.firestore {
     }
 
     // ==================================================
-    // 19. SITE RATING (one per user: document id = user id)
+    // 19. SITE RATING
     // ==================================================
     match /feedback/{id} {
       allow read: if signedIn() && (uid() == id || isAdmin());
@@ -428,9 +437,10 @@ service cloud.firestore {
     }
 
     // ==================================================
-    // 21. INVESTMENTS (Investor-owned projects)
+    // 21. INVESTMENTS
     // ==================================================
     match /investments/{id} {
+      // ✅ Investors read their own; admins read all (for ESG ranking).
       allow read: if signedIn() && (resource.data.ownerId == uid() || isAdmin());
       allow create: if hasRole('investor')
         && request.resource.data.ownerId == uid()
