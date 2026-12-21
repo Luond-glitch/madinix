@@ -68,19 +68,37 @@ export function ResearchLibrary() {
   const { t } = useI18n();
   const [q, setQ] = useState("");
   const added = useQ(() => collection(db, "resources"), []);
-  const items = [...(added.data || []).map((r) => ({ ...r, added: true })), ...LIB.research].filter((i) => JSON.stringify(i).toLowerCase().includes(q.toLowerCase()));
+  const all = [...(added.data || []).map((r) => ({ ...r, added: true })), ...LIB.research];
+
+  const items = all.filter((i) => {
+    const needle = q.trim().toLowerCase();
+    if (!needle) return true;
+    const raw = JSON.stringify(i).toLowerCase();
+    const tr = [i.title, i.issuer, i.category, i.summary].map((v) => (v ? t(v) : "")).join(" ").toLowerCase();
+    return raw.includes(needle) || tr.includes(needle);
+  });
+
   return (
     <section className="pop">
       <h1 className="font-display text-3xl font-extrabold text-goldhi shadow-text">{t("Research library")}</h1>
       <p className="mt-1 max-w-3xl">{t("Links to official and authoritative sources. Academic papers are added by administrators once checked; the AI assistant never invents references.")}</p>
-      <label htmlFor="rq" className="label mt-4">{t("Search")}</label><input id="rq" className="field max-w-md" value={q} onChange={(e) => setQ(e.target.value)} />
+      <label htmlFor="rq" className="label mt-4">{t("Search")}</label>
+      <input id="rq" className="field max-w-md" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Search:")} />
       {added.error && <p role="alert" className="mt-4 rounded-lg bg-red-100 p-3 text-red-800">{added.error}</p>}
-      <div className="mt-4 grid gap-4 md:grid-cols-2">{items.map((r, n) => (
-        <article key={r.id ?? r.url} className="panel pop transition duration-300 hover:-translate-y-1 hover:border-goldhi" style={{ animationDelay: `${n * 50}ms` }}>
-          <p className="text-xs font-bold text-goldhi">{r.category}{r.added && ` · ${t("added by administrator")}`}</p>
-          <h2 className="glow font-display text-lg font-semibold">{r.title}</h2><p className="text-sm text-moss">{r.issuer}</p>
-          {r.summary && <p className="mt-2 text-sm">{r.summary}</p>}
-          <a href={r.url} target="_blank" rel="noopener noreferrer" className="btn btn-gold mt-3 text-sm">{t("Open source")}</a></article>))}</div>
+      {!items.length && <p className="panel mt-4">{t("Nothing matches that search.")}</p>}
+      <div className="mt-4 grid gap-4 md:grid-cols-2">
+        {items.map((r, n) => (
+          <article key={r.id ?? r.url} className="panel pop transition duration-300 hover:-translate-y-1 hover:border-goldhi" style={{ animationDelay: `${n * 50}ms` }}>
+            <p className="text-xs font-bold text-goldhi">
+              {t(r.category)}{r.added && ` · ${t("added by administrator")}`}
+            </p>
+            <h2 className="glow font-display text-lg font-semibold">{t(r.title)}</h2>
+            <p className="text-sm text-moss">{t(r.issuer)}</p>
+            {r.summary && <p className="mt-2 text-sm">{t(r.summary)}</p>}
+            <a href={r.url} target="_blank" rel="noopener noreferrer" className="btn btn-gold mt-3 text-sm">{t("Open source")}</a>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }

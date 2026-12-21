@@ -4,16 +4,30 @@ import { useI18n } from "../lib/i18n.jsx";
 
 const GOLD = "bg-gradient-to-b from-goldhi to-gold text-canopy", SOFT = "bg-white/20 text-goldhi", RED = "bg-red-200 text-red-900";
 const BADGE = {
-  official: ["Link checked", GOLD], secondary: ["Confirm on an official site", SOFT], unchecked: ["Not yet checked", RED],
-  superseded: ["Replaced by newer rules", RED], repealed: ["Repealed. Do not rely on it", RED],
-  draft: ["Draft, not law", SOFT], policy: ["Policy, not yet law", SOFT], court: ["Court decision", SOFT],
-  operating: ["Operating, confirm status", GOLD], established: ["Established, confirm services", GOLD],
-  closed: ["Closed or being restored", SOFT], planned: ["Planned or proposed", SOFT], unverified: ["Not verified", RED], tender: ["Tender stage, not a licence", SOFT],
+  official: ["Link checked", GOLD],
+  secondary: ["Confirm on an official site", SOFT],
+  unchecked: ["Not yet checked", RED],
+  superseded: ["Replaced by newer rules", RED],
+  repealed: ["Repealed. Do not rely on it", RED],
+  draft: ["Draft, not law", SOFT],
+  policy: ["Policy, not yet law", SOFT],
+  court: ["Court decision", SOFT],
+  operating: ["Operating, confirm status", GOLD],
+  established: ["Established, confirm services", GOLD],
+  closed: ["Closed or being restored", SOFT],
+  planned: ["Planned or proposed", SOFT],
+  unverified: ["Not verified", RED],
+  tender: ["Tender stage, not a licence", SOFT],
 };
 const TITLE = {
   regulations: "Environmental regulations and mining compliance in Kenya",
   sites: "Official websites and authorities",
   infrastructure: "Mineral infrastructure and projects in Kenya",
+};
+const HINT = {
+  regulations: "Try EIA, water, safety",
+  sites: "Try NEMA, mining, Siaya",
+  infrastructure: "Try gold, Kwale, soda ash",
 };
 
 function Open({ url }) {
@@ -26,22 +40,33 @@ function Open({ url }) {
 export default function Library({ kind }) {
   const { t } = useI18n();
   const [q, setQ] = useState("");
+
   const all = useMemo(() => {
     if (kind === "regulations") return LIB.regulations;
     if (kind === "sites") return LIB.sites;
     return [
       ...LIB.infrastructure.map((x) => ({ ...x, group: "Existing facilities and projects" })),
-      ...LIB.projects.map((x) => ({ ...x, group: "Mineral projects at tender stage" })),
+      ...(LIB.projects || []).map((x) => ({ ...x, group: "Mineral projects at tender stage" })),
     ];
   }, [kind]);
-  const items = useMemo(
-    () => all.filter((i) => JSON.stringify(i).toLowerCase().includes(q.toLowerCase())),
-    [all, q]
-  );
+
+  const items = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    if (!needle) return all;
+    return all.filter((i) => {
+      const raw = JSON.stringify(i).toLowerCase();
+      const tr = [
+        i.title, i.name, i.kind, i.regulator, i.mineral, i.location, i.type,
+        i.stage, i.purpose, i.what, i.description, i.mining, i.access, i.note,
+        i.source, i.group,
+      ].map((v) => (v ? t(v) : "")).join(" ").toLowerCase();
+      return raw.includes(needle) || tr.includes(needle);
+    });
+  }, [all, q, t]);
+
   const grouped = items.some((i) => i.group);
   const groups = grouped ? [...new Set(items.map((i) => i.group))] : [null];
   const when = new Date(LIB.checked).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-  const hint = kind === "regulations" ? "Try EIA, water, safety" : kind === "sites" ? "Try NEMA, mining, Siaya" : "Try gold, Kwale, soda ash";
 
   return (
     <section className="pop">
@@ -53,7 +78,7 @@ export default function Library({ kind }) {
         <p className="mt-2 max-w-3xl rounded-lg bg-white/10 p-3 text-sm">{t(LIB.scope_note)}</p>
       )}
       <label htmlFor="lib-q" className="label mt-4">{t("Search")}</label>
-      <input id="lib-q" className="field max-w-md" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t(hint)} />
+      <input id="lib-q" className="field max-w-md" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t(HINT[kind])} />
       {!items.length && <p className="panel mt-4">{t("Nothing matches that search.")}</p>}
       {groups.map((g) => (
         <div key={g || "all"} className="mt-6">

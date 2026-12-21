@@ -37,7 +37,7 @@ export const PORTALS = {
       ["phone", "Phone number (optional, for password reset)", "tel", false],
     ],
     nav: ["Home", "Mining Topics", "Suggest a Law", "Contact and Support", "WhatsApp", "EIA Experts", "Research Library", "NEMA County Offices",
-      "Mining Regional Offices", "Community Stories", "Map",
+      "Mining Regional Offices", "Community Stories", "Map","Environmental Regulations",
           "Share Your Story", "Research Discussions", "Environmental Education"],
   },
   investor: {
