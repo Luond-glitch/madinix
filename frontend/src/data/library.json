@@ -806,15 +806,9 @@
         "name": "National Land Commission",
         "url": "https://landcommission.go.ke",
         "what": "Land matters, where relevant to mining sites.",
-        "status": "unchecked"
+        "status": "official"
       },
-      {
-        "group": "Water, land, forests and wildlife",
-        "name": "County Government of Siaya",
-        "url": "https://siaya.go.ke",
-        "what": "Local government for Abimbo and Bondo.",
-        "status": "unchecked"
-      },
+
       {
         "group": "Worker safety",
         "name": "Directorate of Occupational Safety and Health Services (DOSHS)",
