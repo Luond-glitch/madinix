@@ -24,7 +24,7 @@ export const PORTALS = {
     ],
     expertLevels: EXPERT_LEVELS,
     nav: ["Dashboard", "My Profile", "Environmental Regulations", "Suggest a Law", "Available Clients", "Consultation Requests",
-          "Messages", "WhatsApp", "Map", "Community Stories", "My Services", "NEMA County Offices",
+           "WhatsApp", "Map", "Community Stories", "My Services", "NEMA County Offices",
           "Mining Regional Offices", "Professional Resources", "Reports and Records"],
   },
   researcher: {
