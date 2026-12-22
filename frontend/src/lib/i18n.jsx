@@ -19,9 +19,10 @@ export const LANGS = {
   Kikuyu: "Kikuyu",
   Kamba: "Kamba",
   Dholuo: "Luo",
+  Luhya: "Luhya",
   //Maasai: "Maasai",
  // Meru: "Meru",
-  //Luhya: "Luhya",
+  
   //Kisi: "Kisii",
   //Kalenjin: "Kalenjin",
   //Hindi: "Hindi",
