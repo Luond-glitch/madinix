@@ -1680,4 +1680,867 @@ export default {
       "Ndũkaĩtũnga ũtĩlĩ na ũtĩkĩlĩli wa mũtyaũ.",
     "Kenya's radiation regulator and the State Department for Mining.":
       "Mũtavya wa mĩlũmu wa Kenya na Ũtungata wa Bũrũri wa Kũimba.",
+        // ================= ADDED: keys that were in sw.js but missing here =================
+
+  // ---------------- Emergency (Guides) ----------------
+  "If the ground is cracking, rocks are falling or the shaft is moving: leave now, stop everyone from entering, and call 999 or 112. Do not go back in to rescue people. Wait for trained rescuers.":
+  "Kana mũgũnda ũkũtũnũka, mahĩga makũgũa kana ĩlĩma ĩkũhũthũka: toka sasa, genga andũ onthe kũtonya, na ũĩte 999 kana 112. Ndũkasoka thĩinĩ kũhonia andũ. Tĩlĩlia ahonia athomĩtwe.",
+"Water Resources Authority for water use; an expert for drainage advice.":
+  "Ũtungata wa Ĩthaka sya Mai kwa ũhũthĩli wa mai; mũtyaũ kwa ũtongo wa mĩlũi ya mai.",
+"Water Resources Authority and an EIA expert.": "Ũtungata wa Ĩthaka sya Mai na mũtyaũ wa EIA.",
+
+// ---------------- Education (Mining Education) ----------------
+"Before you start: the steps in order": "Mbee wa kũanza: mĩtaratara ĩla ĩmũĩle",
+"The right order protects workers, communities, the environment and your investment, whatever the mineral.":
+  "Mũtaratara ũmũĩle ũlĩngĩte atũmĩi, mĩsyĩ, mũmanyĩko na ũwekezaji waku, ũtanangĩkĩla mopa ũla.",
+"Identify the mineral and confirm it falls under the Mining Act. Check whether it is strategic or radioactive.":
+  "Menya mopa na ũtĩkĩtye atĩ ũlĩ thĩinĩ wa Mũtheto wa Kũimba. Sya kana nĩ wa ũmanyi kana ũlĩ na mĩlũmu.",
+"Get your EIA licence from NEMA first. It is compulsory for mining projects, and the State Department for Mining asks for it before it can grant your mining right. Hire a NEMA-licensed EIA expert. Small-scale and artisanal mining is usually medium risk and large-scale mining is high risk. Allow about 30 to 90 days once your report is complete, and apply at least three months before you start.":
+  "Ambĩlĩla na leseni yaku ya EIA kuuma kwa NEMA. Nĩ ya bata kwa mĩvango ya kũimba, na Ũtungata wa Bũrũri wa Kũimba wĩtĩkaga mbee wa kũheana haki yaku ya kũimba. Ajĩli mũtyaũ wa EIA ũlĩ na leseni ya NEMA. Kũimba kũnini na kwa ũnyamũ nĩ hatari ya gatagatĩ, na kũimba kũnene nĩ hatari ĩnene. Tĩkĩlĩlia thikũ 30 nginya 90 ũvoo waku ũkatĩkĩla, na ũmĩlĩlie ĩvinda ya mĩei ĩthatũ mbee wa kũanza.",
+"Then check the mining cadastre, who holds the land, any restricted areas, and which mineral right fits your scale and activity, and apply with your EIA licence.":
+  "Ĩtina sya kadastre ya kũimba, ũla ũnyitĩte mũgũnda, vandũ vyonthe vyũgengĩtwe, na haki ya mopa ĩla ĩmũĩle kĩgũrũ kyaku na wĩa waku, na ũmĩlĩlie hamwe na leseni yaku ya EIA.",
+"Get the other permissions your activity needs: prospecting, mining, dealer (including processing), transport, export and explosives. A permit for one activity does not cover another.":
+  "Ĩa tĩkĩlĩlo ingĩ ila wĩa waku ũhũthĩkaga: kũsya, kũimba, ũthũlĩli (hamwe na kũtũnga), kũthutha, kũlũmĩla nja na vilipuzi. Tĩkĩlĩlo ya wĩa ũmwe ndĩhũthĩkaga kwa wĩa ũngĩ.",
+"Check water permits, land access, county planning, forest, wildlife and heritage approvals, and workplace safety duties.":
+  "Sya tĩkĩlĩlo sya mai, ũĩ wa mũgũnda, mĩtaratara ya kaunti, tĩkĩlĩlo sya mĩtĩ, nyamũ na mĩtũlĩle, na mĩthikĩlĩle ya ũlũngu wĩani.",
+"Prepare plans for environment and community, worker safety, waste and tailings, emergencies and closure.":
+  "Tũnga mĩtaratara ya mũmanyĩko na mũsyĩ, ũlũngu wa atũmĩi, mĩtũa na mabaki, dharura na kũthinga.",
+"Keep copies of licences, approved plans, monitoring results, production and sales records, training, incidents and community meetings.":
+  "Iga nakala sya leseni, mĩtaratara ĩtĩkĩlĩtwe, ũvoo wa ũcekelia, mĩandĩko ya ũnyakĩli na ũũlisi, ũmanyĩthia, matukio na mĩvoo ya mũsyĩ.",
+"The route depends on the mineral, place, scale, method and processing. Confirm current requirements with each regulator before work starts.":
+  "Njia ĩhũthĩkaga na mopa, vandũ, kĩgũrũ, njia na kũtũnga. Tĩkĩtya mĩthikĩlĩle ya ĩu hamwe na mũtavya o ũmwe mbee wa wĩa kwambĩlĩla.",
+
+"Which law does what: a quick map for sustainable mining": "Mũtheto ũla ũtendaga kĩ: mũtaratara wa haraka wa kũimba kwa mbele",
+"Several laws work together. A mining right is only one of them.":
+  "Mĩtheto mĩingĩ ĩtendaga hamwe. Haki ya kũimba nĩ ĩmwe wiki.",
+"Mining Act, 2016 and its Regulations: mineral rights, dealing, reporting, royalties and community agreements.":
+  "Mũtheto wa Kũimba, 2016 na Mĩtheto yayo: haki sya mopa, ũthũlĩli, ũmenyithio, mlabaha na mĩlĩngĩ ya mũsyĩ.",
+"EMCA and its Regulations: EIA and audits, and the rules on water quality, waste, air, chemicals, noise, wetlands and biodiversity.":
+  "EMCA na Mĩtheto yayo: EIA na ũcekelia, na mĩtheto ya ũlũngu wa mai, mĩtũa, mũkũngũ, kemikali, ũlũmu, mĩgũnda ya mai na mĩthemba ya ngima.",
+"Water Act, 2016 and the Water (Resources) Regulations, 2025: permits to use water, boreholes and works.":
+  "Mũtheto wa Mai, 2016 na Mĩtheto ya Mai (Ĩthaka), 2025: tĩkĩlĩlo sya kũhũthĩla mai, visima na wĩa.",
+"Land laws and the Community Land Act: who owns or holds the land, access, compensation and consent.":
+  "Mĩtheto ya mũgũnda na Mũtheto wa Mũgũnda wa Mũsyĩ: ũla ũnyitĩte mũgũnda, ũĩ, kũlĩha na ũtĩkĩlĩli.",
+"Forest, wildlife and heritage laws: protect forests, protected areas and cultural sites.":
+  "Mĩtheto ya mĩtĩ, nyamũ na mĩtũlĩle: ĩlĩngĩte mĩtĩ, vandũ itĩkĩlĩtwe na vandũ va mĩtũlĩle.",
+"Occupational Safety and Health Act, Work Injury Benefits Act and Explosives Act: worker safety, injuries and blasting.":
+  "Mũtheto wa Ũlũngu na Ũsĩngo Wĩani, Mũtheto wa Ũhe wa Kũhĩnyĩka Wĩani na Mũtheto wa Vilipuzi: ũlũngu wa atũmĩi, kũhĩnyĩka na kũthoma vilipuzi.",
+"Radiation Protection Act: radioactive minerals and residues.":
+  "Mũtheto wa Ũlĩngi wa Mĩlũmu: mopa ya mĩlũmu na mabaki.",
+"The Constitution: the right to a clean and healthy environment and public participation.":
+  "Kathetha: haki ya kũĩa na mũmanyĩko mũtheu na ũlĩ na ũsĩngo na ũhũthĩli wa andũ onthe.",
+"Laws and notices change, and some recent mining rules have been quashed by the courts. Check status on Kenya Law and with the regulator.":
+  "Mĩtheto na ĩtĩkĩlo syĩtũndũkaga, na mĩtheto ĩmwe ya ĩu ya kũimba ĩtũlĩtwe nĩ kooti. Sya ũvoo kwa Kenya Law na hamwe na mũtavya.",
+
+"Understanding mineral deposits and geological information": "Kũmanya amana sya mopa na ũvoo wa jiolojia",
+"Mineral type, geology, grade, depth and groundwater shape the method, the engineering and the environmental risk.":
+  "Mũthemba wa mopa, jiolojia, kĩgũrũ, ũthĩ na mai ma thĩ ĩtũmaga njia, ũhandisi na hatari ya mũmanyĩko.",
+"Metals include examples such as gold, iron ore, copper, nickel, chromite and manganese.":
+  "Metali syĩ ta thahabu, mopa ya cuma, shaba, nikeli, chromite na manganese.",
+"Industrial and construction minerals include limestone, gypsum, fluorspar, granite, sand, gravel, clay, silica sand and dimension stone.":
+  "Mopa ya ĩtũnga na ũtũngi syĩ ta chokaa, jipu, fluorspar, granite, mũthanga, kĩlĩma, rũkũ, mũthanga wa silika na mahĩga ma kĩpimo.",
+"Gemstones include ruby, sapphire, tsavorite and tourmaline. Energy and strategic minerals can have extra controls.":
+  "Mopa ya thogora syĩ ta ruby, sapphire, tsavorite na tourmaline. Mopa ya nishati na ya ũmanyi ĩngĩkolwo na ũtavĩlĩli wa onge.",
+"An occurrence, a target, a resource and an economic reserve are not the same. A geological sign does not prove a mine.":
+  "Kĩndũ kĩonekete, kĩndũ kĩkũmanyiwa, ĩthaka na akiba ya ũhũthĩli ti kĩndũ kĩmwe. Kĩlaĩ kya jiolojia ndĩthibitisha mgodi.",
+"Qualified geologists should interpret geological, geochemical and geophysical information.":
+  "Anjiolojia ala athomĩtwe nĩ bata matũmanĩsye ũvoo wa jiolojia, kemikali na ũfizikia.",
+"Do not choose a mining method from a general description. Ground, water, ore and site studies matter.":
+  "Ndũkatũla njia ya kũimba kuuma kwa ũmenyithio wa kawaida. Ũthuthulia wa mũgũnda, mai, mopa na vandũ nĩ wa bata.",
+"Only qualified professionals should make site-specific resource, reserve, geotechnical and mine design decisions.":
+  "Atyaũ athomĩtwe wiki nĩ bata make mĩtũa ya ĩthaka, akiba, jiotekniki na ũtũngi wa mgodi kwa vandũ vamũĩle.",
+
+"Kenya's minerals: examples of what is mined and where": "Mopa ya Kenya: ranyisi sya kĩla kĩimbagwa na kũ",
+"Kenya has many minerals. Each brings different risks and different rules.":
+  "Kenya ĩlĩ na mopa mĩingĩ. Ĩmwe yonthe ĩkelaga hatari ingĩ na mĩtheto ingĩ.",
+"Titanium minerals and zircon: Kwale (the mine has closed and is being rehabilitated).":
+  "Mopa ya titanium na zircon: Kwale (mgodi ũthingĩte na ũkũgalũlwa).",
+"Soda ash from trona: Lake Magadi, Kajiado County.": "Magadi kuuma kwa trona: Ziwa Magadi, Kaunti ya Kajiado.",
+"Fluorspar: Kerio Valley, including Kimwarer.": "Fluorspar: Bonde la Kerio, hamwe na Kimwarer.",
+"Gold: parts of western Kenya, including Migori, Kakamega and Vihiga, and other areas.":
+  "Thahabu: ndaĩ sya Kenya ya ũthũĩ, hamwe na Migori, Kakamega na Vihiga, na vandũ ingĩ.",
+"Gemstones: Taita Taveta and Kwale, including ruby, tsavorite and sapphire.":
+  "Mopa ya thogora: Taita Taveta na Kwale, hamwe na ruby, tsavorite na sapphire.",
+"Limestone and other raw materials for cement and building, plus sand, gravel, murram and building stone, across the country.":
+  "Chokaa na ĩthaka ingĩ sya saruji na ũtũngi, hamwe na mũthanga, kĩlĩma, murram na mahĩga ma ũtũngi, bũrũri wonthe.",
+"Rare earths and niobium: Mrima Hills, Kwale. Coal: the Mui Basin in Kitui.":
+  "Mũgũnda ũtĩ wa kawaida na niobium: Ngũ sya Mrima, Kwale. Makaa: Bonde la Mui kwa Kitui.",
+"Diatomite, gypsum, salt and other industrial minerals in several counties.":
+  "Diatomite, jipu, cumbi na mopa ingĩ sya ĩtũnga kaunti ingĩ.",
+"These are examples, not a licence map. A deposit or a tender does not mean mining is allowed. Check the cadastre and approvals.":
+  "Isio nĩ ranyisi, ti mũtaratara wa leseni. Amana kana tenda ndĩkũmanisya atĩ kũimba kwĩtĩkĩlĩlwa. Sya kadastre na tĩkĩlĩlo.",
+
+"Leaching and processing sites: licences and safeguards": "Vandũ va kũhũthĩla na kũtũnga: leseni na ũlũngu",
+"Leaching dissolves metal from crushed ore with chemicals such as cyanide. It is a high-risk activity that needs its own approvals before anything is built.":
+  "Kũhũthĩla kũnyũlũlia mũtambo kuuma kwa mopa ũtũngĩte na kemikali ta sianidi. Nĩ wĩa wa hatari ĩnene ũhũthĩkaga tĩkĩlĩlo syakwo mbee wa kũtũnga kĩndũ.",
+"Get an EIA licence from NEMA first. Mineral and ore processing is in the high-risk class, so a full EIA study is needed (up to about 90 working days).":
+  "Ambĩlĩla na leseni ya EIA kuuma kwa NEMA. Kũtũnga mopa kũlĩ kĩbũngũ kya hatari ĩnene, kho ũthuthulia ũtũnganĩte wa EIA ũhũthĩkaga (nginya thikũ 90 sya wĩa).",
+"Then get the State Department for Mining licence that covers processing, such as a mineral dealer's (processing) licence. A mining licence alone may not cover a separate processing site.":
+  "Ĩtina ũĩe na leseni ya Ũtungata wa Bũrũri wa Kũimba ĩla ĩhũthĩkaga kũtũnga, ta leseni ya mũthũlĩli wa mopa (kũtũnga). Leseni ya kũimba yoka ndĩngĩhũthĩka kwa vandũ va kũtũnga va kĩndũ.",
+"Get the other permits: hazardous chemicals handling, an effluent discharge licence, a water permit and waste management arrangements.":
+  "Ĩa tĩkĩlĩlo ingĩ: kũtavĩlĩla kemikali sya hatari, leseni ya kũlũmĩla mai ma mĩtũa, tĩkĩlĩlo ya mai na mĩtaratara ya ũtavya wa mĩtũa.",
+"Containment (pads, ponds, tanks and drains) must be designed by a qualified engineer so nothing leaks, and kept away from rivers, wells and homes.":
+  "Kĩgengi (pedi, madimbwi, matangi na mĩlũi) nĩ bata kĩtũngwe nĩ mhandisi ũlĩ na ũmanyi nĩnguo kĩndũ gĩtĩkakolwo gĩkĩhũthĩka, na kĩgĩe mbũi na mĩlũi, visima na nyũmba.",
+"Only trained people should handle leaching chemicals. Keep them locked and labelled, with an emergency plan and first aid.":
+  "Andũ athomĩtwe wiki nĩ bata manyite kemikali sya kũhũthĩla. Iga isũvĩtwe na ĩkĩ ĩtĩwa, hamwe na mũtaratara wa dharura na ũtethio wa mbee.",
+"Fence the area and keep animals and birds away from solution ponds.":
+  "Tũnga thĩna vandũ vau na ũige nyamũ na nyoni mbũi na madimbwi ma kũhũthĩla.",
+"Plan how heaps, tailings and ponds will be treated, covered and restored when you close.":
+  "Taratara ũla lundo, mabaki na madimbwi makathambwa, kũfunikwa na kũgalũlwa ĩla ũthinga.",
+"This is the usual route. Check your plant's exact licence names and category with NEMA and the State Department for Mining before you build.":
+  "Ĩĩ nĩ njia ya kawaida. Sya ĩtĩwa syĩmũĩle sya leseni sya itũnga yaku na kategori hamwe na NEMA na Ũtungata wa Bũrũri wa Kũimba mbee wa kũtũnga.",
+
+"Environmental risks by type of mineral": "Hatari sya mũmanyĩko kwa mũthemba wa mopa",
+"Different minerals carry different risks. Knowing them helps you plan.":
+  "Mopa ingĩ ĩlĩ na hatari ingĩ. Kũsyĩ kũgũtethya gũtaratara.",
+"Gold: mercury and cyanide, tailings, muddy water and open pits.":
+  "Thahabu: zebaki na sianidi, mabaki, mai ma mũgũnda na kĩnya kĩhuĩlĩte.",
+"Coal: dust, fires in coal waste, acidic drainage and gas underground.":
+  "Makaa: vumbi, mwaki thĩinĩ wa mĩtũa sya makaa, mai ma asidi na gas thĩinĩ wa mũgũnda.",
+"Sulphide ores such as copper, lead and zinc: acid and metal-rich drainage from waste rock and tailings.":
+  "Mopa ya sulfidi ta shaba, risasi na zinki: mai ma asidi na metali kuuma kwa mahĩga ma mĩtũa na mabaki.",
+"Limestone, sand, gravel, stone and clay: dust, noise, blasting, erosion and riverbank damage.":
+  "Chokaa, mũthanga, kĩlĩma, mahĩga na rũkũ: vumbi, ũlũmu, kũthoma vilipuzi, ũthũngũ wa mũgũnda na kũthĩnĩka kwa ngingo sya mĩlũi.",
+"Soda ash, salt and brines: brine disposal, effects on fresh water, wildlife and soils.":
+  "Magadi, cumbi na mai ma cumbi: kũlũmĩla mai ma cumbi, ũthĩnĩkĩli wa mai matheu, nyamũ na mũgũnda.",
+"Fluorspar: fluoride in dust and water.": "Fluorspar: floridi vumbi na mai.",
+"Mineral sands, rare earths and uranium: dust, large land areas, and radioactivity that needs special rules.":
+  "Mũthanga wa mopa, mũgũnda ũtĩ wa kawaida na uranium: vumbi, mĩgũnda mĩnene, na mĩlũmu ĩla ĩhũthĩkaga mĩtheto ya onge.",
+"Gemstones: many small pits, erosion and open holes.":
+  "Mopa ya thogora: mĩlĩma mĩnini mĩingĩ, ũthũngũ wa mũgũnda na mĩsyao ĩhuĩlĩte.",
+"Every site is different. Use a licensed EIA expert to assess your site.":
+  "Vandũ o vonthe nĩ vĩngĩ. Hũthĩla mũtyaũ wa EIA ũlĩ na leseni kũthuthulia vandũ vaku.",
+
+"Environmental Impact Assessment, audits and licences explained": "Ũthuthulia wa Ũthĩnĩkĩli wa Mũmanyĩko, ũcekelia na leseni syĩmenyithĩtwe",
+"An EIA looks at what a project could do to people and the environment and how to prevent or reduce harm. For mining it is compulsory and it comes first.":
+  "EIA ĩsyaa kĩla mũvango ũngĩtenda kwa andũ na mũmanyĩko na ũla ũngĩgengwa kana kũnyihwa kũhĩnyĩka. Kwa kũimba nĩ ya bata na ĩũkaga mbee.",
+"An EIA licence from NEMA is required before any mining project begins. It comes before the mining licence, because the State Department for Mining asks for it when you apply.":
+  "Leseni ya EIA kuuma kwa NEMA ĩhũthĩkaga mbee wa mũvango wa kũimba gũthoma. Ĩũkaga mbee wa leseni ya kũimba, nĩkĩ Ũtungata wa Bũrũri wa Kũimba wĩtĩkaga ĩla ũmĩlĩlia.",
+"Projects are low, medium or high risk. Small-scale and artisanal mining is usually medium risk and large-scale mining is high risk. Mineral or ore processing, such as leaching, is high risk.":
+  "Mĩvango nĩ ya hatari nini, ya gatagatĩ kana ĩnene. Kũimba kũnini na kwa ũnyamũ nĩ hatari ya gatagatĩ na kũimba kũnene nĩ hatari ĩnene. Kũtũnga mopa, ta kũhũthĩla, nĩ hatari ĩnene.",
+"The licence takes about 30 to 90 days once your report is complete: about 30 working days for a project report and up to 90 working days for a full EIA study. Apply at least three months before you start.":
+  "Leseni ĩhũthĩkaga thikũ 30 nginya 90 ũvoo waku ũtĩkĩlĩte: thikũ 30 sya wĩa kwa ũvoo wa mũvango na nginya thikũ 90 sya wĩa kwa ũthuthulia ũtũnganĩte wa EIA. Mĩlĩlĩla mĩeĩ ĩthatũ mbee wa kũanza.",
+"A NEMA-licensed expert writes the report and the owner pays.":
+  "Mũtyaũ wa NEMA ũlĩ na leseni andĩkaga ũvoo na mwene ũlĩhaga.",
+"Affected people must be able to take part and give their views.":
+  "Andũ ala mathĩnĩkĩtwe nĩ bata matonye na maheane maũndũ mao.",
+"The licence has conditions, such as monitoring, waste handling and restoration. Follow them.":
+  "Leseni ĩlĩ na mĩtheto, ta ũcekelia, ũtavya wa mĩtũa na ũgalũli. Ĩmĩlĩle.",
+"An environmental audit checks later whether the project follows its plan and the law.":
+  "Ũcekelia wa mũmanyĩko ũsyaa ĩtina kana mũvango ũmĩlĩte mũtaratara waw na mũtheto.",
+"Keep the approved report and licence on site.":
+  "Iga ũvoo ũtĩkĩlĩtwe na leseni vandũ va wĩa.",
+"NEMA sets your risk category and the level of assessment. Ask your EIA expert to confirm it with NEMA early.":
+  "NEMA ĩwekaga kategori yaku ya hatari na kĩgũrũ kya ũthuthulia. Ũsya mũtyaũ waku wa EIA atĩkĩtye na NEMA haraka.",
+
+"Water stewardship for mines and quarries": "Ũlĩngi wa mai kwa migodi na vandũ va kũthũla",
+"Water is often the first thing mining affects and the first thing communities notice.":
+  "Mai kaingĩ nĩ kĩndũ kya mbee kĩla kũimba kũthĩnĩkagia na kya mbee kĩla mĩsyĩ ĩonaga.",
+"Know your water: where it comes from, where it goes, and who else uses it.":
+  "Menya mai maku: mauma kũ, mathiĩ kũ, na ũla ũngĩ ũmahũthĩlaga.",
+"Get a water permit before you take water or build works.":
+  "Ĩa tĩkĩlĩlo ya mai mbee wa kũnyita mai kana kũtũnga wĩa.",
+"Keep clean water away from the working area and keep dirty water in settling ponds.":
+  "Iga mai matheu mbũi na vandũ va wĩa na ũiga mai mathũngũ thĩinĩ wa madimbwi ma kũtũla.",
+"Keep fuel, chemicals and waste away from rivers, springs and wells.":
+  "Iga mafuta, kemikali na mĩtũa mbũi na mĩlũi, mĩthĩnga na visima.",
+"Test water upstream and downstream when your licence or expert advises it, and keep records.":
+  "Temithia mai igũlũ na thĩ ĩla leseni yaku kana mũtyaũ ũheaga ũtongo, na ũige mĩandĩko.",
+"Check drains and ponds after heavy rain.": "Sya mĩlũi ya mai na madimbwi ĩtina wa mbua nene.",
+"Releasing effluent into the environment needs a NEMA effluent discharge licence.":
+  "Kũlũmĩla mai ma mĩtũa thĩinĩ wa mũmanyĩko kũhũthĩkaga leseni ya NEMA ya kũlũmĩla mai ma mĩtũa.",
+
+"Waste rock, tailings and mine waste": "Mahĩga ma mĩtũa, mabaki na mĩtũa sya mgodi",
+"Mine waste can be heavy, dusty, acidic or toxic, and some can collapse.":
+  "Mĩtũa sya mgodi ingĩkolwo nĩ nzito, ilĩ na vumbi, asidi kana sumu, na ĩmwe ingĩgũa.",
+"Know your wastes: waste rock, tailings, slag, dust, used oil and general rubbish.":
+  "Menya mĩtũa yaku: mahĩga ma mĩtũa, mabaki, slag, vumbi, mafuta matũmĩkĩte na mĩtũa ya kawaida.",
+"Test mine waste for acid and metals when advised.":
+  "Temithia mĩtũa sya mgodi kwa asidi na metali ĩla ũheawa ũtongo.",
+"Store waste on stable, planned ground away from water, with drains around it.":
+  "Iga mĩtũa mũgũnda ũlĩ na ũlũngu ũtũngĩtwe mbũi na mai, na mĩlũi ya mai ĩkĩmũthiũũlũka.",
+"Tailings dams and large heaps need professional design and checks.":
+  "Mabawa ma mabaki na lundo nene ĩhũthĩkaga ũtũngi wa ũmanyi na ũcekelia.",
+"Reuse waste rock for backfilling or construction where it is safe and allowed.":
+  "Hũthĩla ĩngĩ mahĩga ma mĩtũa kwa kũnĩnĩlia kana ũtũngi kuo kũlĩ na ũlũngu na kwĩtĩkĩlĩlwa.",
+"Keep records of what is produced and where it goes.":
+  "Iga mĩandĩko ya kĩla kĩtũngagwo na kĩla kĩthiĩ.",
+"Never copy a waste design from another site. Get an engineer to design and inspect it.":
+  "Ndũkabũkia ũtũngi wa mĩtũa kuuma vandũ vingĩ. Ĩa mhandisi ũtũnge na ũcekele.",
+
+"Dust, air quality and noise": "Vumbi, ũlũngu wa mũkũngũ na ũlũmu",
+"Dust and noise affect workers first and neighbours next.":
+  "Vumbi na ũlũmu vĩthĩnĩkagia atũmĩi mbee na athĩnjĩli ĩtina.",
+"Wet or cover dusty areas, haul roads and stockpiles.":
+  "Thambia kana funika vandũ vĩlĩ na vumbi, njia sya kũthutha na lundo.",
+"Place crushers, furnaces and generators away from homes, schools and clinics.":
+  "Eka itũnga sya kũthũla, thanuu na jenereta mbũi na nyũmba, sukulu na kliniki.",
+"Give workers dust masks and hearing protection, and rotate noisy jobs.":
+  "He atũmĩi barakoa sya vumbi na ũlũngu wa matũ, na ũtũndũle wĩa wa ũlũmu.",
+"Tell neighbours before blasts, and use trained blasters only.":
+  "Menyithia athĩnjĩli mbee wa kũthoma vilipuzi, na ũhũthĩle ala athomĩtwe wiki.",
+"Keep a log of complaints and what you did about them.":
+  "Iga mĩandĩko ya ng'ũlũ na kĩla ũtendĩte kwa ĩyo.",
+"Follow the Air Quality, Noise and Occupational Safety and Health rules and licence conditions.":
+  "Ĩmĩlĩle mĩtheto ya Ũlũngu wa Mũkũngũ, Ũlũmu na Ũlũngu na Ũsĩngo Wĩani na mĩtheto ya leseni.",
+
+"Biodiversity, forests, wetlands and protected areas": "Mĩthemba ya ngima, mĩtĩ, mĩgũnda ya mai na vandũ itĩkĩlĩtwe",
+"Healthy land and water support farming, fishing and tourism, and many sites need special approval.":
+  "Mũgũnda na mai malĩ na ũsĩngo matethĩaga ũlĩmi, ũvuvi na ũtalii, na vandũ mavingĩ vĩhũthĩkaga ũtĩkĩlĩli wa onge.",
+"Screen your site for forests, wetlands, rivers, wildlife routes and protected areas.":
+  "Thuthulia vandũ vaku kwa mĩtĩ, mĩgũnda ya mai, mĩlũi, njia sya nyamũ na vandũ itĩkĩlĩtwe.",
+"Avoid the most sensitive places altogether where you can.":
+  "Gengana na vandũ ila vyĩ na bata mũno kuo ũngĩtonya.",
+"Clear only what you need and keep topsoil and seeds for restoration.":
+  "Tema kĩla ũhũthĩkaga o na ũige mũgũnda wa igũlũ na mbegu sya ũgalũli.",
+"Restore with local plants, not just fast-growing exotic trees.":
+  "Galũla na mĩmea ya kũla, ti mĩtĩ ya kũngĩ ĩkũaa haraka yoka.",
+"Do not hunt, trap or disturb wildlife, and report sightings of threatened species.":
+  "Ndũkahunta, kũtega kana kũnyitania na nyamũ, na ũmenyithie ĩla wona mĩthemba ĩlĩ hatarini.",
+"Check with NEMA, Kenya Forest Service and Kenya Wildlife Service.":
+  "Sya hamwe na NEMA, Ũtungata wa Mĩtĩ wa Kenya na Ũtungata wa Nyamũ wa Kenya.",
+"Mining in forests and protected areas needs extra approval and may be banned.":
+  "Kũimba thĩinĩ wa mĩtĩ na vandũ itĩkĩlĩtwe kũhũthĩkaga ũtĩkĩlĩli wa onge na kũngĩgengwa.",
+
+"Climate, energy and resilient mining": "Kĩũ, nishati na kũimba kwa ũkũũ",
+"Heavy rain, drought and energy costs affect safety, water and profit.":
+  "Mbua nene, ũkame na thogora wa nishati ĩthĩnĩkagia ũlũngu, mai na faida.",
+"Design drains, ponds and heaps for heavy rain and check them after storms.":
+  "Tũnga mĩlũi ya mai, madimbwi na lundo kwa mbua nene na ũsyaa ĩtina wa dholuba.",
+"Save fuel and electricity, and consider solar for pumps, lights and camps.":
+  "Igĩla mafuta na umeme, na ũpalĩlie nishati ya liũa kwa pampu, tawa na kambi.",
+"Restore land with plants that suit the changing climate.":
+  "Galũla mũgũnda na mĩmea ĩla ĩmũĩle kĩũ kĩtũndũkaga.",
+"Record your energy and fuel use to find savings.":
+  "Andĩka ũhũthĩli waku wa nishati na mafuta nĩ kĩndũ kya kũmenya ũla ũngĩigĩla.",
+"A site expert can advise on climate risk for your location.":
+  "Mũtyaũ wa vandũ angĩheana ũtongo wa hatari sya kĩũ kwa vandũ vaku.",
+
+"Community rights, land and benefit sharing": "Haki sya mũsyĩ, mũgũnda na ũgai wa ũhe",
+"Communities have rights over land, a say in projects, and a share of mineral royalties.":
+  "Mĩsyĩ ĩlĩ na haki sya mũgũnda, ũvoo thĩinĩ wa mĩvango, na gĩgai kya mlabaha wa mopa.",
+"Check who holds the land and get written agreements before you start.":
+  "Sya ũla ũnyitĩte mũgũnda na ũĩe na mĩlĩngĩ ya mĩandĩko mbee wa kũanza.",
+"Talk to communities early and keep a way for complaints to be heard.":
+  "Lĩlĩlia na mĩsyĩ haraka na ũtige njia ya ng'ũlũ kũĩwa.",
+"An EIA must include public participation.": "EIA nĩ bata ĩkolwo na ũhũthĩli wa andũ onthe.",
+"Mineral royalties are shared 70% to the national government, 20% to the county government and 10% to the host community under the Mining Act and the 2026 Royalty Sharing Regulations.":
+  "Mlabaha wa mopa ũgaĩlwo 70% kwa bũrũri wa igũlũ, 20% kwa bũrũri wa kaunti na 10% kwa mũsyĩ ũla ũtũũlaga thĩinĩ wa Mũtheto wa Kũimba na Mĩtheto ya Ũgai wa Mlabaha ya 2026.",
+"Larger mines must agree community development agreements with the host community.":
+  "Migodi mĩnene nĩ bata ĩlĩngane mĩlĩngĩ ya ũtũnga wa mũsyĩ na mũsyĩ ũla ũtũũlaga.",
+"Local jobs, training and buying locally are part of responsible mining.":
+  "Wĩa wa kũla, ũmanyĩthia na kũngũla vĩndũ vya kũla nĩ kĩbũngũ kya kũimba kwa ũlũngu.",
+"Benefit-sharing rules are new and being put into practice. Check the latest from the State Department for Mining.":
+  "Mĩtheto ya ũgai wa ũhe nĩ mĩnyienu na ĩkũambĩlĩla kũhũthĩka. Sya ũvoo wa ĩu kuuma kwa Ũtungata wa Bũrũri wa Kũimba.",
+
+"Artisanal and small-scale mining: permits and good practice": "Kũimba kwa ũnyamũ na kũnini: tĩkĩlĩlo na mĩtũa mĩega",
+"Small operators can mine responsibly and legally when they organise and get the right permits.":
+  "Atendeki anini mangĩimba kwa ũlũngu na kwa mũtheto ĩla maĩtũnganĩsya na mayĩe na tĩkĩlĩlo ĩla ĩmũĩle.",
+"Get your EIA licence from NEMA first (usually medium risk for artisanal and small-scale mining). Then check which permit or licence fits your size and mineral, and apply through the Mining Cadastre.":
+  "Ambĩlĩla na leseni yaku ya EIA kuuma kwa NEMA (kaingĩ hatari ya gatagatĩ kwa kũimba kwa ũnyamũ na kũnini). Ĩtina sya tĩkĩlĩlo kana leseni ĩla ĩmũĩle kĩgũrũ kyaku na mopa waku, na ũmĩlĩlie kwa Kadastre ya Kũimba.",
+"Work in a group or cooperative to share equipment, training and expert advice.":
+  "Tenda thĩinĩ wa kĩkundi kana ushirika nĩ kĩndũ kya kũgayana vifaa, ũmanyĩthia na ũtongo wa atyaũ.",
+"Use mercury-free methods and never use cyanide without training and approval.":
+  "Hũthĩla njia itĩlĩ na zebaki na ndũkahũthĩla sianidi ũtĩlĩ na ũmanyĩthia na ũtĩkĩlĩli.",
+"Use protective equipment, never work alone underground, and keep children away.":
+  "Hũthĩla vifaa vya ũlũngu, ndũkatendeka weka thĩinĩ wa mũgũnda, na ũige syana mbũi.",
+"Restore pits as you go and keep records of permits, workers, incidents and restoration.":
+  "Galũla mĩlĩma ĩla ũthiĩ mbele na ũige mĩandĩko ya tĩkĩlĩlo, atũmĩi, matukio na ũgalũli.",
+"Sell only to licensed dealers.": "Ũũlisa kwa athũlĩli alĩ na leseni wiki.",
+"Permit rules and fees change. Confirm them with the State Department for Mining.":
+  "Mĩtheto ya tĩkĩlĩlo na ada syĩtũndũkaga. Syĩtĩkĩtya na Ũtungata wa Bũrũri wa Kũimba.",
+
+"Mine and quarry design: safety principles": "Ũtũngi wa mgodi na vandũ va kũthũla: mĩtũa ya ũlũngu",
+"Pits, shafts, quarries, heaps and tailings facilities need designs based on the site and a risk assessment.":
+  "Mĩlĩma, ĩlĩma, vandũ va kũthũla, lundo na vandũ va mabaki ĩhũthĩkaga ũtũngi ũtũngĩtwe kwa vandũ na ũthuthulia wa hatari.",
+"Ground stability depends on rock, cracks, weathering, water, excavation shape and nearby loads.":
+  "Ũlũngu wa mũgũnda ũhũthĩkaga na mahĩga, nyũmba, kĩũ, mai, ũtũngi wa kũimba na mĩthigo ya hakuhĩ.",
+"Loose, cracked, wet or moving ground needs a qualified person to assess it straight away.":
+  "Mũgũnda ũtĩlĩ na ũlũngu, ũthũngĩte, ũlĩ na mai kana ũkũhũthũka nĩ ũhũthĩkaga mũndũ mũthomĩtwe ũthuthulie ũũ sasa.",
+"Keep people, vehicles and spoil away from edges, and use barriers set by competent staff.":
+  "Iga andũ, ngali na mĩtũa mbũi na ngingo, na ũhũthĩle vĩgengi ivĩkĩtwe nĩ atũmĩi alĩ na ũmanyi.",
+"Underground work needs the right support, ventilation, ways out, communication and emergency plans.":
+  "Wĩa wa thĩinĩ wa mũgũnda ũhũthĩkaga nguzo ĩmũĩle, ũingĩli wa mũkũngũ, njia sya kũuma, ũsyaũ na mĩtaratara ya dharura.",
+"Tailings stores, waste heaps and water-control works need professional design, construction checks and monitoring.":
+  "Vandũ va mabaki, lundo sya mĩtũa na wĩa wa kũtavĩlĩla mai ĩhũthĩkaga ũtũngi wa ũmanyi, ũcekelia wa ũtũngi na ũcekelia.",
+"Inspect after heavy rain, blasting or unusual water or movement, and stop and evacuate if the ground looks unstable.":
+  "Cekelia ĩtina wa mbua nene, kũthoma vilipuzi kana mai kana kũhũthũka kwa ũtĩ wa kawaida, na ũtĩlĩlie na ũtoke kana mũgũnda wonekana ũtĩlĩ na ũlũngu.",
+"MADINIX gives general education only. It does not give excavation sizes, support designs, blast designs or engineering approvals. Use a qualified mining, geotechnical or civil engineer.":
+  "MADINIX ĩheaga ũmanyĩthia wa kawaida wiki. Ndĩheaga vipimo vya kũimba, ũtũngi wa nguzo, ũtũngi wa kũthoma vilipuzi kana tĩkĩlĩlo sya ũhandisi. Hũthĩla mhandisi wa kũimba, jiotekniki kana ũtũngi ũlĩ na ũmanyi.",
+
+"Mineral processing and beneficiation with less harm": "Kũtũnga mopa na ũgetha na kũhĩnyĩka kũnini",
+"Processing routes differ for each mineral and each ore. A competent specialist should choose and control them.":
+  "Njia sya kũtũnga syĩtũngagana kwa mopa o ũmwe. Mũtyaũ ũlĩ na ũmanyi nĩ bata atũle na atavĩlĩle.",
+"Processing can include sorting, crushing, grinding, screening, washing, separating, smelting, refining or cutting and polishing.":
+  "Kũtũnga kũngĩkolwo na kũtũnganĩla, kũthũla, kũsĩsa, kũthuthulĩla, kũthambia, kũtavũla, kũyeng'a, kũthambagia kana kũtema na kũtũngĩa.",
+"Choose the route from mineralogy and test work, with water, energy, worker exposure and waste in mind.":
+  "Tũla njia kuuma kwa ũmanyi wa mopa na wĩa wa temithia, ũkĩvaa mai, nishati, kũhũthĩka kwa atũmĩi na mĩtũa.",
+"Reuse process water in a closed loop where you can and keep reagents, oils and tailings out of rivers and groundwater.":
+  "Hũthĩla ĩngĩ mai ma kũtũnga thĩinĩ wa mũlũngũlũ wa ũthingĩte kuo ũngĩtonya na ũige reagents, mafuta na mabaki mbũi na mĩlũi na mai ma thĩ.",
+"Test and manage waste rock, tailings, slag, dust and residues according to what they contain.":
+  "Temithia na ũtavĩlĩle mahĩga ma mĩtũa, mabaki, slag, vumbi na masalia kwa ũla ĩlĩ nakyo.",
+"Use chemicals only where lawful, with trained people, approved facilities and emergency plans.":
+  "Hũthĩla kemikali o kuo kwĩtĩkĩlĩlwa nĩ mũtheto, na andũ athomĩtwe, vandũ vĩtĩkĩlĩtwe na mĩtaratara ya dharura.",
+"Mercury and cyanide advice applies only where those chemicals are used.":
+  "Ũtongo wa zebaki na sianidi ũhũthĩkaga kuo kemikali isio ĩtũmĩkaga wiki.",
+"Never copy a processing recipe from another mineral or site. Use test work, a qualified process engineer and the required approvals.":
+  "Ndũkabũkia njia ya kũtũnga kuuma kwa mopa kana vandũ vingĩ. Hũthĩla wĩa wa temithia, mhandisi wa kũtũnga mũthomĩtwe na tĩkĩlĩlo ila ihũthĩkaga.",
+
+"Worker health and safety across mineral operations": "Ũsĩngo na ũlũngu wa atũmĩi thĩinĩ wa wĩa wa mopa wonthe",
+"Mines, quarries, transport and plants expose workers to different hazards.":
+  "Migodi, vandũ va kũthũla, kũthutha na itũnga syĩtĩkagia atũmĩi hatarini ingĩ.",
+"Identify hazards such as collapse, falling rock, machines, vehicles, blasting, dust, noise, vibration, heat and chemicals.":
+  "Menya hatari ta kũgũa, mahĩga makũgũa, mashine, ngali, kũthoma vilipuzi, vumbi, ũlũmu, mĩtetemo, mwaki na kemikali.",
+"Give task-specific training, supervision, protective equipment, machine guards and traffic rules.":
+  "He ũmanyĩthia wa wĩa ũmũĩle, ũtavĩlĩli, vifaa vya ũlũngu, vĩgengi vya mashine na mĩtheto ya njia.",
+"Check dust exposure, including silica where relevant, and use controls and health checks.":
+  "Sya kũhũthĩka kwa vumbi, hamwe na silika kuo ĩhũthĩkaga, na ũhũthĩle ũtavĩlĩli na ũcekelia wa ũsĩngo.",
+"Never enter unsupported, flooded or poorly ventilated workings, and never work alone underground.":
+  "Ndũkatonya vandũ vĩtĩlĩ na nguzo, vĩnyitĩte mai kana vĩtĩlĩ na mũkũngũ mũega, na ndũkatendeka weka thĩinĩ wa mũgũnda.",
+"Keep first aid, communication, evacuation plans and incident reporting ready.":
+  "Iga ũtethio wa mbee, ũsyaũ, mĩtaratara ya kũuma na ũmenyithio wa matukio ĩlĩ tayari.",
+"Stop work and leave if there are cracks, falling rock, movement, water inflow, fire or gas alarms.":
+  "Tĩlĩlia wĩa na ũtoke kana kũlĩ nyũmba, mahĩga makũgũa, kũhũthũka, mai maingĩ, mwaki kana kengele sya gas.",
+"Follow the Occupational Safety and Health Act and your site safety plan. In immediate danger call 999 or 112.":
+  "Ĩmĩlĩle Mũtheto wa Ũlũngu na Ũsĩngo Wĩani na mũtaratara waku wa ũlũngu wa vandũ. Hatarini ya sasa ũĩte 999 kana 112.",
+
+"Mineral business, trade and responsible sourcing": "Wĩa wa mopa, ũthũlĩli na kũĩa kwa ũlũngu",
+"Responsible businesses keep legal permissions, clear records and traceable supply chains.":
+  "Wĩa wa ũlũngu ũigaa tĩkĩlĩlo sya mũtheto, mĩandĩko matheu na mĩnyololo ya ũtũmi ĩlĩ na ũlũngu.",
+"Keep separate records for rights, production, processing, stock, sales, transport and exports.":
+  "Iga mĩandĩko ĩtũngĩte kwa haki, ũnyakĩli, kũtũnga, akiba, ũũlisi, kũthutha na kũlũmĩla nja.",
+"Check whether you also need a dealer, processing, transport or export permit.":
+  "Sya kana ũhũthĩkaga ona tĩkĩlĩlo ya mũthũlĩli, kũtũnga, kũthutha kana kũlũmĩla nja.",
+"Learn the current royalties, taxes and fees from official sources, not old fee tables.":
+  "Manya mlabaha, kodi na ada sya ĩu kuuma kwa ĩthaka sya ũtavya, ti mĩtaratara ya ada ya tene.",
+"Use written contracts and clear payments. Avoid bribes, smuggling and unlicensed dealers.":
+  "Hũthĩla mĩlĩngĩ ya mĩandĩko na ũlĩhi mũtheu. Gengana na hongo, magendo na athũlĩli atĩlĩ na leseni.",
+"Include worker protection, monitoring, community commitments and closure costs in the budget.":
+  "Ĩkĩĩa ũlĩngi wa atũmĩi, ũcekelia, ũsĩngi wa mũsyĩ na thogora wa kũthinga thĩinĩ wa bajeti.",
+"In April 2026 the Government said raw minerals will no longer be exported. Ask the State Department for Mining how this affects your mineral.":
+  "Mwei wa April 2026 Bũrũri ũmenyithĩtie atĩ mopa mbichi ndĩkũlũmĩlwa nja ĩngĩ. Ũsya Ũtungata wa Bũrũri wa Kũimba ũla kĩĩ kĩthĩnĩkagia mopa waku.",
+"Fees, royalties and trade rules change. Confirm with the State Department for Mining and KRA before you trade.":
+  "Ada, mlabaha na mĩtheto ya ũthũlĩli syĩtũndũkaga. Tĩkĩtya na Ũtungata wa Bũrũri wa Kũimba na KRA mbee wa kũthũla.",
+
+"Mine closure, rehabilitation and post-mining land use": "Kũthinga mgodi, ũgalũli na ũhũthĩli wa mũgũnda ĩtina wa kũimba",
+"Closure planning starts before digging and continues through restoration and monitoring after mining.":
+  "Kũtaratara kũthinga kwambĩlĩlaga mbee wa kũimba na kũthiĩaga na ũgalũli na ũcekelia ĩtina wa kũimba.",
+"Plan closure from the start and update the plan when the mine changes.":
+  "Taratara kũthinga kuuma kwambĩlĩlo na ũtũndũle mũtaratara ĩla mgodi ũtũndũkaga.",
+"Make pits, shafts, waste heaps and tailings stores safe as your approved plan says.":
+  "Tũnga mĩlĩma, ĩlĩma, lundo sya mĩtũa na vandũ va mabaki ĩlĩ na ũlũngu ta ũla mũtaratara waku ũtĩkĩlĩtwe ũkwĩtaa.",
+"Deal with contaminated soil, residues, chemicals, fuel stores, water and drainage before you leave.":
+  "Tavĩlĩla mũgũnda ũthũngĩtwe, masalia, kemikali, vandũ va mafuta, mai na mĩlũi mbee wa kuuma.",
+"Restore landform, drainage, soil and vegetation with local plants, as your plan says.":
+  "Galũla ũtũngi wa mũgũnda, mĩlũi ya mai, mũgũnda na mĩmea na mĩmea ya kũla, ta ũla mũtaratara waku ũkwĩtaa.",
+"Monitor water quality, erosion, ground stability, wildlife and plant growth after operations stop.":
+  "Cekelia ũlũngu wa mai, ũthũngũ wa mũgũnda, ũlũngu wa mũgũnda, nyamũ na ũkũi wa mĩmea ĩtina wa wĩa kũtĩlĩlia.",
+"Keep records and photographs to show closure work is done.":
+  "Iga mĩandĩko na picha nĩ kĩndũ kya kwonia wĩa wa kũthinga wamala.",
+"In July 2026 the Government launched a first Post-Mining Land Use Advisory report for Kwale as a national guide.":
+  "Mwei wa Julai 2026 Bũrũri wambĩlĩlie mũsango wa mbee wa Ũtongo wa Ũhũthĩli wa Mũgũnda Ĩtina wa Kũimba kwa Kwale ta ũtongo wa bũrũri.",
+"Closure standards and financial guarantees depend on the licence, EIA and law. Get the regulator's and an expert's advice.":
+  "Mĩthikĩlĩle ya kũthinga na dhamana sya mbesa syĩhũthĩkaga na leseni, EIA na mũtheto. Ĩa ũtongo wa mũtavya na mũtyaũ.",
+
+"Rehabilitation methods and ecological restoration": "Njia sya ũgalũli na ũgalũli wa mũmanyĩko",
+"Restoration works best when it follows a clear plan and uses nature.":
+  "Ũgalũli ũtendaa wega ĩla ũmĩlĩte mũtaratara mũtheu na ũhũthĩlaa mũmanyĩko.",
+"Make the ground safe and stable first: refill, slope and shape so rain does not cause erosion.":
+  "Tũnga mũgũnda ũlĩ na ũlũngu na ũkũũ mbee: ĩnĩlia, ũtũnge mũtalo na ũumbe nĩnguo mbua ĩtikasababisye ũthũngũ.",
+"Put the saved topsoil back on top, and loosen compacted ground.":
+  "Eka mũgũnda wa igũlũ ũla wĩigĩtwe igũlũ, na ũleke mũgũnda ũnyitĩte.",
+"Plant a mix of local grasses, shrubs and trees, and protect young plants from grazing.":
+  "Handa mĩthemba ya nyaa, mĩtĩ mĩnini na mĩtĩ ya kũla, na ũlĩnge mĩmea mĩnini kuuma kwa kũlĩwa.",
+"Restore drainage and keep clean water flowing away from raw soil.":
+  "Galũla mĩlũi ya mai na ũtĩkĩlĩlie mai matheu mathiĩ mbũi na mũgũnda mũbichi.",
+"Check the site regularly, replant where plants have died, and record results.":
+  "Sya vandũ ĩla yonthe, handa ĩngĩ kuo mĩmea yakuaa, na ũandĩke ũvoo.",
+"Agree the final land use, such as farming, forest, grazing or a water point, with the community.":
+  "Lĩlĩngane ũhũthĩli wa mũthia wa mũgũnda, ta ũlĩmi, mĩtĩ, ũkũlĩa kana kĩvandũ kya mai, na mũsyĩ.",
+"Ask a licensed EIA expert to prepare the rehabilitation plan for your site.":
+  "Ũsya mũtyaũ wa EIA ũlĩ na leseni atũnge mũtaratara wa ũgalũli wa vandũ vaku.",
+
+// ---------------- Checklist ----------------
+"Environmental self-assessment": "Kwĩthuthulia mũmanyĩko",
+"Answer honestly. This is a good-practice check for you, not a legal compliance test or a certificate. Your answers are saved automatically and only you can see them.":
+  "Vũa kwa ũkũũ. Kĩĩ nĩ ũthuthulia wa mĩtũa mĩega kwaku, ti ũtemi wa kũmĩlĩla mũtheto kana cheti. Ũvoo waku wĩigagwa kwa ũtũngi na nĩwe wiki ũngĩũmona.",
+"Saved": "Ĩigĩtwe",
+"of": "kwa",
+"in place": "ĩlĩ vandũ",
+"Yes": "Ĩĩ",
+"No": "Aiee",
+"Not sure": "Ndĩ na ũmanyi",
+"What to work on": "Kĩla kya kũtendeka",
+"Permits and approvals": "Tĩkĩlĩlo na ũtĩkĩlĩli",
+"Safety": "Ũlũngu",
+"Water and soil": "Mai na mũgũnda",
+"Mercury and chemicals": "Zebaki na kemikali",
+"Waste": "Mĩtũa",
+"Community and emergencies": "Mũsyĩ na dharura",
+"Closing the site": "Kũthinga vandũ",
+"I have my NEMA EIA licence (or my EIA expert has applied for it). It comes before my mining licence or permit.":
+  "Ndĩ na leseni yakwa ya EIA kuuma kwa NEMA (kana mũtyaũ wakwa wa EIA ĩmĩlĩlĩtie). Ĩũkaga mbee wa leseni kana tĩkĩlĩlo yakwa ya kũimba.",
+"I have applied to the State Department for Mining for the right licence or permit, with my EIA licence.":
+  "Nĩmĩlĩlĩtie Ũtungata wa Bũrũri wa Kũimba leseni kana tĩkĩlĩlo ĩmũĩle, hamwe na leseni yakwa ya EIA.",
+"I have written consent from the landowner or community where it is needed.":
+  "Ndĩ na ũtĩkĩlĩli wa mĩandĩko kuuma kwa mwene mũgũnda kana mũsyĩ kuo ũhũthĩkaga.",
+"Everyone on site has a hard hat, boots, gloves, and eye and dust protection.":
+  "Mũndũ o ũmwe vandũ va wĩa ndĩ na kofia ngumu, buti, glavu, na ũlũngu wa maitho na vumbi.",
+"A qualified person has inspected my pit or shaft walls and support.":
+  "Mũndũ mũthomĩtwe nĩwacekelie ngũta sya ĩlĩma yakwa na nguzo.",
+"We have a first-aid kit and know the nearest health facility and emergency numbers.":
+  "Tũlĩ na vĩndũ vya ũtethio wa mbee na tũmanyĩte kĩtũo kya ũsĩngo kĩla kĩ hakuhĩ na namba sya dharura.",
+"Nobody works alone underground and children are kept away from the site.":
+  "Gũtĩ mũndũ ũtendekaa weka thĩinĩ wa mũgũnda na syana ĩigagwa mbũi na vandũ va wĩa.",
+"Wash water settles in a contained area before it leaves the site.":
+  "Mai ma kũgũtha matũlaa vandũ vũthingĩtwe mbee wa kuuma vandũ va wĩa.",
+"Fuel, chemicals and waste are kept away from rivers, wells and springs.":
+  "Mafuta, kemikali na mĩtũa syĩigagwa mbũi na mĩlũi, visima na mĩthĩnga.",
+"Topsoil is kept aside to put back later.":
+  "Mũgũnda wa igũlũ ũigagwa kĩndũ nĩ kĩndũ kya kũsũka ĩtina.",
+"We do not burn mercury or amalgam in the open or at home.":
+  "Tũtĩsinaga zebaki kana amalgam nja kana nyũmba.",
+"We do not use cyanide or other chemicals without training and approval.":
+  "Tũtĩhũthĩlaga sianidi kana kemikali ingĩ tũtĩlĩ na ũmanyĩthia na ũtĩkĩlĩli.",
+"Waste rock and tailings are stored in a planned place away from water.":
+  "Mahĩga ma mĩtũa na mabaki maigagwa vandũ vatũngĩtwe mbũi na mai.",
+"I have talked with neighbours and local leaders about water, access and safety.":
+  "Nĩlĩlĩlie athĩnjĩli na atongolia a kũla kwa mai, ũĩ na ũlũngu.",
+"We have a plan for what to do in an emergency.":
+  "Tũlĩ na mũtaratara wa kĩla kya kũtenda dharura.",
+"Open pits are fenced or blocked off.":
+  "Mĩlĩma ĩhuĩlĩte nĩ ĩtũngĩtwe thĩna kana ĩgengĩtwe.",
+"I have a plan to refill, shape and replant the land when I finish.":
+  "Ndĩ na mũtaratara wa kũnĩnĩlia, kũtũnga na kũhanda ĩngĩ mũgũnda ĩla ngamala.",
+"I keep records of permits, workers, incidents and restoration.":
+  "Nĩĩigaa mĩandĩko ya tĩkĩlĩlo, atũmĩi, matukio na ũgalũli.",
+
+// ---------------- Support ----------------
+"Emergency: call first": "Dharura: ĩta mbee",
+"National emergency (police, general emergency)": "Dharura ya bũrũri (polisi, dharura ya kawaida)",
+"Anyone is hurt, trapped or in danger.": "Mũndũ ona ũmwe nĩ mũhĩnyĩke, nĩnyitĩtwe kana alĩ hatarini.",
+"Free from any phone.": "Ya ũtĩlĩ na mbesa kuuma kwa simu yonthe.",
+"Kenya Red Cross": "Kenya Red Cross",
+"Ambulance, disaster response and emotional support. Toll-free, 24 hours.":
+  "Ambulansi, ũtethyo wa maafa na ũtethyo wa ngoo. Ya ũtĩlĩ na mbesa, masaa 24.",
+"St John Ambulance Kenya": "St John Ambulance Kenya",
+"Ambulance and first aid.": "Ambulansi na ũtethio wa mbee.",
+"Listed by one source. Confirm before relying on it.":
+  "Yandĩkĩtwe nĩ ĩthaka ĩmwe. Tĩkĩtya mbee wa kũĩtĩkĩla.",
+"Environmental incidents and pollution": "Matukio ma mũmanyĩko na kũthũngwa",
+"NEMA incident reporting": "Ũmenyithio wa matukio kwa NEMA",
+"Pollution, chemical or mercury spills, dumping, or damage to rivers and land.":
+  "Kũthũngwa, kũmwagĩka kwa kemikali kana zebaki, kũtiga mĩtũa, kana kũthĩnĩka kwa mĩlũi na mũgũnda.",
+"From NEMA's service charter 2025 to 2027.":
+  "Kuuma kwa chata ya ũtungata ya NEMA 2025 nginya 2027.",
+"Mining permits and licences": "Tĩkĩlĩlo na leseni sya kũimba",
+"State Department for Mining": "Ũtungata wa Bũrũri wa Kũimba",
+"Permit and licence questions, the Online Mining Cadastre, and mining rules.":
+  "Mĩvoo ya tĩkĩlĩlo na leseni, Kadastre ya Kũimba ya Mtandaoni, na mĩtheto ya kũimba.",
+"Works Building, Ngong Road, Nairobi. See the Authorities page for the website.":
+  "Works Building, Ngong Road, Nairobi. Ona ũlũmĩ wa Ataũ kwa tovuti.",
+"Workplace safety and injuries": "Ũlũngu wĩani na kũhĩnyĩka",
+"Directorate of Occupational Safety and Health Services (DOSHS)":
+  "Ũtungata wa Ũlũngu na Ũsĩngo Wĩani (DOSHS)",
+"Workplace safety inspections and injury compensation claims.":
+  "Ũcekelia wa ũlũngu wĩani na mĩlĩlĩla ya kũlĩhĩwa kwa kũhĩnyĩka.",
+"We have no verified number yet. Find the directorate through the Ministry of Labour.":
+  "Tũtĩ na namba ĩtethekĩtwe nyaka ĩu. Manya ũtungata kupitia Ũtungata wa Wĩa.",
+"Community and family safety": "Ũlũngu wa mũsyĩ na mũciĩ",
+"Gender-based violence hotline": "Namba ya ũvũngũ wa ũkomba",
+"Someone is at risk of or has experienced violence. Toll-free.":
+  "Mũndũ alĩ hatarini kana nĩwonie ũvũngũ. Ya ũtĩlĩ na mbesa.",
+"Listed by one source.": "Yandĩkĩtwe nĩ ĩthaka ĩmwe.",
+"Childline Kenya": "Childline Kenya",
+"Report child abuse or child labour. Toll-free, 24 hours.":
+  "Menyithia kũhĩnyĩka kwa syana kana wĩa wa syana. Ya ũtĩlĩ na mbesa, masaa 24.",
+"Someone hurt, trapped or in danger? Call 999 or 112 now. Do not wait to use the website.":
+  "Mũndũ mũhĩnyĩke, nyitĩtwe kana alĩ hatarini? Ĩta 999 kana 112 sasa. Ndũkatĩlĩa kũhũthĩla tovuti.",
+"Tap a number to call on a phone. Numbers are shown with how well they were confirmed, so check anything marked as one source.":
+  "Hũa namba nĩ kĩndũ kya kũĩta kwa simu. Namba syonanĩtwe na ũla syatĩkĩtyĩtwe, kho sya yonthe ĩkĩĩtwe ta ĩthaka ĩmwe.",
+"From an official document": "Kuuma kwa mũandĩko wa ũtavya",
+"Published by several sources": "Yandĩkĩtwe nĩ ĩthaka mĩingĩ",
+"One source: confirm": "Ĩthaka ĩmwe: tĩkĩtya",
+"Not yet verified": "Ĩtĩtĩkĩtyĩtwe nyaka ĩu",
+"When to call": "Ĩla ya kũĩta",
+"Call": "Ĩta",
+"Also": "Na ona",
+"This platform": "Jukwaa ĩĩ",
+"Ask the": "Ũsya",
+"a question, or open": "ũvoo, kana yasa",
+"and send a consultation request. Experts reply through messages on the platform.":
+  "na ũtũme ũlũngĩtu wa ũsyaũ. Atyaũ mavũaa kwa ũtumo wa jukwaa.",
+"Platform support": "Ũtethyo wa jukwaa",
+"Contact and support": "Ũsyaũ na ũtethyo",
+
+// ---------------- Research Library categories ----------------
+"Official data": "Ũvoo wa ũtavya",
+"Environmental law": "Mũtheto wa mũmanyĩko",
+"Law": "Mũtheto",
+"Mining law and court decisions": "Mũtheto wa kũimba na ũtavya wa kooti",
+"Mining law and benefit sharing": "Mũtheto wa kũimba na ũgai wa ũhe",
+"Water and environmental compliance": "Kũmĩlĩla mĩtheto ya mai na mũmanyĩko",
+"Mineral industry and infrastructure": "Kĩbũngũ kya mopa na vĩndũ",
+"Mineral infrastructure": "Vĩndũ vya mopa",
+"Mining licensing": "Leseni sya kũimba",
+"Mine closure": "Kũthinga mgodi",
+"Environmental assessment": "Ũthuthulia wa mũmanyĩko",
+"Official services": "Ũtethyo wa ũtavya",
+
+// ---------------- Topics (group names + items) ----------------
+"Topics for every mineral": "Mĩvoo ya mopa onthe",
+"Law and governance": "Mũtheto na ũtavya",
+"Gold and metals": "Thahabu na metali",
+"Quarrying and construction minerals": "Kũthũla na mopa ya ũtũngi",
+"Mineral sands, rare earths and critical minerals": "Mũthanga wa mopa, mũgũnda ũtĩ wa kawaida na mopa ya bata",
+"Research methods": "Njia sya kũsya",
+"Environmental Impact Assessment for mining projects": "Ũthuthulia wa Ũthĩnĩkĩli wa Mũmanyĩko kwa mĩvango ya kũimba",
+"Environmental audits and monitoring": "Ũcekelia wa mũmanyĩko na ũcekelia",
+"Mining and water quality": "Kũimba na ũlũngu wa mai",
+"Water use permits and water stewardship": "Tĩkĩlĩlo sya ũhũthĩli wa mai na ũlĩngi wa mai",
+"Acid mine drainage": "Mai ma asidi kuuma mgodi",
+"Mining waste and tailings": "Mĩtũa sya kũimba na mabaki",
+"Dust and air quality": "Vumbi na ũlũngu wa mũkũngũ",
+"Noise, blasting and vibration": "Ũlũmu, kũthoma vilipuzi na mĩtetemo",
+"Mine rehabilitation and closure": "Ũgalũli na kũthinga mgodi",
+"Biodiversity and protected areas": "Mĩthemba ya ngima na vandũ itĩkĩlĩtwe",
+"Climate change and mining": "Kũtũndũka kwa kĩũ na kũimba",
+"Energy use and renewable energy at mines": "Ũhũthĩli wa nishati na nishati ĩtethĩtie migodĩni",
+"Occupational health and safety in mining": "Ũsĩngo na ũlũngu wĩani wa kũimba",
+"Community participation and benefit sharing": "Ũhũthĩli wa mũsyĩ na ũgai wa ũhe",
+"Land rights, compensation and resettlement": "Haki sya mũgũnda, kũlĩha na kũtũũa ĩngĩ",
+"Cultural heritage and mining": "Mĩtũlĩle na kũimba",
+"Sustainable mining practices": "Mĩtũa ya kũimba ya mbele",
+"Circular economy and reuse of mine waste": "Ũhũthĩli wa mzunguko na kũhũthĩla ĩngĩ mĩtũa sya mgodi",
+"Environmental legislation in Kenya": "Mĩtheto ya mũmanyĩko Kenya",
+"The Mining Act and mineral rights": "Mũtheto wa Kũimba na haki sya mopa",
+"Mining licences and permits": "Leseni na tĩkĩlĩlo sya kũimba",
+"Mineral royalties and revenue sharing": "Mlabaha wa mopa na ũgai wa mapato",
+"Artisanal and small-scale mining formalisation": "Kũtũnga kũimba kwa ũnyamũ na kũnini kwa mũtheto",
+"Mineral dealing, export and traceability": "Ũthũlĩli wa mopa, kũlũmĩla nja na kũsyaũa",
+"Value addition and the raw mineral export policy": "Kũongelela thogora na mũtaratara wa kũlũmĩla mopa mbichi nja",
+"Court decisions affecting mining": "Ũtavya wa kooti ũthĩnĩkagia kũimba",
+"Environmental impacts of artisanal gold mining": "Ũthĩnĩkĩli wa mũmanyĩko wa kũimba thahabu kwa ũnyamũ",
+"Mercury use and pollution": "Ũhũthĩli wa zebaki na kũthũngwa",
+"Mercury-free gold processing": "Kũtũnga thahabu ũtĩlĩ na zebaki",
+"Cyanide and processing chemicals": "Sianidi na kemikali sya kũtũnga",
+"Copper, iron ore, manganese and chromite mining": "Kũimba shaba, mopa ya cuma, manganese na chromite",
+"Coal mining and its environmental impacts": "Kũimba makaa na ũthĩnĩkĩli wayo wa mũmanyĩko",
+"Quarrying and building stone": "Kũthũla na mahĩga ma ũtũngi",
+"Sand harvesting and river sand": "Kũimba mũthanga na mũthanga wa mũlũi",
+"Limestone and cement raw materials": "Chokaa na ĩthaka sya saruji",
+"Clay, murram and ballast extraction": "Kũimba rũkũ, murram na ballast",
+"Soda ash and trona at Lake Magadi": "Magadi na trona Ziwa Magadi",
+"Fluorspar mining and fluoride pollution": "Kũimba fluorspar na kũthũngwa kwa floridi",
+"Gemstone mining: ruby, tsavorite and sapphire": "Kũimba mopa ya thogora: ruby, tsavorite na sapphire",
+"Diatomite, gypsum and salt": "Diatomite, jipu na cumbi",
+"Titanium and zircon mineral sands (Kwale)": "Mũthanga wa mopa wa titanium na zircon (Kwale)",
+"Rare earth elements and niobium (Mrima Hills)": "Mũgũnda ũtĩ wa kawaida na niobium (Ngũ sya Mrima)",
+"Radioactive minerals and radiation protection": "Mopa ya mĩlũmu na ũlĩngi wa mĩlũmu",
+"Critical minerals and the energy transition": "Mopa ya bata na kũtũndũka kwa nishati",
+"Environmental baseline studies": "Masomo ma mbee ma mũmanyĩko",
+"Water and soil sampling for mining impacts": "Kũnyita sampuli sya mai na mũgũnda kwa ũthĩnĩkĩli wa kũimba",
+"Remote sensing and GIS for mine monitoring": "Remote sensing na GIS kwa ũcekelia wa migodi",
+"Social impact assessment": "Ũthuthulia wa ũthĩnĩkĩli wa mũsyĩ",
+"Health risk assessment around mines": "Ũthuthulia wa hatari sya ũsĩngo hakuhĩ na migodi",
+"Post-mining land use planning": "Kũtaratara ũhũthĩli wa mũgũnda ĩtina wa kũimba",
+
+// ---------------- Stories ----------------
+"Community stories and mining experiences": "Mĩsango ya mũsyĩ na ũmanyi wa kũimba",
+"Stories are reviewed by a moderator before they appear. They are personal experiences, not verified facts or advice.":
+  "Mĩsango ĩsyaawa nĩ mũtavya mbee wa kuonekana. Nĩ ũmanyi wa mũndũ, ti ũvoo ũtĩkĩtyĩtwe kana ũtongo.",
+"No stories have been published yet. Be the first to share one.":
+  "Gũtĩ mũsango ũmenyithĩtwe nyaka ĩu. Ĩa wa mbee wa kũgayana.",
+"Read stories": "Soma mĩsango",
+"Share your story": "Gayana mũsango waku",
+"Story not found.": "Mũsango ũtonyekete.",
+"Back to stories": "Ĩtĩna kwa mĩsango",
+"by": "nĩ",
+"Comments": "Mĩvoo",
+"Comment": "Mũvoo",
+"Add a comment or question": "Meda mũvoo kana ũvoo wa kũũlya",
+"Report this story": "Menyithia mũsango ũyũ",
+"Reason": "Ũndũ",
+"Why should a moderator look at it?": "Nĩkĩ mũtavya ĩsye?",
+"Thank you. A moderator will review this story.": "Nĩ wĩa. Mũtavya akasya mũsango ũyũ.",
+"Do not include phone numbers, and do not accuse named people or organisations. Moderators check every story before it is published. Photo upload is coming later.":
+  "Ndũkatiga namba sya simu, na ndũkaĩta andũ kana mashirika kwa ĩtĩwa. Atavya masyaa mũsango o ũmwe mbee wa kũmenyithĩwa. Kũpakia picha kwĩũka ĩtina.",
+"Category": "Kategori",
+"Choose a category": "Ũrũa kategori",
+"Your story (at least 30 characters)": "Mũsango waku (ĩtetheka herufi 30)",
+"General location (optional)": "Vandũ kwa jumla (ti ya bata)",
+"Publish anonymously": "Menyithia ũtĩlĩ na ĩtĩwa",
+"Thank you. Your story was sent to a moderator and will appear once approved.":
+  "Nĩ wĩa. Mũsango waku nĩũtũmĩtwe kwa mũtavya na ũkaonekana ũtĩkĩlĩlwe.",
+"Submit for review": "Tũma nĩguo ĩsywwe",
+"My submissions": "Ĩndũ ila nĩtũmĩte",
+"You have not submitted a story yet.": "Ndũtũmĩte mũsango nyaka ĩu.",
+"Moderator note": "Ũvoo wa mũtavya",
+"Waiting for review": "Ĩtetheka ũsyaũ",
+"Published": "Ĩmenyithĩtwe",
+"Not published": "Ĩtĩmenyithĩtwe",
+"comments": "mĩvoo",
+
+// ---------------- RehabLog extras ----------------
+"Record what you do to restore the land: refilling pits, fencing, replanting, erosion control. A written record helps you plan, and helps when you speak to NEMA or an EIA expert. Only you can see it.":
+  "Andĩka kĩla ũtendaa kũgalũla mũgũnda: kũnĩnĩlia mĩlĩma, kũtũnga thĩna, kũhanda ĩngĩ, kũtavĩlĩla ũthũngũ. Mũandĩko ũtethaa gũtaratara, na ũtethaa ĩla ũlĩlĩlia NEMA kana mũtyaũ wa EIA. Nĩwe wiki ũngĩmona.",
+"Refilled the old pit": "Nĩnĩnĩlie ĩlĩma ya tene",
+"North pit": "Ĩlĩma ya kaskazini",
+"Delete this record?": "Futa mũandĩko ũyũ?",
+
+// ---------------- Reports ----------------
+"Reports and records": "Mĩsango na mĩandĩko",
+"Average rating": "Epimo ya gatagatĩ",
+"No ratings yet": "Gũtĩ epimo nyaka ĩu",
+"Consultation history": "Ivatĩlo ya ũsyaũ",
+"Download CSV": "Pakua CSV",
+"No consultations yet. Accept a request under Available Clients.":
+  "Gũtĩ ũsyaũ nyaka ĩu. Tĩkĩlĩka ũlũngĩtu kwa Asyaiwa Aliko.",
+"Ref": "Namba",
+"Service": "Ũtethyo",
+"Place": "Vandũ",
+"Documents": "Mĩandĩko",
+"Files shared in your consultations appear here. Open a consultation and use its Files tab to download them.":
+  "Faili ila ĩgayanĩtwe thĩinĩ wa ũsyaũ waku ĩonekaga haha. Yasa ũsyaũ na ũhũthĩle kĩvuku kya Faili kũpakua.",
+"Reference": "Namba",
+
+// ---------------- MapView ----------------
+"approximate": "ĩkũthĩnĩkĩa",
+"Community Map of Kenya": "Map ya Mũsyĩ ya Kenya",
+"Spot chosen": "Vandũ vũrĩtwo",
+"Tap the map to choose the spot first.": "Hũa map nĩguo ũrũe vandũ mbee.",
+
+// ---------------- Search / library extras ----------------
+"Search laws, experts, stories": "Sya mĩtheto, atyaũ, mĩsango",
+
+// ---------------- ChatPanel ----------------
+"From this platform": "Kuuma jukwaa ĩĩ",
+"guide": "ũtongo",
+"Answered offline.": "Ĩvũĩtwe ĩtĩlĩ na internet.",
+"AI by": "AI nĩ",
+"Not legal advice.": "Ti ũtongo wa mũtheto.",
+"Thinking": "Nĩkĩamba",
+"Your question": "Ũvoo waku",
+"Stop listening": "Tĩlĩlia kũthikĩlĩla",
+"Speak your question": "Ũka ũvoo waku",
+"Microphone blocked. Allow access.": "Maikrofon ĩgengĩtwe. Tĩkĩlĩlia ũĩ.",
+"Could not hear you. Try again.": "Nĩtĩnyiĩ. Tema ĩngĩ.",
+
+// ---------------- Consult / notifications ----------------
+"Message": "Ũtumo",
+"you": "wĩ",
+"other person": "mũndũ ũngĩ",
+"you proposed": "wĩ ũkĩũka",
+"was": "nĩwa",
+"New message on": "Ũtumo mũnyienu kwa",
+"New file on": "Faili mũnyienu kwa",
+"A meeting time was proposed on": "Saa ya mũvoo yaukĩtwe kwa",
+"Meeting on": "Mũvoo kwa",
+"New consultation request": "Ũlũngĩtu mũnyienu wa ũsyaũ",
+"accepted your request": "nĩwatĩkĩlĩlie ũlũngĩtu waku",
+"You can now message them.": "Ĩu ũtũmĩka kũtũma ũtumo.",
+"Your request": "Ũlũngĩtu waku",
+"was declined. You can send it to another expert.": "nĩwakanwĩtwe. Ũtũmĩka kũũtũma kwa mũtyaũ ũngĩ.",
+"This request is no longer open.": "Ũlũngĩtu ũyũ ũtĩ ũhuĩlĩte ĩngĩ.",
+"An expert": "Mũtyaũ",
+"No open requests right now.": "Gũtĩ maũlũngĩtu mahuĩlĩte ĩu.",
+"Accept a request under Available Clients to start a conversation.":
+  "Tĩkĩlĩka ũlũngĩtu kwa Asyaiwa Aliko nĩ kĩndũ kya kwambĩlĩla ũtumo.",
+"Client names and phone numbers stay hidden. After you accept, you can message the client by username.":
+  "Ĩtĩwa sya ahũri na namba sya simu syĩsũvĩtwe. Ĩtina wa kũtĩkĩlĩka, ũtũmĩka kũtũma ũtumo kwa mũhũri na ĩtĩwa ya mũtũmĩi.",
+"Hello, this is about request {ref} on the Responsible Gold Mining Platform.":
+  "Ũvoo, ĩĩ nĩ kũsu ũlũngĩtu {ref} kwa Jukwaa ya Kũimba Thahabu kwa Ũlũngu.",
+"Stars": "Ndũa",
+"star": "ndũa",
+"stars": "ndũa",
+"Nothing new.": "Gũtĩ kĩndũ kĩnyienu.",
+"East Africa Time": "Saa sya Afrika Mashariki",
+
+// ---------------- SuggestLaw ----------------
+"Know a law, rule, guideline or resource that Madinix is missing? Tell us so that we review before adding it. Thank you":
+  "Ũmanyĩ mũtheto, mũtaratara, ũtongo kana ĩthaka ĩla Madinix ĩtanakwatĩte? Tũmenyithie nĩguo tũsye mbee wa kũmeda. Nĩ wĩa",
+"e.g. Rules on protective equipment for small-scale miners":
+  "ta Mĩtheto ya vifaa vya ũlũngu kwa aimbi anini",
+"Type": "Mũthemba",
+"What should we add or change?": "Nĩ kĩ tũngĩmeda kana kũtũndũa?",
+"Where can we verify it? (name of the Act, section, or a link)":
+  "Tũngĩtĩkĩtya kũ? (ĩtĩwa ya Mũtheto, kĩbũngũ, kana link)",
+"County or area it applies to (optional)": "Kaunti kana vandũ ĩhũthĩkaga (ti ya bata)",
+"Hide my name": "Sũvĩa ĩtĩwa yakwa",
+"Send suggestion": "Tũma amachelo",
+"Add a title (5+ characters) and a description (10+ characters).":
+  "Meda ĩtĩwa (herufi 5+) na ũmenyithio (herufi 10+).",
+"Thank you! Your suggestion was sent to our team for review.":
+  "Nĩ wĩa! Amachelo maku nĩmatũmĩtwe kwa kĩkundi kyetũ nĩ kĩndũ kya kũsyaa.",
+"Could not send. Check your connection and try again.":
+  "Ĩtatũmĩka. Sya ũtũngi waku wa internet ũteme ĩngĩ.",
+"My suggestions": "Amachelo makwa",
+"Madinix team": "Kĩkundi kya Madinix",
+
+// ---------------- Offices / ExpertDirectory / small labels ----------------
+"Officers": "Atavya",
+"Mining & Petroleum Regional Offices": "Ofisi sya Mkoa sya Kũimba na Petroli",
+"Find an EIA expert": "Lũka mũtyaũ wa EIA",
+"available": "alĩko",
+"busy": "alĩ na ĩndũ",
+"away": "talĩko",
+
+// ---------------- Status words ----------------
+"Valid": "Ĩlĩ na ũlũngu",
+"Pending": "Ĩtetheka",
+"Expired": "Ĩthelĩte kinde",
+"Not started": "Ĩtĩambĩlĩlie",
+
+// ---------------- data.js error messages ----------------
+"Submitted": "Ĩtũmĩtwe",
+"Cannot reach the site. Check your internet connection.": "Ĩtanyala kũfĩka tovuti. Sya ũtũngi waku wa internet.",
+"Please sign in again.": "Tĩngĩa ĩngĩ.",
+"Too many requests. Please wait a minute.": "Maũlũngĩtu maingĩ mũno. Ĩtĩtya dakika ĩmwe.",
+"Not found.": "Ĩtonyekete.",
+"Not allowed right now.": "Ĩtĩtĩkĩlĩlwa ĩu.",
+"The service is temporarily unavailable. Try again in a moment.":
+  "Ũtethyo ũtĩ ũlĩko kwa kahinda. Tema ĩngĩ ĩtina wa kahinda kanini.",
+"That took too long. Try again.": "Ĩĩ nĩyatũmĩte kĩndũ kĩlĩlũ. Tema ĩngĩ.",
+
+// ---------------- Services (consult form) ----------------
+"I want to start mineral mining": "Nĩnenda kwambĩlĩla kũimba mopa",
+"Environmental Impact Assessment": "Ũthuthulia wa Ũthĩnĩkĩli wa Mũmanyĩko",
+"Environmental compliance guidance": "Ũtongo wa kũmĩlĩla mĩtheto ya mũmanyĩko",
+"Mine rehabilitation": "Ũgalũli wa mgodi",
+"Environmental auditing": "Ũcekelia wa mũmanyĩko",
+"Waste management advice": "Ũtongo wa ũtavya wa mĩtũa",
+"Water quality assessment": "Ũthuthulia wa ũlũngu wa mai",
+"Other": "Ĩngĩ",
+"Environmental audits": "Ũcekelia wa mũmanyĩko",
+"Environmental management plans": "Mĩtaratara ya ũtavya wa mũmanyĩko",
+"Environmental compliance assessments": "Ũthuthulia wa kũmĩlĩla mĩtheto ya mũmanyĩko",
+"Environmental monitoring": "Ũcekelia wa mũmanyĩko",
+"Mine rehabilitation planning": "Kũtaratara ũgalũli wa mgodi",
+"Waste management consultancy": "Ũsyaũ wa ũtavya wa mĩtũa",
+"Environmental training": "Ũmanyĩthia wa mũmanyĩko",
+"Community environmental education": "Ũmanyĩthia wa mũmanyĩko kwa mũsyĩ",
+
+// ---------------- Story categories / discussion topics ----------------
+"Personal experience": "Ũmanyi wa mũndũ",
+"Research finding": "Kĩla kĩnyonekete kũsya",
+"Environmental observation": "Kũmĩtavya mũmanyĩko",
+"Community challenge": "Thĩna wa mũsyĩ",
+"Success story": "Mũsango wa ũkũũ",
+"Rehabilitation experience": "Ũmanyi wa ũgalũli",
+"Lesson learned": "Kĩmanyĩtĩlo",
+"General": "Wa kawaida",
+"Research question": "Ũvoo wa kũsya",
+"Field methods": "Njia sya vandũ va wĩa",
+"Policy and law": "Mũtaratara na mũtheto",
+"Rehabilitation": "Kũgalũla",
+"Collaboration": "Kũtendeka hamwe",
+
+// ---------------- Library label extras ----------------
+"Minamata Convention on Mercury": "Mũlĩngĩ wa Minamata kwa Zebaki",
+
+// ---------------- WhatsApp topics / roles / texts ----------------
+"When this is on, a client whose request you accept sees a \"Start WhatsApp chat\" button that opens WhatsApp with your number:":
+  "Ĩĩ ĩyaswa, mũhũri ũla ũtĩkĩlĩka ũlũngĩtu wake one kĩvindũ kya \"Chaka WhatsApp\" kĩla kĩyasaa WhatsApp na namba yaku:",
+"WhatsApp contact": "Ũsyaũ wa WhatsApp",
+"Signing in or my password": "Kũtĩngĩa kana ũsũvĩo wakwa",
+"Reporting an environmental incident": "Kũmenyithia tukio kya mũmanyĩko",
+"Permits and EIA questions": "Mĩvoo ya tĩkĩlĩlo na EIA",
+"Finding an EIA expert": "Kũlũka mũtyaũ wa EIA",
+"Something else": "Kĩndũ kĩngĩ",
+"miner": "mũimbi",
+"expert": "mũtyaũ",
+"researcher": "mũsyi",
+"investor": "mwekezaji",
+"admin": "mũtavya",
+"Hello Madinix support. I am a {who}. Topic: {topic}.":
+  "Ũvoo ũtethyo wa Madinix. Nĩ nĩ {who}. Ũvoo: {topic}.",
+"Hello, this is about request {ref} on the Madinix platform.":
+  "Ũvoo, ĩĩ nĩ kũsu ũlũngĩtu {ref} kwa jukwaa ya Madinix.",
+"Hello, this is about request {ref} on the Madinix platform. You accepted it and I would like to talk.":
+  "Ũvoo, ĩĩ nĩ kũsu ũlũngĩtu {ref} kwa jukwaa ya Madinix. Nĩwatĩkĩlĩlie na nĩnenda kũlĩlĩlia.",
+"Hello, this is about request {ref} on the Madinix platform. I accepted it and would like to help.":
+  "Ũvoo, ĩĩ nĩ kũsu ũlũngĩtu {ref} kwa jukwaa ya Madinix. Nĩtĩkĩlĩlie na nĩnenda kũtetheesya.",
+"no phone number on your account": "gũtĩ namba ya simu kwa akaunt yaku",
+
+// ---------------- Community / ratings ----------------
+"Law or regulation": "Mũtheto kana mũtaratara",
+"Safety guideline": "Ũtongo wa ũlũngu",
+"Health / rehabilitation": "Ũsĩngo / ũgalũli",
+"Training or education": "Ũmanyĩthia kana ũmanyi",
+"Expert or organisation": "Mũtyaũ kana shirika",
+"just now": "sasa ĩĩ",
+"NexMine user": "Mũtũmĩi wa NexMine",
+"Anonymous": "Ũtĩlĩ na ĩtĩwa",
+"Thank you so much for the kind rating!": "Nĩ wĩa mũingĩ kwa epimo ĩega!",
+"Thanks for your honest feedback.": "Nĩ wĩa kwa ũvoo waku wa ũkũũ.",
+"We're sorry Madinix let you down today, and thank you for telling us.":
+  "Nĩtũhĩtĩkĩte Madinix ĩkũtiga ĩu, na nĩ wĩa kũtũmenyithia.",
+"We've noted the speed problem and passed it to the team.":
+  "Nĩtũmenyĩte thĩna wa kĩtĩ na tũũtũmĩte kwa kĩkundi.",
+"Sign-in problems are flagged as high priority for our team.":
+  "Mathĩna ma kũtĩngĩa nĩmeekĩtwe ta ma bata mũno kwa kĩkundi kyetũ.",
+"Language support matters to us; your comment goes to the translation team.":
+  "Ũtethyo wa mũtheto wa kĩthomo nĩ wa bata kwetũ; ũvoo waku ũthiĩ kwa kĩkundi kya ũmũmbũlũlĩ.",
+"We've logged the problem so our team can fix it.":
+  "Nĩtũandĩkĩte thĩna nĩ kĩndũ kĩkundi kyetũ kĩtũnge.",
+"Your comment about our experts has been shared with the team.":
+  "Ũvoo waku kũsu atyaũ etũ nĩũgayanĩtwe na kĩkundi.",
+"If a law or rule is missing, use “Suggest a Law” on your dashboard.":
+  "Kana mũtheto kana mũtaratara ũtĩ vo, hũthĩla “Ũka Mũtheto” kwa dashbodi yaku.",
+"Your message has been sent to the team": "Ũtumo waku nĩũtũmĩtwe kwa kĩkundi",
+"If you'd like to add details next time, we'll appreciate":
+  "Kana wĩenda kũmeda ũvoo ũngĩ ĩngĩ, nĩtũkũgũũ",
+"rating required": "epimo ĩhũthĩkaga",
+
+// ---------------- Stages / currency ----------------
+"KES": "KES",
+"preliminary": "ya mbee",
+"in_production": "ĩtũngagwa",
+"suspended": "ĩtandĩkĩtwe",
+"closed": "ĩthingĩte",
+
+// ================= OVERRIDES: Swahili left in the old Investor / map blocks =================
+"Investor type (local or international)": "Mũthemba wa mwekezaji (wa kũla kana wa nja)",
+"Organisation or company": "Shirika kana kampuni",
+"Country or county": "Bũrũri kana kaunti",
+"Track mining investments, compliance and ESG performance.": "Cekelia ũwekezaji wa kũimba, kũmĩlĩla mĩtheto na ũtendeki wa ESG.",
+"Track your mining investments, their compliance status and ESG performance.": "Cekelia ũwekezaji waku wa kũimba, ũlũngu wa kũmĩlĩla mĩtheto na ũtendeki wa ESG.",
+"Track your mining investments, compliance and ESG performance.": "Cekelia ũwekezaji waku wa kũimba, kũmĩlĩla mĩtheto na ũtendeki wa ESG.",
+"Active projects": "Mĩvango ĩtũmĩkaga",
+"Total invested": "Mbesa syonthe syĩkĩtwe",
+"Compliant": "Ĩmĩlĩte mĩtheto",
+"No investments yet. Add your first project to begin tracking.": "Gũtĩ ũwekezaji nyaka ĩu. Meda mũvango waku wa mbee nĩ kĩndũ kya kwambĩlĩla ũcekelia.",
+"Add investment": "Meda ũwekezaji",
+"Project name": "Ĩtĩwa ya mũvango",
+"Mineral": "Mopa",
+"Location": "Vandũ",
+"Invested": "Syĩkĩtwe",
+"Invested amount": "Mbesa syĩkĩtwe",
+"Currency": "Mbesa",
+"Coordinates": "Mĩvandũ ya map",
+"Stage": "Hatua",
+"Preliminary": "Ya mbee",
+"In production": "Ĩtũngagwa",
+"Closed": "Ĩthingĩte",
+"Suspended": "Ĩtandĩkĩtwe",
+"Environmental, social and governance indicators for your mining investments.": "Mĩlaĩ ya mũmanyĩko, mũsyĩ na ũtavya kwa ũwekezaji waku wa kũimba.",
+"Project": "Mũvango",
+"EIA status": "Ũlũngu wa EIA",
+"Reported incidents": "Matukio mamenyithĩtwe",
+"ESG score": "Epimo ya ESG",
+"How ESG is scored": "Ũla ESG ĩpimagwa",
+"EIA licence status and renewal history.": "Ũlũngu wa leseni ya EIA na ivatĩlo ya kũĩhuisya.",
+"Community-reported environmental incidents within 5km on the MADINIX map.": "Matukio ma mũmanyĩko mamenyithĩtwe nĩ mũsyĩ thĩinĩ wa kilomita 5 kwa map ya MADINIX.",
+"Community-reported environmental incidents on the MADINIX map.": "Matukio ma mũmanyĩko mamenyithĩtwe nĩ mũsyĩ kwa map ya MADINIX.",
+"Rehabilitation records and restoration progress.": "Mĩandĩko ya ũgalũli na ũkũũ wa ũgalũli.",
+"Project stage (preliminary/suspended reduce score).": "Hatua ya mũvango (ya mbee/ĩtandĩkĩtwe ĩnyihaga epimo).",
+"No investments to evaluate yet.": "Gũtĩ ũwekezaji wa kũthuthulia nyaka ĩu.",
+"Continue with Google": "Ĩnyiita na Google",
+"or": "kana",
+"Google sign-in was cancelled.": "Kũtĩngĩa na Google kũlekĩtwe.",
+"Your browser blocked the Google popup. Allow popups and try again.": "Kivinjari kyaku kĩgengĩte kĩdirisha kya Google. Tĩkĩlĩlia vidirisha na ũteme ĩngĩ.",
+"Google sign-in is only available for researcher and investor accounts.": "Kũtĩngĩa na Google nĩ kwa akaunt sya asyi na awekezaji wiki.",
+"Resolve & Remove": "Tũnga & Ũnia",
+"Spot chosen:": "Vandũ vũrĩtwo:",
+"Search": "Sya",
 };

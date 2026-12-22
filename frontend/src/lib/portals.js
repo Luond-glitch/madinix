@@ -9,7 +9,7 @@ export const PORTALS = {
     ],
     nav: ["Home", "EIA Experts", "Contact and Support", "WhatsApp", "Environmental Regulations", "My Requests", "Authorities", "Map", "Mining Safety", "Suggest a Law",
           "Environmental Protection", "Self-Assessment", "Rehabilitation Log", "Mining Education", "NEMA County Offices",
-          "Mining Regional Offices", "Community Stories", "Share Your Story"],
+          "Mining Regional Offices", "Community Stories"],
   },
   expert: {
     path: "expert", label: "Environmental expert", blurb: "Offer EIA and compliance services to mining communities.",
@@ -24,7 +24,7 @@ export const PORTALS = {
     ],
     expertLevels: EXPERT_LEVELS,
     nav: ["Dashboard", "My Profile", "Environmental Regulations", "Suggest a Law", "Available Clients", "Consultation Requests",
-          "Messages", "WhatsApp", "Map", "Community Stories", "Share Your Story", "My Services", "NEMA County Offices",
+          "Messages", "WhatsApp", "Map", "Community Stories", "My Services", "NEMA County Offices",
           "Mining Regional Offices", "Professional Resources", "Reports and Records"],
   },
   researcher: {
@@ -38,7 +38,7 @@ export const PORTALS = {
     ],
     nav: ["Home", "Mining Topics", "Suggest a Law", "Contact and Support", "WhatsApp", "EIA Experts", "Research Library", "NEMA County Offices",
       "Mining Regional Offices", "Community Stories", "Map","Environmental Regulations",
-          "Share Your Story", "Research Discussions", "Environmental Education"],
+         "Research Discussions", "Environmental Education"],
   },
   investor: {
     path: "investor", label: "Investor", blurb: "Track mining investments, compliance and ESG performance.",
