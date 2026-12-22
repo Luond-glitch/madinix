@@ -1,42 +1,119 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <meta http-equiv="Content-Security-Policy" content="
-    default-src 'self';
-    img-src 'self' data: blob: https://*.tile.openstreetmap.org https://*.basemaps.cartocdn.com https://server.arcgisonline.com https://*.arcgis.com;
-    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com;
-    font-src 'self' https://fonts.gstatic.com;
-    script-src 'self' https://apis.google.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://unpkg.com;
-    frame-src https://www.google.com https://nexmine-53de7.firebaseapp.com;
-    connect-src 'self'
-      https://*.googleapis.com
-      https://*.firebaseio.com
-      wss://*.firebaseio.com
-      https://*.cloudfunctions.net
-      https://*.run.app
-      https://*.google-analytics.com
-      https://*.analytics.google.com
-      https://www.googletagmanager.com
-      https://nexmine-53de7.web.app
-      https://nexmine-53de7.firebaseapp.com
-      https://madinix-pg1y.vercel.app
-      https://*.vercel.app
-      https://nexmine.nexmine-company.workers.dev
-      https://nominatim.openstreetmap.org
-      http://localhost:5173
-      http://localhost:3000;
-  " />
+  <!-- Primary SEO -->
+  <title>
+    MADINIX | Responsible Mineral Extraction and Environmental Protection
+  </title>
 
-  <title>MADINIX</title>
+  <meta
+    name="description"
+    content="MADINIX is an intelligent platform connecting miners, environmental experts, researchers and communities to promote safe, sustainable and responsible mineral extraction in Kenya."
+  />
+
+  <meta
+    name="keywords"
+    content="MADINIX, responsible mining Kenya, sustainable mineral extraction, environmental protection, environmental impact assessment, EIA experts, community environmental education, mining safety, sustainable mining"
+  />
+
+  <meta name="author" content="MADINIX" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#123b2a" />
+
+  <!-- Canonical URL -->
+  <link
+    rel="canonical"
+    href="https://madinix-pg1y.vercel.app/"
+  />
+
+  <!-- Open Graph: Facebook, LinkedIn and WhatsApp sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MADINIX" />
+  <meta
+    property="og:title"
+    content="MADINIX | Responsible Mineral Extraction and Environmental Protection"
+  />
+  <meta
+    property="og:description"
+    content="Connecting miners, environmental experts, researchers and communities to promote safe, sustainable and responsible mineral extraction."
+  />
+  <meta
+    property="og:url"
+    content="https://madinix-pg1y.vercel.app/"
+  />
+  <meta
+    property="og:image"
+    content="https://madinix-pg1y.vercel.app/images/logo.png"
+  />
+  <meta property="og:image:alt" content="MADINIX platform logo" />
+
+  <!-- Twitter / X sharing -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta
+    name="twitter:title"
+    content="MADINIX | Responsible Mineral Extraction"
+  />
+  <meta
+    name="twitter:description"
+    content="Consult before you mine. Protect lives. Protect the environment. Mine responsibly."
+  />
+  <meta
+    name="twitter:image"
+    content="https://madinix-pg1y.vercel.app/images/logo.png"
+  />
+
+  <!-- Performance: establish early connections -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="icon" href="/images/logo.png" />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  />
+  <link rel="preconnect" href="https://firebase.googleapis.com" />
+
+  <!-- Favicon -->
+  <link
+    rel="icon"
+    type="image/png"
+    href="/images/logo.png"
+  />
+
+  <!-- Preload main hero image -->
+  <link
+    rel="preload"
+    as="image"
+    href="/images/hero-1.jpg"
+    fetchpriority="high"
+  />
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- MADINIX structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "MADINIX",
+    "url": "https://madinix-pg1y.vercel.app/",
+    "description": "An intelligent platform connecting miners, environmental experts, researchers and communities to promote safe, sustainable and responsible extraction of the earth's valuable minerals and materials.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web"
+  }
+  </script>
+
 </head>
+
 <body>
   <div id="root"></div>
+
   <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://madinix-pg1y.vercel.app/sitemap.xml

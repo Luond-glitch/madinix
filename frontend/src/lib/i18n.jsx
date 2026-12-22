@@ -16,16 +16,16 @@ const DICT = { en: {}, sw,Luhya, Kikuyu,Kamba, Kisi, Dholuo, Maasai, Kalenjin, H
 export const LANGS = {
   en: "English",
   sw: "Kiswahili",
+  Kikuyu: "Kikuyu",
+  Kamba: "Kamba",
+  Dholuo: "Luo",
   //Maasai: "Maasai",
  // Meru: "Meru",
   //Luhya: "Luhya",
-  Kikuyu: "Kikuyu",
-  Kamba: "Kamba",
   //Kisi: "Kisii",
-  Dholuo: "Luo",
   //Kalenjin: "Kalenjin",
-  Hindi: "Hindi",
-  Chinese: "Chinese"
+  //Hindi: "Hindi",
+  //Chinese: "Chinese"
 };
 
 const Ctx = createContext({ lang: "en", setLang: () => {}, t: (s) => s });
