@@ -9,6 +9,7 @@ import { sendNotification } from "../lib/notify.js";
 
 const STATUS = {
   open: ["Waiting for an expert", "bg-white/20 text-goldhi"],
+  direct: ["Request", "bg-gradient-to-b from-goldhi to-gold text-canopy"],
   accepted: ["Accepted", "bg-gradient-to-b from-goldhi to-gold text-canopy"],
   declined: ["Declined", "bg-red-200 text-red-900"],
   closed: ["Completed", "bg-white/20 text-white"],
@@ -236,9 +237,10 @@ function MinerAlias({ id }) {
   return data ? <>{data.alias}</> : <>…</>;
 }
 
-function RequestCard({ r, children, who }) {
+function RequestCard({ r, children, who, statusKey }) {
   const { t } = useI18n();
-  const [chat, setChat] = useState(false); const st = STATUS[r.status];
+  const [chat, setChat] = useState(false);
+  const st = STATUS[statusKey || r.status] || STATUS.open;
   return (
     <article className="panel pop">
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -378,9 +380,12 @@ export function MinerRequests({ target, clearTarget }) {
 
 export function ExpertOpen() {
   const { user } = useAuth(); const { t } = useI18n(); const [err, setErr] = useState("");
-  const a = useQ(() => query(collection(db, "requests"), where("status", "==", "open"), where("targetExpertId", "==", null)), []);
-  const b = useQ(() => query(collection(db, "requests"), where("status", "==", "open"), where("targetExpertId", "==", user.uid)), [user.uid]);
-  const items = [...(a.data || []), ...(b.data || [])].sort(newest);
+  // Show ONLY general/broadcast open requests (and requests returned to the pool after decline).
+  const a = useQ(
+    () => query(collection(db, "requests"), where("status", "==", "open"), where("targetExpertId", "==", null)),
+    []
+  );
+  const items = [...(a.data || [])].sort(newest);
 
   const accept = async (r) => {
     try {
@@ -407,23 +412,16 @@ export function ExpertOpen() {
     } catch (x) { setErr(friendly(x)); }
   };
 
-  const decline = (r) => {
-    updateDoc(doc(db, "requests", r.id), { status: "declined" })
-      .then(() => sendNotification(r.minerId, `${t("Your request")} ${r.ref} ${t("was declined. You can send it to another expert.")}`))
-      .catch((x) => setErr(friendly(x)));
-  };
-
   return (
     <section className="pop">
       <h1 className="font-display text-3xl font-extrabold text-goldhi shadow-text">{t("Available clients")}</h1>
       <p className="mt-1 text-moss">{t("Client names and phone numbers stay hidden. After you accept, you can message the client by username.")}</p>
-      {(err || a.error || b.error) && <p role="alert" className="mt-4 rounded-lg bg-red-100 p-3 text-red-800">{err || a.error || b.error}</p>}
+      {(err || a.error) && <p role="alert" className="mt-4 rounded-lg bg-red-100 p-3 text-red-800">{err || a.error}</p>}
       {a.data && !items.length && <p className="panel mt-4">{t("No open requests right now.")}</p>}
       <div className="mt-4 space-y-4">
         {items.map((r) => (
           <RequestCard key={r.id} r={r}>
             <button onClick={() => accept(r)} className="btn btn-gold">{t("Accept")}</button>
-            {r.targetExpertId === user.uid && <button onClick={() => decline(r)} className="btn bg-white/15 glow">{t("Decline")}</button>}
           </RequestCard>
         ))}
       </div>
@@ -433,20 +431,97 @@ export function ExpertOpen() {
 
 export function ExpertMine() {
   const { user } = useAuth(); const { t } = useI18n(); const [err, setErr] = useState("");
-  const { data, error } = useQ(() => query(collection(db, "requests"), where("expertId", "==", user.uid)), [user.uid]);
-  const items = [...(data || [])].sort(newest);
+
+  // 1) Accepted/closed requests where I am the assigned expert.
+  const mine = useQ(
+    () => query(collection(db, "requests"), where("expertId", "==", user.uid)),
+    [user.uid]
+  );
+
+  // 2) Direct requests sent specifically to me that are still open (status "Request").
+  const direct = useQ(
+    () => query(collection(db, "requests"), where("status", "==", "open"), where("targetExpertId", "==", user.uid)),
+    [user.uid]
+  );
+
+  const items = [...(mine.data || []), ...(direct.data || [])]
+    .filter((v, i, arr) => arr.findIndex((x) => x.id === v.id) === i)
+    .sort(newest);
+
+  const accept = async (r) => {
+    try {
+      await runTransaction(db, async (tx) => {
+        const ref = doc(db, "requests", r.id);
+        const s = await tx.get(ref);
+        const d = s.data();
+        if (d.status !== "open") throw new Error(t("This request is no longer open."));
+
+        const patch = {
+          status: "accepted",
+          expertId: user.uid,
+          expertName: user.fullName,
+          expertFirm: user.expert?.firm || "",
+          acceptedAt: serverTimestamp(),
+        };
+        if (d.whatsapp) patch.clientWhatsapp = d.whatsapp;
+        const expertWa = user.whatsapp || user.phone;
+        if (user.expert?.whatsapp && expertWa) patch.waNumber = digitsOnly(expertWa);
+
+        tx.update(ref, patch);
+      });
+
+      await sendNotification(r.minerId, `${user.fullName || t("An expert")} ${t("accepted your request")} ${r.ref}. ${t("You can now message them.")}`);
+    } catch (x) { setErr(friendly(x)); }
+  };
+
+  const declineDirect = async (r) => {
+    try {
+      // Return the request to the general pool so all verified experts see it in Available Clients.
+      await updateDoc(doc(db, "requests", r.id), {
+        targetExpertId: null,
+        status: "open",
+      });
+      await sendNotification(
+        r.minerId,
+        `${t("Your request")} ${r.ref} ${t("was declined by the selected expert and is now open to other experts.")}`
+      );
+    } catch (x) { setErr(friendly(x)); }
+  };
+
   return (
     <section className="pop">
       <h1 className="font-display text-3xl font-extrabold text-goldhi shadow-text">{t("My consultations and messages")}</h1>
-      {(err || error) && <p role="alert" className="mt-4 rounded-lg bg-red-100 p-3 text-red-800">{err || error}</p>}
-      {data && !items.length && <p className="panel mt-4">{t("Accept a request under Available Clients to start a conversation.")}</p>}
+      {(err || mine.error || direct.error) && (
+        <p role="alert" className="mt-4 rounded-lg bg-red-100 p-3 text-red-800">
+          {err || mine.error || direct.error}
+        </p>
+      )}
+      {mine.data && !items.length && <p className="panel mt-4">{t("No requests or consultations yet.")}</p>}
       <div className="mt-4 space-y-4">
-        {items.map((r) => (
-          <RequestCard key={r.id} r={r} who={{ label: "Client", text: <MinerAlias id={r.id} /> }}>
-            {r.status === "accepted" && <button onClick={() => closeRequest(r.id).catch((x) => setErr(friendly(x)))} className="btn btn-gold">{t("Mark complete")}</button>}
-            {r.status === "accepted" && <WhatsAppClient r={r} />}
-          </RequestCard>
-        ))}
+        {items.map((r) => {
+          const isDirectOpen = r.status === "open" && r.targetExpertId === user.uid;
+          return (
+            <RequestCard
+              key={r.id}
+              r={r}
+              statusKey={isDirectOpen ? "direct" : undefined}
+              who={{ label: "Client", text: <MinerAlias id={r.id} /> }}
+            >
+              {isDirectOpen && (
+                <>
+                  <button onClick={() => accept(r)} className="btn btn-gold">{t("Accept")}</button>
+                  <button onClick={() => declineDirect(r)} className="btn bg-white/15 glow">{t("Decline")}</button>
+                </>
+              )}
+              {r.status === "accepted" && (
+                <button onClick={() => closeRequest(r.id).catch((x) => setErr(friendly(x)))} className="btn btn-gold">
+                  {t("Mark complete")}
+                </button>
+              )}
+              {r.status === "accepted" && <WhatsAppClient r={r} />}
+            </RequestCard>
+          );
+        })}
       </div>
     </section>
   );
