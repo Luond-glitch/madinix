@@ -143,8 +143,24 @@ service cloud.firestore {
     // 6. CONSULTATION REQUESTS
     // ==================================================
     match /requests/{rid} {
-      allow read: if signedIn() && (isAdmin() || resource.data.minerId == uid() || resource.data.expertId == uid() || (isVerifiedExpert() && resource.data.status == 'open' && (resource.data.targetExpertId == null || resource.data.targetExpertId == uid())));
+      // Read:
+      // - admin
+      // - the miner who created it
+      // - the expert assigned (after accept)
+      // - a verified expert can read ONLY if request is open AND either broadcast (targetExpertId == null) OR directly targeted to them.
+      //   (Thus direct requests to another expert are never visible.)
+      allow read: if signedIn() && (
+        isAdmin()
+        || resource.data.minerId == uid()
+        || resource.data.expertId == uid()
+        || (
+          isVerifiedExpert()
+          && resource.data.status == 'open'
+          && (resource.data.targetExpertId == null || resource.data.targetExpertId == uid())
+        )
+      );
 
+      // Create (by a member/miner). Direct target must be a verified expert or null.
       allow create: if isMember()
         && request.resource.data.minerId == uid()
         && request.resource.data.status == 'open'
@@ -159,6 +175,7 @@ service cloud.firestore {
         && request.resource.data['whatsapp'].size() <= 20
         && (request.resource.data.targetExpertId == null || expertIsVerified(request.resource.data.targetExpertId));
 
+      // Accept: verified expert can accept a broadcast (target == null) or a direct request targeted to them.
       allow update: if isVerifiedExpert()
         && resource.data.status == 'open'
         && (resource.data.targetExpertId == null || resource.data.targetExpertId == uid())
@@ -166,12 +183,23 @@ service cloud.firestore {
         && request.resource.data.expertId == uid()
         && onlyChanges(['status','expertId','expertName','expertFirm','waNumber','clientWhatsapp','acceptedAt']);
 
+      // Decline direct request back to the general pool:
+      // targeted expert sets targetExpertId = null while keeping status = 'open'.
+      allow update: if hasRole('expert')
+        && resource.data.status == 'open'
+        && resource.data.targetExpertId == uid()
+        && request.resource.data.status == 'open'
+        && request.resource.data.targetExpertId == null
+        && onlyChanges(['targetExpertId']);
+
+      // Optional: keep legacy hard-decline path only if you still want 'declined' status support.
       allow update: if hasRole('expert')
         && resource.data.targetExpertId == uid()
         && resource.data.status == 'open'
         && request.resource.data.status == 'declined'
         && onlyChanges(['status']);
 
+      // Close: miner or assigned expert can mark an accepted request as closed.
       allow update: if signedIn()
         && (resource.data.minerId == uid() || resource.data.expertId == uid())
         && resource.data.status == 'accepted'
@@ -347,8 +375,6 @@ service cloud.firestore {
     // 13. REHABILITATION RECORDS
     // ==================================================
     match /rehab/{id} {
-      // ✅ Admins can read all rehab records (needed for admin ESG overview).
-      //    Members read only their own.
       allow read: if signedIn() && (resource.data.userId == uid() || isAdmin());
       allow create: if isMember()
         && request.resource.data.userId == uid()
@@ -440,7 +466,6 @@ service cloud.firestore {
     // 21. INVESTMENTS
     // ==================================================
     match /investments/{id} {
-      // ✅ Investors read their own; admins read all (for ESG ranking).
       allow read: if signedIn() && (resource.data.ownerId == uid() || isAdmin());
       allow create: if hasRole('investor')
         && request.resource.data.ownerId == uid()
