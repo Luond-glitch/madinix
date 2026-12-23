@@ -6,6 +6,7 @@ import { authMessage, useAuth } from "../lib/auth.jsx";
 import { MINPW, USERNAME_OK, phoneOk, pwProblem } from "../lib/pw.js";
 import { LanguageSwitcher, useI18n } from "../lib/i18n.jsx";
 import { PORTALS } from "../lib/portals.js";
+import { KENYA_COUNTIES } from "../lib/counties.js";
 
 function Field({ id, label, type = "text", value, onChange, required, autoComplete, placeholder }) {
   const { t } = useI18n();
@@ -84,6 +85,33 @@ export default function AuthPage() {
 
   const googleLogin = () => run(async () => { await loginWithGoogle(portal); nav(`/${portal}`); });
 
+  const renderRegisterField = ([k, label, type, req]) => {
+    if (k === "county") {
+      return (
+        <Select
+          key={k}
+          id={k}
+          label={label}
+          required={req}
+          value={f[k]}
+          onChange={set(k)}
+          options={KENYA_COUNTIES}
+        />
+      );
+    }
+    return (
+      <Field
+        key={k}
+        id={k}
+        label={label}
+        type={type}
+        required={req}
+        value={f[k]}
+        onChange={set(k)}
+      />
+    );
+  };
+
   return (
     <Backdrop src={cfg.bg} tint={0.25}>
       <div className="fixed right-3 top-3 z-30"><LanguageSwitcher /></div>
@@ -121,12 +149,12 @@ export default function AuthPage() {
             ) : (
               isExpert ? (
                 <>
-                  {cfg.register.map(([k, label, type, req]) => <Field key={k} id={k} label={label} type={type} required={req} value={f[k]} onChange={set(k)} />)}
+                  {cfg.register.map(renderRegisterField)}
                   <Select id="expert_level" label="Expert level" required value={f.expert_level} onChange={set("expert_level")} options={cfg.expertLevels} />
                 </>
               ) : (
                 <>
-                  {cfg.register.map(([k, label, type, req]) => <Field key={k} id={k} label={label} type={type} required={req} value={f[k]} onChange={set(k)} />)}
+                  {cfg.register.map(renderRegisterField)}
                   <PasswordField id="password" label={t("Password (at least {n} characters, including one special character such as @ # !)").replace("{n}", MINPW[portal])} value={f.password ?? ""} onChange={set("password")} autoComplete="new-password" />
                   <PasswordField id="confirm_password" label={t("Confirm password")} value={f.confirm_password ?? ""} onChange={set("confirm_password")} autoComplete="new-password" />
                 </>
