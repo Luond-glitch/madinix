@@ -2868,4 +2868,5 @@ export default {
     "Fuatilia uwekezaji wako wa madini, hali yao ya utiifu na utendaji wa ESG.",
   "Track your mining investments, compliance and ESG performance.":
     "Fuatilia uwekezaji wako wa madini, utiifu na utendaji wa ESG.",
+    "Ask AI for help!!": "Uliza AI kwa msaada!!",
 };

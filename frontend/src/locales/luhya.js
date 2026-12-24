@@ -1688,5 +1688,5 @@ export default {
   "Hello, this is about request {ref} on the Madinix platform. I accepted it and would like to help.": "Habari, eno ni khu ombi {ref} khu jukwaa la Madinix. Nalikubali na nenya okhusaidia.",
   "no phone number on your account": "hakuna namba ya simu khu akaunti yao",
   "Track your mining investments, compliance and ESG performance.": "Fuatilia uwekezaji wao wa okhupala, okhutii omulawu n'utendaji wa ESG.",
-
+   "Ask AI for help!!": "Rombia AI obakhonye!!",
   };

@@ -2867,5 +2867,5 @@ export default {
   "Track your mining investments, compliance and ESG performance.":
     "अपने खनन निवेश, अनुपालन और ESG प्रदर्शन पर नज़र रखें।",
     "Track your mining investments, compliance and ESG performance.": "अपने खनन निवेश, अनुपालन और ESG प्रदर्शन को ट्रैक करें।",
-
+    "Ask AI for help!!": "मदद के लिए AI से पूछें!!",
   };

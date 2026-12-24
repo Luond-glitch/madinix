@@ -2543,4 +2543,5 @@ export default {
 "Resolve & Remove": "Tũnga & Ũnia",
 "Spot chosen:": "Vandũ vũrĩtwo:",
 "Search": "Sya",
+"Ask AI for help!!": "Ũlya AI amũtethye!!",
 };

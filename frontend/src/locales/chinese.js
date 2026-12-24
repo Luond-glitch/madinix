@@ -2509,5 +2509,6 @@ export default {
   "Artisanal Mining Committee Manual": "手工采矿委员会手册",
   "State Department for Mining: resources and notices": "矿业部：资源与公告",
   "National Mining Corporation": "国家矿业公司",
+  "Ask AI for help!!": "向 AI 求助！！",
 
 };

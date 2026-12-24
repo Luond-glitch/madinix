@@ -2488,5 +2488,6 @@ export default {
   "Delete this record?": "Kethe ndiko ni?",
   "If the ground is cracking, rocks are falling or the shaft is moving: leave now, stop everyone from entering, and call 999 or 112. Do not go back in to rescue people. Wait for trained rescuers.":
   "Ka lowo ni pasore, kite ni podho kata shimo ni mwodo: wuog sani, geng' ng'ato ka ng'ato mondo kik donj, kendo luong 999 kata 112. Kik dog e iye mondo ires ji. Rit jores mopuonjre.",
-
+   // Dholuo (luo)
+"Ask AI for help!!": "Penj AI kony!!",
 };

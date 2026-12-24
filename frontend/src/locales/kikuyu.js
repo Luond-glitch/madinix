@@ -2490,4 +2490,5 @@ export default {
 "Spot chosen": "Handũ hũrĩtwo",
 "When this is on, a client whose request you accept sees a \"Start WhatsApp chat\" button that opens WhatsApp with your number:": "Rĩrĩa ũyũ ũkwĩgwo, mũhũri ũrĩa ũtĩkĩrĩte ũria wake nĩonaga kitufe kĩa \"Chaka WhatsApp\" kĩrĩa kĩyasaga WhatsApp na namba yaku:",
 "WhatsApp contact": "Ũhoro wa WhatsApp",
+"Ask AI for help!!": "Ũria AI nĩguo ĩgũteithie!!",
 };
