@@ -21,12 +21,13 @@ export const LANGS = {
   Dholuo: "Luo",
   Luhya: "Luhya",
   Chinese: "Chinese",
+  Hindi: "Hindi",
   //Maasai: "Maasai",
  // Meru: "Meru",
   
   //Kisi: "Kisii",
   //Kalenjin: "Kalenjin",
-  //Hindi: "Hindi",
+  
   
 };
 
