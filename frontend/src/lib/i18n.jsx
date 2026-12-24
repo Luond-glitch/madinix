@@ -20,13 +20,14 @@ export const LANGS = {
   Kamba: "Kamba",
   Dholuo: "Luo",
   Luhya: "Luhya",
+  Chinese: "Chinese",
   //Maasai: "Maasai",
  // Meru: "Meru",
   
   //Kisi: "Kisii",
   //Kalenjin: "Kalenjin",
   //Hindi: "Hindi",
-  //Chinese: "Chinese"
+  
 };
 
 const Ctx = createContext({ lang: "en", setLang: () => {}, t: (s) => s });
